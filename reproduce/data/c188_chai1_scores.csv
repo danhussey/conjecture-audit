@@ -1,0 +1,17 @@
+target,id,cls,cycle,mode,linker_name,total_len,plddt,ptm,iptm,confidence_score,ca_contacts_8A,backbone_hbonds_3p5A,intra_arm_hbonds_3p5A,wh_pistacks_lt6p5A,register_strict_lt9A_acc,n_clashes_lt1p5A
+M1_single,M1,matched,1,single,4aa_NGNG,94,0.7434,0.6436,0.0,0.1287,49,12,60,0,0.0,1
+M2_single,M2,matched,2,single,4aa_NGNG,94,0.5292,0.3172,0.0,0.0634,56,12,55,0,0.0,0
+M3_single,M3,matched,3,single,4aa_NGNG,94,0.6357,0.4868,0.0,0.0974,62,14,49,0,0.0,0
+MM1_single,MM1,mismatch,1,single,4aa_NGNG,94,0.6455,0.5356,0.0,0.1071,55,14,50,0,0.0,0
+MM2_single,MM2,mismatch,2,single,4aa_NGNG,94,0.6022,0.4382,0.0,0.0876,70,12,61,0,0.0,0
+MM3_single,MM3,mismatch,3,single,4aa_NGNG,94,0.5525,0.3344,0.0,0.0669,69,14,51,0,0.0,0
+R1_single,R1,rescue,1,single,4aa_NGNG,94,0.6922,0.5475,0.0,0.1095,54,15,42,0,0.0,0
+R2_single,R2,rescue,2,single,4aa_NGNG,94,0.7658,0.6625,0.0,0.1325,60,15,59,0,0.0,0
+R3_single,R3,rescue,3,single,4aa_NGNG,94,0.5616,0.348,0.0,0.0696,61,14,56,0,0.0,0
+S1_single,S1,scrambled,1,single,4aa_NGNG,94,0.54,0.2247,0.0,0.0449,26,0,158,2,0.0,0
+S2_single,S2,scrambled,2,single,4aa_NGNG,94,0.434,0.1839,0.0,0.0368,28,1,94,1,0.0,0
+S3_single,S3,scrambled,3,single,4aa_NGNG,94,0.405,0.1424,0.0,0.0285,31,0,99,1,0.0,0
+M1_split,M1,matched,1,split,split,90,0.7173,0.4004,0.1222,0.1778,20,0,161,4,0.0,0
+MM1_split,MM1,mismatch,1,split,split,90,0.7043,0.423,0.1228,0.1828,21,0,164,1,0.0,0
+R1_split,R1,rescue,1,split,split,90,0.4347,0.1463,0.0292,0.0526,96,10,53,0,0.0,0
+S1_split,S1,scrambled,1,split,split,90,0.584,0.281,0.0524,0.0981,27,0,157,2,0.0,1
