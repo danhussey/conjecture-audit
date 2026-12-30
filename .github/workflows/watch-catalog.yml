@@ -1,0 +1,42 @@
+name: Watch Audited Catalog Revisions
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: watch
+        name: Check audited conjecture versions on conjectures.claude.com
+        run: python3 scripts/check_catalog_updates.py
+      - name: Open revision alert issue if any audited conjecture changed
+        if: steps.watch.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              "Anthropic updated one or more audited conjectures on `conjectures.claude.com`:",
+              "",
+              process.env.REPORT,
+              "",
+              "Review the revision, update `data/audits.json` if needed, run `python3 scripts/sync_data_js.py && python3 scripts/ci_check.py`, and push to redeploy."
+            ].join("\n");
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: "Catalog revision detected on audited conjecture(s)",
+              body
+            });
+        env:
+          REPORT: ${{ steps.watch.outputs.report }}
