@@ -51,6 +51,8 @@ All underlying cohort, construct, and locus tables are stored as plain-text CSVs
 - `reproduce.py` & `reproduce/` — zero-dependency statistical verification suite, empirical CSV tables (`reproduce/data/`), and end-to-end raw accession scripts (`reproduce/from_raw/`).
 - `notebooks/` — standalone Google Colab notebooks for one-click browser verification and figure regeneration.
 - `assets/cards/` & `assets/cards_hires/` — WebP display figures (`1600 × 900`) and archival PNG downloads (`3200 × 1800`).
+- `assets/explainers/` holds the editable HTML/SVG overviews. The mobile pages reflow with the viewport. The site uses the portrait images from `assets/mobile/` at widths up to 820 px, with shorter previews on the index and in the gallery. Both PNG formats and a selectable HTML version are available in each brief.
+- Run `python3 scripts/render_mobile.py` with Chromium, Playwright and Pillow to regenerate the portrait images after editing a mobile page. Copy any changed image and preview heights into the corresponding figure’s `mobile` entry in `data/audits.json`, then run `python3 scripts/sync_data_js.py`.
 - `scripts/ci_check.py` — automated allowlist, asset-integrity, notebook/data hygiene, and statistical reproduction gate executed on every push and pull request via `.github/workflows/pages.yml`.
 - `.github/workflows/watch-catalog.yml` — weekly monitor tracking `conjectures.claude.com` for upstream revisions to audited catalog entries.
 

@@ -100,6 +100,14 @@ window.CONJECTURE_AUDIT_DATA = {
       "figures": [
         {
           "is_explainer": true,
+          "mobile": {
+            "html": "assets/explainers/c233-mobile.html",
+            "hires": "assets/mobile/c233-mobile.png",
+            "webp": "assets/mobile/c233-mobile.webp",
+            "preview": "assets/mobile/c233-mobile-preview.webp",
+            "height": 7215,
+            "preview_height": 1194
+          },
           "webp": "assets/cards/c233_card0_explainer.webp",
           "hires": "assets/cards_hires/c233_card0_explainer.png",
           "label": "Figure 1 · Overview",
@@ -326,6 +334,14 @@ window.CONJECTURE_AUDIT_DATA = {
       "figures": [
         {
           "is_explainer": true,
+          "mobile": {
+            "html": "assets/explainers/c188-mobile.html",
+            "hires": "assets/mobile/c188-mobile.png",
+            "webp": "assets/mobile/c188-mobile.webp",
+            "preview": "assets/mobile/c188-mobile-preview.webp",
+            "height": 8853,
+            "preview_height": 1107
+          },
           "webp": "assets/cards/c188_c45_card0_explainer.webp",
           "hires": "assets/cards_hires/c188_c45_card0_explainer.png",
           "label": "Figure 1 · Overview",
@@ -539,6 +555,14 @@ window.CONJECTURE_AUDIT_DATA = {
       "figures": [
         {
           "is_explainer": true,
+          "mobile": {
+            "html": "assets/explainers/c255-mobile.html",
+            "hires": "assets/mobile/c255-mobile.png",
+            "webp": "assets/mobile/c255-mobile.webp",
+            "preview": "assets/mobile/c255-mobile-preview.webp",
+            "height": 9039,
+            "preview_height": 1141
+          },
           "webp": "assets/cards/c255_card0_explainer.webp",
           "hires": "assets/cards_hires/c255_card0_explainer.png",
           "label": "Figure 1 · Overview",
@@ -752,6 +776,14 @@ window.CONJECTURE_AUDIT_DATA = {
       "figures": [
         {
           "is_explainer": true,
+          "mobile": {
+            "html": "assets/explainers/c98-mobile.html",
+            "hires": "assets/mobile/c98-mobile.png",
+            "webp": "assets/mobile/c98-mobile.webp",
+            "preview": "assets/mobile/c98-mobile-preview.webp",
+            "height": 9408,
+            "preview_height": 1112
+          },
           "webp": "assets/cards/c98_card0_explainer.webp",
           "hires": "assets/cards_hires/c98_card0_explainer.png",
           "label": "Figure 1 · Overview",

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the sleep signal come from? · Conjecture Audit #233</title>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main>
+<header>
+<div class="id">CONJECTURE AUDIT / #233</div>
+<h1>Where did the sleep signal come from?</h1>
+<figure><svg viewBox="0 0 288 166" aria-hidden="true"><g transform="translate(78 82) scale(0.64)"><g transform="translate(0 0) scale(-1 1)">
+<path d="M95 -13 C120 -33 117 -3 109 14 Q104 34 94 30Z" fill="#EAE2D6" stroke="#9A8D7D" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) scale(1 1)">
+<path d="M95 -13 C120 -33 117 -3 109 14 Q104 34 94 30Z" fill="#EAE2D6" stroke="#9A8D7D" stroke-width="1.4" />
+</g>
+<path d="M0 -119 C129 -119 143 120 0 123 C-143 120 -129 -119 0 -119Z" fill="#EDE6DA" stroke="#586070" stroke-width="1.8" />
+<path d="M0 -112 C119 -112 134 113 0 116 C-134 113 -119 -112 0 -112Z" fill="#FFFDF9" stroke="#A49785" stroke-width="1.4" />
+<g transform="translate(0 0) scale(-1 1)">
+<path d="M3 -81 C2 -106 17 -110 29 -102 Q44 -102 48 -91 Q66 -87 69 -70 Q79 -66 79 -52 Q91 -42 88 -28 Q98 -15 91 -3 Q100 10 91 24 Q95 37 83 47 Q84 64 72 69 Q67 85 55 85 Q46 101 32 99 Q21 113 7 103 C-1 92 5 80 3 64 L3 46 C-1 33 5 16 3 3 C6 -27 0 -64 3 -81Z" fill="#B8CEDF" stroke="#385977" stroke-width="1.65" />
+<path d="M13 -69 Q11 -97 25 -86 L31 -70 Q32 -93 45 -78 L49 -61 Q64 -75 64 -52 L55 -40 Q74 -55 75 -35 L64 -23 Q85 -26 79 -11 L64 -4 Q92 4 73 14 L55 17 Q87 17 72 33 L58 34 Q79 45 61 53 L49 48 Q58 66 45 71 L37 57 Q44 85 31 80 L23 65 Q25 94 14 88 Q11 57 12 36 L9 -34Z" fill="#F2F6F8" stroke="#5C7B99" stroke-width="1.4" />
+<path d="M29 -102 Q28 -88 34 -84M69 -70Q67 -64 58 -59 M88 -28L77 -24M91 -3Q85 -3 78 -1M91 24Q84 23 80 27M72 69L62 60M55 85L47 79M32 99L32 89" fill="none" stroke="#385977" stroke-width="1.4" />
+<path d="M6 -20 C7 -38 17 -48 27 -46 C34 -44 16 -32 18 -12 C18 2 23 12 32 23 Q36 31 28 30 Q23 30 19 25 Q11 39 16 54 C2 41 8 13 8 2Z" fill="#D45535" stroke="#90351F" stroke-width="1.6" />
+</g>
+<g transform="translate(0 0) scale(1 1)">
+<path d="M3 -81 C2 -106 17 -110 29 -102 Q44 -102 48 -91 Q66 -87 69 -70 Q79 -66 79 -52 Q91 -42 88 -28 Q98 -15 91 -3 Q100 10 91 24 Q95 37 83 47 Q84 64 72 69 Q67 85 55 85 Q46 101 32 99 Q21 113 7 103 C-1 92 5 80 3 64 L3 46 C-1 33 5 16 3 3 C6 -27 0 -64 3 -81Z" fill="#B8CEDF" stroke="#385977" stroke-width="1.65" />
+<path d="M13 -69 Q11 -97 25 -86 L31 -70 Q32 -93 45 -78 L49 -61 Q64 -75 64 -52 L55 -40 Q74 -55 75 -35 L64 -23 Q85 -26 79 -11 L64 -4 Q92 4 73 14 L55 17 Q87 17 72 33 L58 34 Q79 45 61 53 L49 48 Q58 66 45 71 L37 57 Q44 85 31 80 L23 65 Q25 94 14 88 Q11 57 12 36 L9 -34Z" fill="#F2F6F8" stroke="#5C7B99" stroke-width="1.4" />
+<path d="M29 -102 Q28 -88 34 -84M69 -70Q67 -64 58 -59 M88 -28L77 -24M91 -3Q85 -3 78 -1M91 24Q84 23 80 27M72 69L62 60M55 85L47 79M32 99L32 89" fill="none" stroke="#385977" stroke-width="1.4" />
+<path d="M6 -20 C7 -38 17 -48 27 -46 C34 -44 16 -32 18 -12 C18 2 23 12 32 23 Q36 31 28 30 Q23 30 19 25 Q11 39 16 54 C2 41 8 13 8 2Z" fill="#D45535" stroke="#90351F" stroke-width="1.6" />
+</g>
+</g><path d="M89 95L157 118" stroke="#B83A1D" stroke-width="1.7" /><circle cx="89" cy="95" fill="#B83A1D" r="3"/><text x="215" y="123" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">Ventricle fluid</text><text x="215" y="144" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">Zero neurons</text><path d="M118 41L156 27" stroke="#385977" stroke-width="1.7" /><circle cx="118" cy="41" fill="#385977" r="3"/><text x="215" y="32" fill="#385977" font-size="16" font-weight="620" text-anchor="middle">Grey matter</text><text x="215" y="54" fill="#385977" font-size="16" font-weight="620" text-anchor="middle">Neurons</text></svg></figure>
+<p>In <b class="red">10 of 10 sleepers</b>, fluid tracked slow waves more strongly than the cortex did (p = 0.002).</p>
+</header>
+<div class="key"><span>Solid = measured</span><span>Dashed = proposed</span></div>
+
+<section>
+<div class="k">STANDARD fMRI / BOLD</div>
+<h2>Blood flow changes the image after a delay</h2>
+<figure><svg viewBox="0 0 285 66" aria-hidden="true"><g transform="translate(41 34) scale(0.44)"><path d="M-85 26L85 26" fill="none" stroke="#DCD6CB" stroke-width="1.4" />
+<path d="M-84 20 H-69 L-65 13 L-62 29 L-56 -18 L-51 23 L-44 21 L-38 14 L-34 31 L-28 -37 L-23 22 L-17 20 L-12 15 L-9 28 L-2 -23 L4 21 H11 L15 12 L18 29 L24 -45 L30 23 L37 19 L41 12 L45 28 L51 -25 L56 23 L64 18 L70 22 H84" fill="#DDE7F0" stroke="#385977" stroke-width="2" />
+</g><g transform="translate(139 34) scale(0.44)"><path d="M-88 -31 C-41 -40 37 -24 88 -35 V31 C34 41 -40 24 -88 35 Z" fill="#F7E3DC" stroke="#994B3C" stroke-width="1.6" />
+<path d="M-88 -26 C-41 -36 37 -16 88 -26" fill="none" stroke="#D79683" stroke-width="1.5" />
+<path d="M-88 26 C-41 16 37 36 88 26" fill="none" stroke="#D79683" stroke-width="1.5" />
+<g transform="translate(-66 -10) rotate(18)">
+<path d="M-14 0C-14 -11 14 -11 14 0C14 11 -14 11 -14 0Z" fill="#CF654C" stroke="#993A27" stroke-width="1.4" />
+<path d="M-7 0Q0 -5 7 0Q1 6 -7 0Z" fill="#F1A58E" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(-38 9) rotate(-24)">
+<path d="M-14 0C-14 -11 14 -11 14 0C14 11 -14 11 -14 0Z" fill="#CF654C" stroke="#993A27" stroke-width="1.4" />
+<path d="M-7 0Q0 -5 7 0Q1 6 -7 0Z" fill="#F1A58E" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(-9 -9) rotate(11)">
+<path d="M-14 0C-14 -11 14 -11 14 0C14 11 -14 11 -14 0Z" fill="#CF654C" stroke="#993A27" stroke-width="1.4" />
+<path d="M-7 0Q0 -5 7 0Q1 6 -7 0Z" fill="#F1A58E" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(20 14) rotate(22)">
+<path d="M-14 0C-14 -11 14 -11 14 0C14 11 -14 11 -14 0Z" fill="#CF654C" stroke="#993A27" stroke-width="1.4" />
+<path d="M-7 0Q0 -5 7 0Q1 6 -7 0Z" fill="#F1A58E" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(41 -8) rotate(-16)">
+<path d="M-14 0C-14 -11 14 -11 14 0C14 11 -14 11 -14 0Z" fill="#CF654C" stroke="#993A27" stroke-width="1.4" />
+<path d="M-7 0Q0 -5 7 0Q1 6 -7 0Z" fill="#F1A58E" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(68 9) rotate(-29)">
+<path d="M-14 0C-14 -11 14 -11 14 0C14 11 -14 11 -14 0Z" fill="#CF654C" stroke="#993A27" stroke-width="1.4" />
+<path d="M-7 0Q0 -5 7 0Q1 6 -7 0Z" fill="#F1A58E" stroke="none" stroke-width="0" />
+</g>
+<path d="M-13 -42L23.0 -42.0" fill="none" stroke="#B83A1D" stroke-width="1.8" />
+<path d="M29 -42l-8.00 -4.00l-0.00 8.00Z" fill="#B83A1D" stroke="none" stroke-width="0" />
+</g><g transform="translate(242 34) scale(0.43)"><path d="M-93 30 C-66 30 -58 27 -41 1 S-11 -46 18 -30 S62 10 95 17 V30 Z" fill="#DDE7F0" stroke="none" stroke-width="0" />
+<path d="M-93 30 C-66 30 -58 27 -41 1 S-11 -46 18 -30 S62 10 95 17" fill="none" stroke="#385977" stroke-width="2" />
+<path d="M-97 30L95 30" fill="none" stroke="#586070" stroke-width="1.4" />
+<path d="M-95 30l4 -26 4 26Z" fill="#D9A74A" stroke="#805711" stroke-width="1.4" />
+<path d="M-91 -39 v-6 H0 v6" fill="none" stroke="#586070" stroke-width="1.4" />
+</g></svg></figure>
+<p>Neurons fire, blood flow rises and MRI brightness changes seconds later.</p>
+<div class="hyp"><div class="k">Proposed by #233</div>
+<h3>Could MRI detect the currents directly?</h3>
+<figure><svg viewBox="0 0 255 104" aria-hidden="true"><g transform="translate(35 52) scale(0.38)"><path d="M-84 0 C-66 -4 -64 -41 -43 -41 S-22 46 1 46 S29 -34 50 -34 S71 -6 84 0Z" fill="#DDE7F0" stroke="none" stroke-width="0" />
+<path d="M-84 0L84 0" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+<path d="M-84 0 C-66 -4 -64 -41 -43 -41 S-22 46 1 46 S29 -34 50 -34 S71 -6 84 0" fill="none" stroke="#385977" stroke-width="2" />
+</g><g transform="translate(119 52) scale(0.62)"><g transform="translate(-29 6) ">
+<path d="M0 -15V-35L-12 -45M0 -35L11 -47M0 -29L-13 -34M0 -23L12 -34M0 -43V-50M0 -1V32L-11 45M0 32L10 46M0 32V50M-7 40L-13 39M6 40L14 38" fill="none" stroke="#385977" stroke-width="1.7" />
+<path d="M-8 -5 Q-2 -12 0 -21Q2 -12 8 -5Q8 4 0 4Q-8 4 -8 -5Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.5" />
+<circle cx="0" cy="-5" r="2.7" fill="#5C7B99" stroke="none" stroke-width="1.6" />
+<path d="M0 26L-2.755455298081545e-16 11.5" fill="none" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="4 4" />
+<path d="M0 7l-3.00 6.00l6.00 0.00Z" fill="#B83A1D" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(29 6) ">
+<path d="M0 -15V-35L-12 -45M0 -35L11 -47M0 -29L-13 -34M0 -23L12 -34M0 -43V-50M0 -1V32L-11 45M0 32L10 46M0 32V50M-7 40L-13 39M6 40L14 38" fill="none" stroke="#385977" stroke-width="1.7" />
+<path d="M-8 -5 Q-2 -12 0 -21Q2 -12 8 -5Q8 4 0 4Q-8 4 -8 -5Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.5" />
+<circle cx="0" cy="-5" r="2.7" fill="#5C7B99" stroke="none" stroke-width="1.6" />
+<path d="M0 26L-2.755455298081545e-16 11.5" fill="none" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="4 4" />
+<path d="M0 7l-3.00 6.00l6.00 0.00Z" fill="#B83A1D" stroke="none" stroke-width="0" />
+</g>
+<g transform="translate(0 -3) ">
+<path d="M0 -15V-35L-12 -45M0 -35L11 -47M0 -29L-13 -34M0 -23L12 -34M0 -43V-50M0 -1V32L-11 45M0 32L10 46M0 32V50M-7 40L-13 39M6 40L14 38" fill="none" stroke="#385977" stroke-width="1.7" />
+<path d="M-8 -5 Q-2 -12 0 -21Q2 -12 8 -5Q8 4 0 4Q-8 4 -8 -5Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.5" />
+<circle cx="0" cy="-5" r="2.7" fill="#5C7B99" stroke="none" stroke-width="1.6" />
+<path d="M0 26L-2.755455298081545e-16 11.5" fill="none" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="4 4" />
+<path d="M0 7l-3.00 6.00l6.00 0.00Z" fill="#B83A1D" stroke="none" stroke-width="0" />
+</g>
+<ellipse cx="0" cy="7" rx="55" ry="12" fill="none" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="5 5" />
+<ellipse cx="0" cy="7" rx="71" ry="20" fill="none" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="5 5" />
+<text x="55" y="-20" text-anchor="start" fill="#B83A1D" font-family="JetBrains Mono" font-size="17" font-weight="600" letter-spacing="0">ΔBz</text>
+</g><g transform="translate(221 52) scale(0.6)"><circle cx="0" cy="0" r="52" fill="#FFFDF9" stroke="#385977" stroke-width="1.6" />
+<g transform="translate(0 0) rotate(0)">
+<path d="M0 -51L0 -43" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(90)">
+<path d="M0 -51L0 -43" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(120)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(150)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(180)">
+<path d="M0 -51L0 -43" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(210)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(240)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M0 -51L0 -43" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(300)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<g transform="translate(0 0) rotate(330)">
+<path d="M0 -51L0 -47" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+</g>
+<path d="M0 0 H39 A39 39 0 0 0 24 -31Z" fill="#F7E3DC" stroke="none" stroke-width="0" />
+<path d="M39 0 A39 39 0 0 0 24 -31" fill="none" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="4 4" />
+<path d="M0 0L37.25 0.0" fill="none" stroke="#385977" stroke-width="1.8" />
+<path d="M44 0l-9.00 -4.50l-0.00 9.00Z" fill="#385977" stroke="none" stroke-width="0" />
+<path d="M0 0L22.877076683530206 -29.655469774946564" fill="none" stroke="#B83A1D" stroke-width="2" stroke-dasharray="5 4" />
+<path d="M27 -35l-9.06 4.38l7.13 5.50Z" fill="#B83A1D" stroke="none" stroke-width="0" />
+<circle cx="0" cy="0" r="4" fill="#1D1F24" stroke="none" stroke-width="1.6" />
+<text x="-19" y="24" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="16" font-weight="700" letter-spacing="0">0 s</text>
+</g></svg></figure>
+<p>During a deep-sleep EEG slow wave, synchronized neuronal currents could create a tiny magnetic field (ΔBz). The prediction was an instant MRI phase shift at <b>0 s</b>, only in cortical grey matter.</p></div>
+</section>
+<section><div class="k">Test A / Location</div>
+<h2>Fluid peaked ~9 s later</h2>
+<p>Simultaneous EEG–MRI compared 4 compartments in 10 deep sleepers. Cortical grey matter contains neurons. White matter carries their fibres. Ventricle fluid (CSF) has zero neurons. Air outside the head served as a background control.</p>
+<p>The delay matched a blood-driven fluid pulse. Filtering out motion and breathing removed <b class="red">~70%</b> of the cortex’s instant signal.</p></section>
+<section><div class="k">Test B / Echo time</div>
+<h2>Was the magnetic shift real?</h2>
+<p>In 8 awake people, fluid phase changed linearly with MRI echo time.</p>
+<span class="metric">R² = 0.992</span>
+<figure><svg viewBox="0 0 298 221" role="img" aria-label="Schematic of fluid phase versus echo time. Three slopes rise and five fall."><path d="M13 12L13 192" stroke="#586070" stroke-width="1.7" /><path d="M13 192L275 192" stroke="#586070" stroke-width="1.7" /><path d="M78.8 10L78.8 193" stroke="#DCD6CB" stroke-width="1.7" /><text x="78.8" y="215" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">14 ms</text><path d="M172.8 10L172.8 193" stroke="#DCD6CB" stroke-width="1.7" /><text x="172.8" y="215" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">34 ms</text><path d="M266.8 10L266.8 193" stroke="#DCD6CB" stroke-width="1.7" /><text x="266.8" y="215" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">54 ms</text><path d="M13 86L279 86" stroke="#5C7B99" stroke-width="1.7" stroke-dasharray="6 5"/><path d="M13 86L266.8 15" stroke="#13685A" stroke-width="1.7" /><circle cx="78.8" cy="67.59" fill="#13685A" r="2"/><circle cx="172.8" cy="41.3" fill="#13685A" r="3"/><circle cx="266.8" cy="15.0" fill="#13685A" r="3"/><path d="M13 86L266.8 35" stroke="#13685A" stroke-width="1.7" /><circle cx="78.8" cy="72.78" fill="#13685A" r="2"/><circle cx="172.8" cy="53.89" fill="#13685A" r="3"/><circle cx="266.8" cy="35.0" fill="#13685A" r="3"/><path d="M13 86L266.8 55" stroke="#13685A" stroke-width="1.7" /><circle cx="78.8" cy="77.96" fill="#13685A" r="2"/><circle cx="172.8" cy="66.48" fill="#13685A" r="3"/><circle cx="266.8" cy="55.0" fill="#13685A" r="3"/><path d="M13 86L266.8 106" stroke="#B83A1D" stroke-width="1.7" /><circle cx="78.8" cy="91.19" fill="#B83A1D" r="2"/><circle cx="172.8" cy="98.59" fill="#B83A1D" r="3"/><circle cx="266.8" cy="106.0" fill="#B83A1D" r="3"/><path d="M13 86L266.8 125" stroke="#B83A1D" stroke-width="1.7" /><circle cx="78.8" cy="96.11" fill="#B83A1D" r="2"/><circle cx="172.8" cy="110.56" fill="#B83A1D" r="3"/><circle cx="266.8" cy="125.0" fill="#B83A1D" r="3"/><path d="M13 86L266.8 144" stroke="#B83A1D" stroke-width="1.7" /><circle cx="78.8" cy="101.04" fill="#B83A1D" r="2"/><circle cx="172.8" cy="122.52" fill="#B83A1D" r="3"/><circle cx="266.8" cy="144.0" fill="#B83A1D" r="3"/><path d="M13 86L266.8 163" stroke="#B83A1D" stroke-width="1.7" /><circle cx="78.8" cy="105.96" fill="#B83A1D" r="2"/><circle cx="172.8" cy="134.48" fill="#B83A1D" r="3"/><circle cx="266.8" cy="163.0" fill="#B83A1D" r="3"/><path d="M13 86L266.8 182" stroke="#B83A1D" stroke-width="1.7" /><circle cx="78.8" cy="110.89" fill="#B83A1D" r="2"/><circle cx="172.8" cy="146.44" fill="#B83A1D" r="3"/><circle cx="266.8" cy="182.0" fill="#B83A1D" r="3"/></svg></figure>
+<p><b class="green">3 positive</b> &nbsp; · &nbsp; <b class="red">5 negative</b></p>
+<p class="note">Schematic slopes. The dashed blue line shows the flat 1.0× response expected from simple blood inflow. The data rule that out.</p>
+<p>Even the air outside the head showed a shift in 1 of these people.</p></section>
+<footer><h2>Real magnetic shift, wrong source</h2>Fluid pulses and field drift explain the signal better than cortical neuron currents.</footer>
+</main>
+</body>
+</html>

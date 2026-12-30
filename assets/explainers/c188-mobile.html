@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein AI spotted repeats. Could it tell which parts pair? · Conjecture Audit #188 + #45</title>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main>
+<header>
+<div class="id">CONJECTURE AUDIT / #188+#45</div>
+<h1>Protein AI spotted repeats. Could it tell which parts pair?</h1>
+<figure><svg viewBox="0 0 286 80" aria-hidden="true"><g transform="translate(62 26) scale(0.45)"><path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) ">
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+
+</g>
+<g transform="translate(-54 26) ">
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+
+</g>
+<path d="M-54 16L-54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+<g transform="translate(54 0) ">
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+
+</g>
+<g transform="translate(54 26) ">
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+
+</g>
+<path d="M54 16L54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+</g><g transform="translate(212 26) scale(0.45)"><path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) ">
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+
+</g>
+<g transform="translate(-54 26) ">
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+
+</g>
+<path d="M-58.5 14.5l9.0 9.0m-9.0 0l9.0 -9.0" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+<g transform="translate(54 0) ">
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+
+</g>
+<g transform="translate(54 26) ">
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+
+</g>
+<path d="M49.5 14.5l9.0 9.0m-9.0 0l9.0 -9.0" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+</g><text x="68" y="76" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">Matched</text><text x="218" y="76" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">Mismatch</text></svg></figure>
+<p>The models easily recognized repeats. Their scores fell when the test required identifying which modules fit together.</p>
+</header>
+<div class="key"><span>Solid = observed / tested</span><span>Dashed = proposed pairing rule</span></div>
+
+<section><div class="k">Naive test / Sequence order</div>
+<h2>A repeat and a scramble</h2>
+<p>Both sequences use the same amino acids in the same amounts.</p>
+<div class="seq"><b>EIAALKQ</b> <b>EIAALKQ</b> <b>EIAALKQ</b></div>
+<div class="seq">KAQLEAIAKLEQIAALAKEIQ</div>
+<p>All 4 models separated them easily. ESM-2, ESMFold, Boltz-2 and Chai-1 scored in this range.</p>
+<span class="metric">AUROC 0.93–1.00</span><svg viewBox="0 0 260 49" aria-hidden="true"><path d="M8 13L252 13" stroke="#586070" stroke-width="1.7" /><rect x="234.92000000000002" y="7" width="17.079999999999988" height="12" fill="#13685A"/><path d="M8 5L8 21" stroke="#586070" stroke-width="1.7" /><text x="8" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0</text><path d="M130 5L130 21" stroke="#586070" stroke-width="1.7" /><text x="130" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0.5 = coin flip</text><path d="M252 5L252 21" stroke="#586070" stroke-width="1.7" /><text x="252" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">1</text></svg>
+<p class="note">A radio can tune in to a carrier wave without decoding the message.</p></section>
+<section><div class="k">Causal test / Double swap</div>
+<h2>Does pairing return when both arms swap?</h2>
+<p>All three designs contain the same amino acids. Only module order changes.</p>
+<div class="swap"><h3>Matched</h3><small>Original order</small><svg viewBox="-125 -41 275 113" aria-hidden="true"><path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) ">
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A</text>
+</g>
+<g transform="translate(-54 26) ">
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A′</text>
+</g>
+<path d="M-54 16L-54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+<g transform="translate(54 0) ">
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B</text>
+</g>
+<g transform="translate(54 26) ">
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B′</text>
+</g>
+<path d="M54 16L54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+</svg><div class="hyp">Expected: strong</div></div>
+<div class="swap"><h3>Single-swap mismatch</h3><small>One arm swapped</small><svg viewBox="-125 -41 275 113" aria-hidden="true"><path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) ">
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B</text>
+</g>
+<g transform="translate(-54 26) ">
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A′</text>
+</g>
+<path d="M-58.5 14.5l9.0 9.0m-9.0 0l9.0 -9.0" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+<g transform="translate(54 0) ">
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A</text>
+</g>
+<g transform="translate(54 26) ">
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B′</text>
+</g>
+<path d="M49.5 14.5l9.0 9.0m-9.0 0l9.0 -9.0" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+</svg><div class="hyp">Expected: broken</div></div>
+<div class="swap"><h3>Double-swap rescue</h3><small>Both arms swapped</small><svg viewBox="-125 -41 275 113" aria-hidden="true"><path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) ">
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B</text>
+</g>
+<g transform="translate(-54 26) ">
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B′</text>
+</g>
+<path d="M-54 16L-54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+<g transform="translate(54 0) ">
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A</text>
+</g>
+<g transform="translate(54 26) ">
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A′</text>
+</g>
+<path d="M54 16L54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+</svg><div class="hyp">Expected: restored</div></div>
+
+</section>
+<section><div class="k">Observed results</div>
+<div class="panel"><div class="k">#188 · 57 designs</div>
+<h3>Matched + Rescue vs. Mismatch</h3><p>Separation fell across the models. Chai-1 was tested on 16 designs.</p>
+<span class="metric">AUROC 0.00–0.67</span><svg viewBox="0 0 260 49" aria-hidden="true"><path d="M8 13L252 13" stroke="#586070" stroke-width="1.7" /><rect x="8" y="7" width="163.48000000000002" height="12" fill="#13685A"/><path d="M8 5L8 21" stroke="#586070" stroke-width="1.7" /><text x="8" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0</text><path d="M130 5L130 21" stroke="#586070" stroke-width="1.7" /><text x="130" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0.5 = coin flip</text><path d="M252 5L252 21" stroke="#586070" stroke-width="1.7" /><text x="252" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">1</text></svg></div>
+<div class="panel neg"><div class="k">#45 · 12 Boltz-2 designs</div>
+<h3>Matched ranked last</h3><p>The interface score reversed the expected ranking.</p><span class="metric">ipTM AUROC 0.00</span></div>
+</section>
+<section><div class="k">MOLECULAR DYNAMICS · 140 ns</div><h2>The starting-shape trap</h2>
+<div class="row"><svg viewBox="-49 -48 98 96" aria-hidden="true"><path d="M-18 -26L-18 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M0 -26L0 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M18 -26L18 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<g transform="translate(0 -33) ">
+<path d="M33 0C52 0 52 22 33 22" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<path d="M-18 -4L-18 4" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M0 -4L0 4" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M18 -4L18 4" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<g transform="translate(0 -11) scale(-1 1)">
+<path d="M33 0C52 0 52 22 33 22" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<path d="M-18 18L-18 26" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M0 18L0 26" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M18 18L18 26" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<g transform="translate(0 11) ">
+<path d="M33 0C52 0 52 22 33 22" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<g transform="translate(0 -33) ">
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+<g transform="translate(0 -11) scale(-1 1)">
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+<g transform="translate(0 11) ">
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+<g transform="translate(0 33) scale(-1 1)">
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+</svg><div><b>Matched</b><br>Compact β-like fold<br>~9.4k atoms<br>~9 H-bonds</div></div>
+<span class="metric">RMSD drift 2.2 Å</span>
+<figure><svg viewBox="-40 -15 205 75" aria-hidden="true"><path d="M94 0 C139 0 139 44 94 44" fill="none" stroke="#385977" stroke-width="2" />
+<g transform="translate(0 0) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(16 0) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(32 0) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(48 0) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(64 0) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(80 0) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(0 44) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(16 44) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(32 44) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(48 44) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(64 44) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(80 44) ">
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+</svg></figure>
+<p><b>Mismatch · Rescue</b><br>Extended helical hairpins<br>4.1–4.6× bigger water box<br>0 inter-arm H-bonds</p>
+<span class="metric">RMSD drift 5.5–6.1 Å</span></section>
+<footer><h2>Starting shape drove the drift</h2>The simulation could not establish whether the pairing rule worked.</footer>
+</main>
+</body>
+</html>

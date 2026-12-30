@@ -64,6 +64,14 @@ def main() -> int:
                 rel = fig.get(key, "")
                 if not rel or not (ROOT / rel).exists():
                     errors.append(f"Missing figure asset: {rel}")
+            if fig.get("is_explainer"):
+                mobile = fig.get("mobile", {})
+                for key in ("webp", "preview", "hires", "html"):
+                    rel = mobile.get(key, "")
+                    if not rel or not (ROOT / rel).is_file():
+                        errors.append(f"Audit {slug} missing mobile {key}: {rel}")
+                if not 0 < mobile.get("preview_height", 0) < mobile.get("height", 0):
+                    errors.append(f"Audit {slug} invalid portrait dimensions")
         th = audit.get("thread", {})
         if th.get("optionA", {}).get("image"):
             rel = th["optionA"]["image"]

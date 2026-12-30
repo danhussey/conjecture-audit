@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could CRISPR mark DNA and leave it intact? · Conjecture Audit #98</title>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main>
+<header>
+<div class="id">CONJECTURE AUDIT / #98</div>
+<h1>Could CRISPR mark DNA and leave it intact?</h1>
+<figure><svg viewBox="0 0 290 107" aria-hidden="true"><g transform="translate(6 78) scale(1)"><path d="M6 -12L6 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M16 -12L16 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M26 -12L26 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M36 -12L36 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M46 -12L46 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M56 -12L56 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M66 -12L66 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M76 -12L76 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M86 -12L86 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M96 -12L96 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M106 -12L106 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M116 -12L116 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M126 -12L126 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M136 -12L136 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M146 -12L146 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M156 -12L156 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M166 -12L166 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M176 -12L176 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M186 -12L186 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M196 -12L196 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M206 -12L206 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M216 -12L216 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M226 -12L226 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M236 -12L236 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M246 -12L246 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M256 -12L256 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M266 -12L266 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M276 -12L276 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M0 -12L278 -12" fill="none" stroke="#7C756B" stroke-width="2" />
+<path d="M0 12L278 12" fill="none" stroke="#7C756B" stroke-width="2" />
+<rect x="33" y="-20" width="54" height="40" rx="6" fill="#FBF2DA" stroke="#D9A74A" stroke-width="1.8" />
+<text x="60" y="6" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="16" font-weight="720" letter-spacing="0">PAM</text>
+</g><path d="M112 65L112 37" stroke="#B83A1D" stroke-width="1.7" stroke-dasharray="4 3"/><g transform="translate(112 20)"><path d="M0 -17L5 -6L16 -5L8 3L10 14L0 9L-10 14L-8 3L-16 -5L-5 -6Z" fill="#F7E3DC" stroke="#B83A1D" stroke-dasharray="4 3" stroke-width="2"/></g><text x="206" y="25" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">Chemical mark</text></svg></figure>
+<p>The proposed mark would sit next to the <b>PAM</b>, the DNA landing tag for CRISPR.</p>
+</header>
+<div class="key"><span>Solid = observed</span><span>Dashed = proposed or predicted</span></div>
+
+<section><div class="k">Textbook CRISPR</div>
+<h2>A guide RNA directs the cut</h2>
+<figure><svg viewBox="-150 -70 270 140" aria-hidden="true"><path d="M-70 -18C-69 -58 -28 -74 4 -60C38 -75 75 -53 80 -21C106 3 78 61 46 55C22 72 -20 61 -38 52C-83 48 -96 7 -70 -18Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.8" />
+<path d="M-44 -40Q-28 -55 -4 -49M54 32Q42 47 20 45M55 -31Q68 -23 65 -9" fill="none" stroke="#5C7B99" stroke-width="1.6" />
+<path d="M-133 -12 H-85 C-52 -12 -66 -32 -36 -32 H44 Q65 -32 69 -20 T93 -12 H100M-133 12H100" fill="none" stroke="#7C756B" stroke-width="2" />
+<path d="M-127 -11L-127 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M-117 -11L-117 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M-107 -11L-107 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M-97 -11L-97 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M-87 -11L-87 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M-77 -11L-77 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M79 -11L79 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M89 -11L89 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M99 -11L99 11" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M-49 -4L-49 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M-40 -4L-40 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M-31 -4L-31 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M-22 -4L-22 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M-13 -4L-13 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M-4 -4L-4 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M5 -4L5 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M14 -4L14 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M23 -4L23 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M32 -4L32 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M41 -4L41 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M50 -4L50 11" fill="none" stroke="#13685A" stroke-width="1.6" />
+<path d="M-56 -5 H48C65 -5 60 -22 51 -19Q45 -14 53 -12" fill="none" stroke="#13685A" stroke-width="2.4" />
+<text x="0" y="-12" text-anchor="middle" fill="#13685A" font-family="Inter" font-size="15.5" font-weight="620" letter-spacing="0">guide RNA</text>
+<rect x="-106" y="-20" width="54" height="40" rx="6" fill="#FBF2DA" stroke="#D9A74A" stroke-width="1.8" />
+<text x="-79" y="6" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="16" font-weight="720" letter-spacing="0">PAM</text>
+</svg></figure>
+<p>A Cas protein with guide RNA binds DNA at a valid PAM and cuts the strand.</p>
+<figure><svg viewBox="330 217 282 119" aria-hidden="true"><g transform="translate(385 292) ">
+<path d="M6 -12L6 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M16 -12L16 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M26 -12L26 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M36 -12L36 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M46 -12L46 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M56 -12L56 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M66 -12L66 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M0 -12L72 -12" fill="none" stroke="#7C756B" stroke-width="2" />
+<path d="M0 12L72 12" fill="none" stroke="#7C756B" stroke-width="2" />
+</g>
+<g transform="translate(485 301) rotate(17)">
+<g transform="translate(0 0) ">
+<path d="M6 -12L6 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M16 -12L16 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M26 -12L26 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M36 -12L36 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M46 -12L46 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M56 -12L56 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M66 -12L66 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M0 -12L70 -12" fill="none" stroke="#7C756B" stroke-width="2" />
+<path d="M0 12L70 12" fill="none" stroke="#7C756B" stroke-width="2" />
+</g>
+</g>
+<g transform="translate(469 248) rotate(-9)">
+<g transform="translate(0 0) scale(-1 1)">
+<circle cx="12" cy="-14" r="9" fill="#FFFDF9" stroke="#385977" stroke-width="3" />
+<path d="M7 -6L-10 32L-3 23L9 -5Z" fill="#5C7B99" stroke="#385977" stroke-width="1.7" />
+</g>
+<g transform="translate(0 0) scale(1 1)">
+<circle cx="12" cy="-14" r="9" fill="#FFFDF9" stroke="#385977" stroke-width="3" />
+<path d="M7 -6L-10 32L-3 23L9 -5Z" fill="#5C7B99" stroke="#385977" stroke-width="1.7" />
+</g>
+<circle cx="0" cy="10" r="3" fill="#FFFDF9" stroke="#385977" stroke-width="1.5" />
+</g>
+</svg></figure></section>
+<section><div class="k">Two unrelated systems</div>
+<div class="row"><svg viewBox="-48 -30 96 60" aria-hidden="true"><circle cx="-25" cy="3" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<circle cx="-16" cy="-10" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<circle cx="-2" cy="-15" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<circle cx="13" cy="-11" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<circle cx="23" cy="2" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<circle cx="8" cy="6" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<circle cx="-10" cy="7" r="10" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<path d="M-30 5 Q-17 -1 0 5 T30 5" fill="none" stroke="#13685A" stroke-width="2.4" />
+</svg><div><b>Type I-C Cascade</b><br><i>A. aminovalerica</i></div></div>
+<div class="row"><svg viewBox="-48 -30 96 60" aria-hidden="true"><path d="M-4 -12C-34 -35 -40 24 -13 20C0 19 7 2 -4 -12Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.7" />
+<path d="M-3 -4C2 -33 34 -22 28 5C24 25 -9 24 -3 -4Z" fill="#BED3E6" stroke="#385977" stroke-width="1.7" />
+<path d="M-30 5 Q-17 -1 0 5 T30 5" fill="none" stroke="#13685A" stroke-width="2.4" />
+</svg><div><b>Type II-C Cas9</b><br><i>F. columnare</i></div></div>
+<div class="hyp"><div class="k">Proposed by #98</div>Both systems could bind a valid PAM, leave DNA intact and add a chemical mark beside the PAM.</div>
+<div class="panel"><div class="row"><svg viewBox="-4 -22 65 44" aria-hidden="true"><path d="M6 -12L6 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M16 -12L16 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M26 -12L26 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M36 -12L36 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M46 -12L46 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M56 -12L56 12" fill="none" stroke="#B8B0A4" stroke-width="1.8" />
+<path d="M0 -12L57 -12" fill="none" stroke="#7C756B" stroke-width="2" />
+<path d="M0 12L57 12" fill="none" stroke="#7C756B" stroke-width="2" />
+<rect x="9" y="-15" width="38" height="30" rx="4" fill="#FFFDF9" stroke="#586070" stroke-width="1.8" />
+<path d="M22 -6l12 12m-12 0l12 -12" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+</svg><b>No valid PAM</b></div>The control read normally <b>91.2%</b> of the time.</div></section>
+<section><div class="k">Part 1 / Illumina kill-test</div>
+<h2>Did the letters change?</h2>
+<p>Illumina read PCR copies of <i>A. aminovalerica</i> DNA.</p>
+<span class="metric">0 SNPs at guided sites</span>
+<p>Max MAF 0.0196. The letters were unchanged.</p>
+<div class="panel neg"><h3>Native Nanopore accuracy dropped at the PAM</h3>
+<p><i>A. aminovalerica</i></p><span class="metric">6.4% exact</span>
+<p>vs. 86% at 105 unguided TTC sites.</p>
+<p><i>F. columnare</i></p><span class="metric">10–22.5% exact</span>
+<p>5/5 targets fell into this range. Median ratio 0.167 vs. 1.023 unguided.<br><b>p = 4.1 × 10⁻⁹</b></p></div>
+<div class="hyp"><div class="k">Next test / WGA copies</div><b class="red">predicted: ~10–22% → &gt;85% exact</b></div></section>
+<section><div class="k">Part 2 / Tape-head offset</div>
+<h2>The peaks move when the strand reverses</h2>
+<p>In <i>A. aminovalerica</i>, the sensor would register a mark at different positions on opposite strands.</p>
+<figure style="max-width:208px"><svg viewBox="-95 -122 190 238" aria-hidden="true"><text x="0" y="-104" text-anchor="middle" fill="#1D1F24" font-family="JetBrains Mono" font-size="17" font-weight="600" letter-spacing="0">5′</text>
+<path d="M0 -90L-4.133182947122317e-16 79.25" fill="none" stroke="#385977" stroke-width="2.0" />
+<path d="M0 86l4.50 -9.00l-9.00 0.00Z" fill="#385977" stroke="none" stroke-width="0" />
+<path d="M-5 -82L5 -82" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 -70L5 -70" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 -58L5 -58" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 -46L5 -46" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 -34L5 -34" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 -22L5 -22" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 -10L5 -10" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 2L5 2" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 14L5 14" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 26L5 26" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 38L5 38" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 50L5 50" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 62L5 62" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M-5 74L5 74" fill="none" stroke="#385977" stroke-width="1.6" />
+<path d="M8 -55L29 -55" fill="none" stroke="#B83A1D" stroke-width="1.7" stroke-dasharray="4 4" />
+<path d="M43.0 -70.0L47.4 -61.1L57.3 -59.6L50.1 -52.7L51.8 -42.9L43.0 -47.5L34.2 -42.9L35.9 -52.7L28.7 -59.6L38.6 -61.1Z" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="4 3" />
+<text x="44" y="-82" text-anchor="middle" fill="#B83A1D" font-family="Inter" font-size="15" font-weight="620" letter-spacing="0">Mark</text>
+<path d="M-27 -55h-10v61h10" fill="none" stroke="#586070" stroke-width="1.6" />
+<text x="-65" y="-32" text-anchor="middle" fill="#586070" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0">Read</text>
+<text x="-65" y="-12" text-anchor="middle" fill="#586070" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0">offset</text>
+<rect x="-84" y="17" width="62" height="29" rx="9" fill="#DDE7F0" stroke="#385977" stroke-width="1.7" />
+<rect x="22" y="17" width="62" height="29" rx="9" fill="#DDE7F0" stroke="#385977" stroke-width="1.7" />
+<rect x="-18" y="21" width="36" height="21" rx="4" fill="#FBF2DA" stroke="#D9A74A" stroke-width="1.6" />
+<text x="54" y="68" text-anchor="middle" fill="#385977" font-family="Inter" font-size="15.5" font-weight="570" letter-spacing="0">Sensor</text>
+<text x="0" y="108" text-anchor="middle" fill="#1D1F24" font-family="JetBrains Mono" font-size="17" font-weight="600" letter-spacing="0">3′</text>
+</svg></figure>
+<p><b>PAM = position 0</b></p>
+<figure><svg viewBox="0 0 290 258" role="img" aria-label="Error peaks at −4 on the plus strand and +2 on the minus strand."><path d="M175 36L175 88" stroke="#D9A74A" stroke-width="1.7" /><path d="M175 181L175 234" stroke="#D9A74A" stroke-width="1.7" /><text x="205" y="23" fill="#385977" font-size="16" font-weight="620" text-anchor="middle">+ strand  5′→3′</text><text x="91" y="27" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">−4 (49.5%)</text><path transform="translate(91 82)" d="M-36 0 C-12 0 -12 -44 0 -44 S12 0 36 0" fill="#F7E3DC" stroke="#B83A1D" stroke-width="2"/><circle cx="91" cy="38" fill="#B83A1D" r="3"/><path d="M7 82L281 82" stroke="#586070" stroke-width="1.7" /><path d="M281 82l-8 -4v8Z" fill="#586070"/><path d="M28 78L28 86" stroke="#586070" stroke-width="1.7" /><path d="M49 78L49 86" stroke="#586070" stroke-width="1.7" /><path d="M70 78L70 86" stroke="#586070" stroke-width="1.7" /><path d="M91 78L91 86" stroke="#586070" stroke-width="1.7" /><path d="M112 78L112 86" stroke="#586070" stroke-width="1.7" /><path d="M133 78L133 86" stroke="#586070" stroke-width="1.7" /><path d="M154 78L154 86" stroke="#586070" stroke-width="1.7" /><path d="M175 78L175 86" stroke="#586070" stroke-width="1.7" /><path d="M196 78L196 86" stroke="#586070" stroke-width="1.7" /><path d="M217 78L217 86" stroke="#586070" stroke-width="1.7" /><path d="M238 78L238 86" stroke="#586070" stroke-width="1.7" /><path d="M259 78L259 86" stroke="#586070" stroke-width="1.7" /><text x="175" y="104" fill="#805711" font-size="16" font-weight="620" text-anchor="middle">0</text><text x="91" y="104" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">−4</text><text x="77" y="170" fill="#385977" font-size="16" font-weight="620" text-anchor="middle">− strand  3′←5′</text><text x="229" y="187" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">+2 (34.6%)</text><path transform="translate(217 229)" d="M-36 0 C-12 0 -12 -31 0 -31 S12 0 36 0" fill="#F7E3DC" stroke="#B83A1D" stroke-width="2"/><circle cx="217" cy="198" fill="#B83A1D" r="3"/><path d="M7 229L281 229" stroke="#586070" stroke-width="1.7" /><path d="M7 229l8 -4v8Z" fill="#586070"/><path d="M28 225L28 233" stroke="#586070" stroke-width="1.7" /><path d="M49 225L49 233" stroke="#586070" stroke-width="1.7" /><path d="M70 225L70 233" stroke="#586070" stroke-width="1.7" /><path d="M91 225L91 233" stroke="#586070" stroke-width="1.7" /><path d="M112 225L112 233" stroke="#586070" stroke-width="1.7" /><path d="M133 225L133 233" stroke="#586070" stroke-width="1.7" /><path d="M154 225L154 233" stroke="#586070" stroke-width="1.7" /><path d="M175 225L175 233" stroke="#586070" stroke-width="1.7" /><path d="M196 225L196 233" stroke="#586070" stroke-width="1.7" /><path d="M217 225L217 233" stroke="#586070" stroke-width="1.7" /><path d="M238 225L238 233" stroke="#586070" stroke-width="1.7" /><path d="M259 225L259 233" stroke="#586070" stroke-width="1.7" /><text x="175" y="251" fill="#805711" font-size="16" font-weight="620" text-anchor="middle">0</text><text x="217" y="251" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">+2</text><path d="M91 112v6h126v-6" fill="none" stroke="#1D1F24" stroke-width="1.5"/><text x="154" y="138" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">≈ 6 letters</text></svg></figure></section>
+<footer><h2>About six letters apart</h2>The offset suggests a physical bump attached to the DNA.</footer>
+</main>
+</body>
+</html>

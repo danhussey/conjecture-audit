@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, initial-scale=1">
+<title>Protein AI spotted repeats. Could it tell which parts pair?</title>
+<style>
+@font-face { font-family:'Newsreader'; src:url('../fonts/newsreader-regular.ttf'); font-weight:200 800; }
+@font-face { font-family:'Newsreader'; src:url('../fonts/newsreader-italic.ttf'); font-weight:200 800; font-style:italic; }
+@font-face { font-family:'Inter'; src:url('../fonts/inter-variable.ttf'); font-weight:100 900; }
+@font-face { font-family:'JetBrains Mono'; src:url('../fonts/jetbrains-mono-variable.ttf'); font-weight:100 800; }
+html,body { margin:0; width:1600px; height:900px; overflow:hidden; background:#FAF8F4; }
+svg { display:block; stroke-linecap:round; stroke-linejoin:round; }
+text { font-kerning:normal; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="headline overview">
+<title id="headline">Protein AI spotted repeats. Could it tell which parts pair?</title>
+<desc id="overview">All four models easily separated repeats from shuffled sequences. Reordering intact modules tested the pairing rule. The two conjectures have separate results. The molecular dynamics comparison was confounded by starting shape.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#FAF8F4" stroke="none" stroke-width="1.5" />
+
+<!-- Heading and evidence key -->
+<rect x="56" y="46" width="5" height="17" rx="0" fill="#B83A1D" stroke="none" stroke-width="1.5" />
+<text x="75" y="60" text-anchor="start" fill="#1D1F24" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">CONJECTURE AUDIT   /   #188 + #45</text>
+<rect x="995" y="47" width="25" height="15" rx="3" fill="#DDE7F0" stroke="#385977" stroke-width="1.65" />
+<text x="1031" y="60" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="15.5" font-weight="510" letter-spacing="0">Solid = observed / tested</text>
+<rect x="1259" y="47" width="25" height="15" rx="3" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="5 4" />
+<text x="1295" y="60" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="15.5" font-weight="510" letter-spacing="0">Dashed = proposed pairing rule</text>
+<text x="55" y="113" text-anchor="start" fill="#1D1F24" font-family="Newsreader" font-size="46" font-weight="510" letter-spacing="-0.9">Protein AI spotted repeats. Could it tell which parts pair?</text>
+<path d="M56 134L1544 134" fill="none" stroke="#DCD6CB" stroke-width="1.4" />
+
+<!-- Repeat versus identical ingredients in shuffled order -->
+<text x="56" y="168" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">NAIVE TEST  /  SEQUENCE ORDER</text>
+<text x="56" y="199" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="23" font-weight="650" letter-spacing="-0.45">Can the models tell a repeat from a scramble?</text>
+<path d="M1044 158L1044 361" fill="none" stroke="#DCD6CB" stroke-width="1.4" />
+<text x="56" y="259" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="635" letter-spacing="0">Repeat</text>
+<rect x="195" y="235" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="210.5" y="260" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">E</text>
+<rect x="229" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="244.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">I</text>
+<rect x="263" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="278.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="297" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="312.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="331" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="346.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">L</text>
+<rect x="365" y="235" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="380.5" y="260" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">K</text>
+<rect x="399" y="235" width="31" height="36" rx="4" fill="#DDE7F0" stroke="#385977" stroke-width="1.4" />
+<text x="414.5" y="260" text-anchor="middle" fill="#385977" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">Q</text>
+<rect x="439" y="235" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="454.5" y="260" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">E</text>
+<rect x="473" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="488.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">I</text>
+<rect x="507" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="522.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="541" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="556.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="575" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="590.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">L</text>
+<rect x="609" y="235" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="624.5" y="260" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">K</text>
+<rect x="643" y="235" width="31" height="36" rx="4" fill="#DDE7F0" stroke="#385977" stroke-width="1.4" />
+<text x="658.5" y="260" text-anchor="middle" fill="#385977" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">Q</text>
+<rect x="683" y="235" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="698.5" y="260" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">E</text>
+<rect x="717" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="732.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">I</text>
+<rect x="751" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="766.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="785" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="800.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="819" y="235" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="834.5" y="260" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">L</text>
+<rect x="853" y="235" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="868.5" y="260" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">K</text>
+<rect x="887" y="235" width="31" height="36" rx="4" fill="#DDE7F0" stroke="#385977" stroke-width="1.4" />
+<text x="902.5" y="260" text-anchor="middle" fill="#385977" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">Q</text>
+<g transform="translate(962 253) " >
+<path d="M-14 0q7 -27 14 0t14 0t14 0t14 0t14 0" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<text x="56" y="313" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="635" letter-spacing="0">Scrambled</text>
+<rect x="195" y="289" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="210.5" y="314" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">K</text>
+<rect x="229" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="244.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="263" y="289" width="31" height="36" rx="4" fill="#DDE7F0" stroke="#385977" stroke-width="1.4" />
+<text x="278.5" y="314" text-anchor="middle" fill="#385977" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">Q</text>
+<rect x="297" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="312.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">L</text>
+<rect x="331" y="289" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="346.5" y="314" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">E</text>
+<rect x="365" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="380.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="399" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="414.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">I</text>
+<rect x="439" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="454.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="473" y="289" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="488.5" y="314" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">K</text>
+<rect x="507" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="522.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">L</text>
+<rect x="541" y="289" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="556.5" y="314" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">E</text>
+<rect x="575" y="289" width="31" height="36" rx="4" fill="#DDE7F0" stroke="#385977" stroke-width="1.4" />
+<text x="590.5" y="314" text-anchor="middle" fill="#385977" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">Q</text>
+<rect x="609" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="624.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">I</text>
+<rect x="643" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="658.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="683" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="698.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="717" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="732.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">L</text>
+<rect x="751" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="766.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">A</text>
+<rect x="785" y="289" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="800.5" y="314" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">K</text>
+<rect x="819" y="289" width="31" height="36" rx="4" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.4" />
+<text x="834.5" y="314" text-anchor="middle" fill="#B83A1D" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">E</text>
+<rect x="853" y="289" width="31" height="36" rx="4" fill="#FBF2DA" stroke="#805711" stroke-width="1.4" />
+<text x="868.5" y="314" text-anchor="middle" fill="#805711" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">I</text>
+<rect x="887" y="289" width="31" height="36" rx="4" fill="#DDE7F0" stroke="#385977" stroke-width="1.4" />
+<text x="902.5" y="314" text-anchor="middle" fill="#385977" font-family="JetBrains Mono" font-size="19" font-weight="620" letter-spacing="0">Q</text>
+<g transform="translate(962 307) " >
+<path d="M-14 1l6 -9 6 23 5 -30 5 16 5 -6 5 13 6 -17 4 24 6 -29 6 19 5 -9 5 15 6 -12" fill="none" stroke="#586070" stroke-width="1.9" />
+</g>
+<path d="M195 228v-6h235v6" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+<rect x="260" y="210" width="105" height="20" rx="0" fill="#FAF8F4" stroke="none" stroke-width="1.5" />
+<text x="312.5" y="226" text-anchor="middle" fill="#385977" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0">repeat unit</text>
+<path d="M439 228v-6h235v6" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+<rect x="504" y="210" width="105" height="20" rx="0" fill="#FAF8F4" stroke="none" stroke-width="1.5" />
+<text x="556.5" y="226" text-anchor="middle" fill="#385977" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0">repeat unit</text>
+<path d="M683 228v-6h235v6" fill="none" stroke="#5C7B99" stroke-width="1.4" />
+<rect x="748" y="210" width="105" height="20" rx="0" fill="#FAF8F4" stroke="none" stroke-width="1.5" />
+<text x="800.5" y="226" text-anchor="middle" fill="#385977" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0">repeat unit</text>
+<text x="56" y="358" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="17" font-weight="530" letter-spacing="0">Same amino acids, different order.</text>
+<rect x="471" y="344" width="15" height="15" rx="3" fill="#F7E3DC" stroke="#B83A1D" stroke-width="1.5" />
+<text x="495" y="358" text-anchor="start" fill="#586070" font-family="Inter" font-size="16" font-weight="480" letter-spacing="0">Charged</text>
+<rect x="629" y="344" width="15" height="15" rx="3" fill="#FBF2DA" stroke="#805711" stroke-width="1.5" />
+<text x="653" y="358" text-anchor="start" fill="#586070" font-family="Inter" font-size="16" font-weight="480" letter-spacing="0">Hydrophobic</text>
+<rect x="826" y="344" width="15" height="15" rx="3" fill="#DDE7F0" stroke="#385977" stroke-width="1.5" />
+<text x="850" y="358" text-anchor="start" fill="#586070" font-family="Inter" font-size="16" font-weight="480" letter-spacing="0">Polar</text>
+<text x="1078" y="168" text-anchor="start" fill="#13685A" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">ALL 4 MODELS SEPARATED THE SEQUENCES</text>
+<text x="1078" y="199" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="19" font-weight="610" letter-spacing="0">ESM-2, ESMFold, Boltz-2 and Chai-1</text>
+<text x="1078" y="240" text-anchor="start" fill="#13685A" font-family="JetBrains Mono" font-size="28" font-weight="660" letter-spacing="0">AUROC 0.93–1.00</text>
+<path d="M1082 267L1534 267" fill="none" stroke="#586070" stroke-width="1.7" />
+<rect x="1502.3600000000001" y="260" width="31.63999999999998" height="14" rx="2" fill="#13685A" stroke="none" stroke-width="1.5" />
+<path d="M1082 257L1082 277" fill="none" stroke="#1D1F24" stroke-width="1.4" />
+<text x="1082" y="297" text-anchor="middle" fill="#586070" font-family="JetBrains Mono" font-size="15" font-weight="470" letter-spacing="0">0</text>
+<path d="M1308.0 257L1308.0 277" fill="none" stroke="#1D1F24" stroke-width="1.4" />
+<text x="1308.0" y="297" text-anchor="middle" fill="#586070" font-family="JetBrains Mono" font-size="15" font-weight="470" letter-spacing="0">0.5 = coin flip</text>
+<path d="M1534 257L1534 277" fill="none" stroke="#1D1F24" stroke-width="1.4" />
+<text x="1534" y="297" text-anchor="middle" fill="#586070" font-family="JetBrains Mono" font-size="15" font-weight="470" letter-spacing="0">1</text>
+<text x="1078" y="333" text-anchor="start" fill="#1D1F24" font-family="Newsreader" font-size="20" font-weight="465" letter-spacing="0" font-style="italic">Like a radio tuning in to a carrier wave without</text>
+<text x="1078" y="357" text-anchor="start" fill="#1D1F24" font-family="Newsreader" font-size="20" font-weight="465" letter-spacing="0" font-style="italic">decoding the message.</text>
+<path d="M56 384L1544 384" fill="none" stroke="#DCD6CB" stroke-width="1.4" />
+
+<!-- Composition-matched double-swap cycle -->
+<text x="56" y="418" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">CAUSAL TEST  /  DOUBLE SWAP</text>
+<text x="56" y="450" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="23" font-weight="650" letter-spacing="-0.45">Does swapping both arms restore pairing?</text>
+<text x="56" y="478" text-anchor="start" fill="#586070" font-family="Inter" font-size="17" font-weight="470" letter-spacing="0">All three designs use the same amino acids in the same amounts. Only the order of the modules changes.</text>
+<text x="208" y="521" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="19" font-weight="655" letter-spacing="0">Matched</text>
+<g transform="translate(199 581) " >
+<path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) " >
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A</text>
+</g>
+<g transform="translate(-54 26) " >
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A′</text>
+</g>
+<path d="M-54 16L-54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+<g transform="translate(54 0) " >
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B</text>
+</g>
+<g transform="translate(54 26) " >
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B′</text>
+</g>
+<path d="M54 16L54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+</g>
+<rect x="98" y="658" width="220" height="34" rx="6" fill="#FFFDF9" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="6 5" />
+<text x="208" y="681" text-anchor="middle" fill="#B83A1D" font-family="Inter" font-size="16.5" font-weight="610" letter-spacing="0">Expected: strong</text>
+<text x="531" y="521" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="19" font-weight="655" letter-spacing="0">Single-swap mismatch</text>
+<g transform="translate(522 581) " >
+<path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) " >
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B</text>
+</g>
+<g transform="translate(-54 26) " >
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A′</text>
+</g>
+<path d="M-58.5 14.5l9.0 9.0m-9.0 0l9.0 -9.0" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+<g transform="translate(54 0) " >
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A</text>
+</g>
+<g transform="translate(54 26) " >
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B′</text>
+</g>
+<path d="M49.5 14.5l9.0 9.0m-9.0 0l9.0 -9.0" fill="none" stroke="#B83A1D" stroke-width="2.3" />
+</g>
+<rect x="421" y="658" width="220" height="34" rx="6" fill="#FFFDF9" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="6 5" />
+<text x="531" y="681" text-anchor="middle" fill="#B83A1D" font-family="Inter" font-size="16.5" font-weight="610" letter-spacing="0">Expected: broken</text>
+<text x="854" y="521" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="19" font-weight="655" letter-spacing="0">Double-swap rescue</text>
+<g transform="translate(845 581) " >
+<path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
+<path d="M-100 64L-111.25 64.0" fill="none" stroke="#A59F93" stroke-width="1.8" />
+<path d="M-118 64l9.00 4.50l-0.00 -9.00Z" fill="#A59F93" stroke="none" stroke-width="0" />
+<g transform="translate(-54 0) " >
+<path d="M-49 -35H49V0H14a14 12 0 0 1 -28 0H-49Z" fill="#F3CF7E" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B</text>
+</g>
+<g transform="translate(-54 26) " >
+<path d="M-49 38V0H-14a14 12 0 0 0 28 0H49V38Z" fill="#FBF2DA" stroke="#805711" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">B′</text>
+</g>
+<path d="M-54 16L-54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+<g transform="translate(54 0) " >
+<path d="M-49 -35H49V0H14l-14 12 -14 -12H-49Z" fill="#B8D1E7" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="-11" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A</text>
+</g>
+<g transform="translate(54 26) " >
+<path d="M-49 38V0H-14l14 12 14 -12H49V38Z" fill="#DDE7F0" stroke="#385977" stroke-width="1.6" />
+<text x="0" y="29" text-anchor="middle" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="680" letter-spacing="0">A′</text>
+</g>
+<path d="M54 16L54 33" fill="none" stroke="#B83A1D" stroke-width="1.65" stroke-dasharray="3 4" />
+</g>
+<rect x="744" y="658" width="220" height="34" rx="6" fill="#FFFDF9" stroke="#B83A1D" stroke-width="1.6" stroke-dasharray="6 5" />
+<text x="854" y="681" text-anchor="middle" fill="#B83A1D" font-family="Inter" font-size="16.5" font-weight="610" letter-spacing="0">Expected: restored</text>
+<path d="M356 597L369.75 597.0" fill="none" stroke="#586070" stroke-width="1.8" />
+<path d="M375 597l-7.00 -3.50l-0.00 7.00Z" fill="#586070" stroke="none" stroke-width="0" />
+<path d="M680 597L693.75 597.0" fill="none" stroke="#586070" stroke-width="1.8" />
+<path d="M699 597l-7.00 -3.50l-0.00 7.00Z" fill="#586070" stroke="none" stroke-width="0" />
+
+<!-- Independent outcomes -->
+<rect x="56" y="712" width="540" height="138" rx="7" fill="#FFFDF9" stroke="#5C7B99" stroke-width="1.5" />
+<text x="77" y="741" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">#188  /  57 DESIGNS  ·  16 ON CHAI-1</text>
+<text x="77" y="771" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="18" font-weight="640" letter-spacing="0">Separation fell for Matched + Rescue vs. Mismatch</text>
+<text x="77" y="816" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="20" font-weight="700" letter-spacing="0">AUROC 0.00–0.67</text>
+<path d="M310 801L570 801" fill="none" stroke="#586070" stroke-width="1.7" />
+<rect x="310" y="794" width="174.20000000000002" height="14" rx="2" fill="#5C7B99" stroke="none" stroke-width="1.5" />
+<path d="M310 791L310 811" fill="none" stroke="#1D1F24" stroke-width="1.4" />
+<text x="310" y="831" text-anchor="middle" fill="#586070" font-family="JetBrains Mono" font-size="15" font-weight="470" letter-spacing="0">0</text>
+<path d="M440.0 791L440.0 811" fill="none" stroke="#1D1F24" stroke-width="1.4" />
+<text x="440.0" y="831" text-anchor="middle" fill="#586070" font-family="JetBrains Mono" font-size="15" font-weight="470" letter-spacing="0">0.5 = coin flip</text>
+<path d="M570 791L570 811" fill="none" stroke="#1D1F24" stroke-width="1.4" />
+<text x="570" y="831" text-anchor="middle" fill="#586070" font-family="JetBrains Mono" font-size="15" font-weight="470" letter-spacing="0">1</text>
+<rect x="615" y="712" width="396" height="138" rx="7" fill="#FFFDF9" stroke="#B83A1D" stroke-width="1.5" />
+<text x="636" y="741" text-anchor="start" fill="#B83A1D" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">#45  /  12 BOLTZ-2 DESIGNS</text>
+<text x="636" y="771" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="17" font-weight="620" letter-spacing="0">Matched ranked last by interface score.</text>
+<text x="636" y="816" text-anchor="start" fill="#B83A1D" font-family="JetBrains Mono" font-size="23" font-weight="670" letter-spacing="0">ipTM AUROC 0.00</text>
+
+<!-- Molecular dynamics starting structures -->
+<rect x="1044" y="408" width="500" height="442" rx="8" fill="#F1EFE8" stroke="#DCD6CB" stroke-width="1.5" />
+<text x="1070" y="440" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="15" font-weight="670" letter-spacing="1.15">MOLECULAR DYNAMICS  /  140 ns</text>
+<text x="1070" y="473" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="24" font-weight="650" letter-spacing="-0.45">The starting-shape trap</text>
+<rect x="1093" y="501" width="116" height="109" rx="7" fill="#E8F0F6" stroke="#5C7B99" stroke-width="1.5" />
+<g transform="translate(1151 554) " >
+<path d="M-18 -26L-18 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M0 -26L0 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M18 -26L18 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<g transform="translate(0 -33) " >
+<path d="M33 0C52 0 52 22 33 22" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<path d="M-18 -4L-18 4" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M0 -4L0 4" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M18 -4L18 4" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<g transform="translate(0 -11) scale(-1 1)" >
+<path d="M33 0C52 0 52 22 33 22" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<path d="M-18 18L-18 26" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M0 18L0 26" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<path d="M18 18L18 26" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />
+<g transform="translate(0 11) " >
+<path d="M33 0C52 0 52 22 33 22" fill="none" stroke="#385977" stroke-width="2" />
+</g>
+<g transform="translate(0 -33) " >
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+<g transform="translate(0 -11) scale(-1 1)" >
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+<g transform="translate(0 11) " >
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+<g transform="translate(0 33) scale(-1 1)" >
+<path d="M-34 -4H22V-8L36 0L22 8V4H-34Z" fill="#5C7B99" stroke="#385977" stroke-width="1.4" />
+</g>
+</g>
+<text x="1250" y="516" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="19" font-weight="660" letter-spacing="0">Matched</text>
+<text x="1250" y="541" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="16.5" font-weight="510" letter-spacing="0">Compact β-like fold</text>
+<text x="1250" y="566" text-anchor="start" fill="#586070" font-family="Inter" font-size="16" font-weight="460" letter-spacing="0">~9.4k atoms · ~9 H-bonds</text>
+<text x="1250" y="597" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="17" font-weight="650" letter-spacing="0">RMSD drift  2.2 Å</text>
+<path d="M1070 630L1518 630" fill="none" stroke="#DCD6CB" stroke-width="1.4" />
+<rect x="1069" y="650" width="164" height="114" rx="7" fill="#E8F0F6" stroke="#5C7B99" stroke-width="1.5" />
+<g transform="translate(1090 685) " >
+<path d="M94 0 C139 0 139 44 94 44" fill="none" stroke="#385977" stroke-width="2" />
+<g transform="translate(0 0) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(16 0) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(32 0) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(48 0) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(64 0) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(80 0) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(0 44) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(16 44) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(32 44) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(48 44) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(64 44) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+<g transform="translate(80 44) " >
+<path d="M0 7Q4 15 9 -4L13 -7Q6 17 0 7Z" fill="#9CB9D0" stroke="#5C7B99" stroke-width="1.5" />
+<path d="M-3 -7Q3 -17 12 6L18 7Q9 -18 -3 -7Z" fill="#5C7B99" stroke="#385977" stroke-width="1.5" />
+</g>
+</g>
+<text x="1250" y="660" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="19" font-weight="660" letter-spacing="0">Mismatch · Rescue</text>
+<text x="1250" y="685" text-anchor="start" fill="#1D1F24" font-family="Inter" font-size="16.5" font-weight="510" letter-spacing="0">Extended helical hairpins</text>
+<text x="1250" y="708" text-anchor="start" fill="#586070" font-family="Inter" font-size="16" font-weight="470" letter-spacing="0">4.1–4.6× bigger water box</text>
+<text x="1250" y="730" text-anchor="start" fill="#586070" font-family="Inter" font-size="16" font-weight="470" letter-spacing="0">0 inter-arm H-bonds</text>
+<text x="1250" y="759" text-anchor="start" fill="#385977" font-family="JetBrains Mono" font-size="17" font-weight="650" letter-spacing="0">RMSD drift  5.5–6.1 Å</text>
+<path d="M1070 782L1518 782" fill="none" stroke="#DCD6CB" stroke-width="1.4" />
+<text x="1070" y="812" text-anchor="start" fill="#1D1F24" font-family="Newsreader" font-size="20" font-weight="500" letter-spacing="0">Drift measured the starting shape. It could</text>
+<text x="1070" y="836" text-anchor="start" fill="#1D1F24" font-family="Newsreader" font-size="20" font-weight="500" letter-spacing="0">not reveal whether the pairing rule worked.</text>
+</svg>
+</body>
+</html>
