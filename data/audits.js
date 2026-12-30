@@ -7,7 +7,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "base_url": "https://danhussey.github.io/conjecture-audit/",
     "repo_url": "https://github.com/danhussey/conjecture-audit",
     "master_colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/reproduce_all_audits.ipynb",
-    "updated_utc": "2026-12-30T05:05:00Z"
+    "updated_utc": "2026-12-30T23:17:39Z"
   },
   "allowed_conjecture_ids": [
     233,
@@ -552,9 +552,9 @@ window.CONJECTURE_AUDIT_DATA = {
         233
       ],
       "code": "#233",
-      "verdict": "REFUTED",
+      "verdict": "CHALLENGED",
       "domain": "Neuroimaging Physics · 3 T MRI",
-      "date": "December 2026",
+      "date": "Updated 31 December 2026",
       "read_time": "6 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_233_mri.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 233",
@@ -567,35 +567,33 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "label": "Anthropic Catalog #233",
           "url": "https://conjectures.claude.com/genome-gazing/233",
-          "version_audited": "v3 · v4-compatible"
+          "version_audited": "v3 audit · v4 reviewed"
         }
       ],
-      "title": "Neuron-free ventricular fluid exceeds cortical grey matter in 3 T slow-wave MRI phase",
+      "title": "Sleep waves and MRI phase share a signal. Where does it come from?",
       "short_title": "3 T MRI phase & sleep slow waves",
-      "dek": "Across 10 simultaneous EEG–fMRI sleep recordings and 8 awake three-echo scans, conventional 3 T gradient-echo MRI phase tracks cerebrospinal fluid dynamics and macroscopic magnetic-field drift rather than direct neuronal currents.",
-      "abstract": "Standard functional MRI measures blood-oxygen-level-dependent (BOLD) contrast, a delayed hemodynamic response peaking several seconds after neural firing. Conjecture #233 proposes that synchronous cortical currents during non-rapid-eye-movement (NREM) sleep slow waves generate magnetic-field perturbations directly detectable in conventional 3 T gradient-echo echo-planar imaging (GE-EPI) MRI phase — the angle of the complex magnetic resonance signal, which shifts proportionally to local magnetic-field changes. Evaluating two public cohorts with neuron-free anatomical negative controls refutes this interpretation. In simultaneous EEG–fMRI sleep recordings (N = 10), EEG slow-wave amplitude correlated more strongly with MRI phase inside neuron-free ventricular cerebrospinal fluid (CSF) than in cortical grey matter in all 10 subjects at peak lag (mean |r| = 0.073 vs. 0.059; Wilcoxon p = 0.0020, peaking near +9 s), while head-motion and respiratory scrubbing reduced zero-lag cortical slow-wave voltage correlation by ~70%. To distinguish fluid inflow from magnetic-field shifts, we analyzed an awake three-echo 3 T dataset (N = 8; echo times TE = 14, 34, and 54 ms): ventricular CSF phase scaled linearly with TE (median R² = 0.992), confirming a magnetic-field shift, but reversed polarity across subjects (5 negative, 3 positive) and co-occurred with outside-head air drift in one scan. Ultra-high-field (7 T+) or field-probe-stabilized protocols remain untested.",
-      "analogy": "In gradient-echo MRI, image magnitude measures signal amplitude, whereas MRI phase accumulates in proportion to local magnetic-field perturbations over the echo time (Δφ = γ ΔB TE). Because respiration, vascular volume changes, and bulk cerebrospinal fluid motion perturb the background magnetic field across the entire cranium, attributing phase shifts to cortical neuronal currents requires showing that cortical grey matter exceeds neuron-free ventricular fluid at zero lag with consistent polarity.",
-      "stat_line": "10 / 10 subjects: ventricular CSF exceeded cortical grey matter (p = 0.002) · ~70% zero-lag drop after motion/respiratory scrubbing · 3-echo CSF R² = 0.99",
+      "dek": "A region selected to capture ventricular fluid tracked sleep-wave amplitude more strongly than a cortical region in all ten recordings. A smaller, direct neuronal contribution remains unresolved.",
+      "abstract": "Correction, 31 December 2026. We previously labelled the conjecture refuted. Our comparison of broad regions cannot rule out a weaker magnetic field with a specific spatial pattern. We also overstated how much the cortical correlation fell after excluding suspect frames. Its mean absolute value fell about 11%. The 70% decrease applied to a standardised score. The underlying tables are unchanged.",
+      "analogy": "A magnetic field extends beyond the cells that generate it. The absence of neurons in ventricular fluid does not make that region magnetically silent. A strong correlation there cautions against inferring a source from correlation strength alone.",
+      "stat_line": "10 of 10 at peak correlation · 9 of 10 at zero delay · neuronal origin unresolved",
       "why_it_matters": [
         {
-          "heading": "Scientific motivation and the direct neuronal-current MRI hypothesis",
+          "heading": "What would count as direct detection?",
           "paragraphs": [
-            "Conventional functional MRI relies on BOLD image magnitude, which reflects slow changes in cerebral blood flow, blood volume, and deoxyhemoglobin concentration arriving several seconds after synaptic activity. By contrast, MRI phase measures the precession angle of transverse proton magnetization accrued between radiofrequency excitation and readout (the echo time, TE). Because any perturbation to the local magnetic field alters proton precession frequency, researchers have long sought to detect the sub-nanotesla magnetic fields generated directly by synchronized postsynaptic currents — an approach termed neuronal-current MRI that could resolve fast electrophysiology throughout deep brain structures on standard 3 T clinical scanners.",
-            "Conjecture #233 proposes that large-amplitude cortical slow oscillations (0.3–2.5 Hz) during human NREM sleep synchronize sufficient numbers of cortical pyramidal neurons to produce directly measurable phase shifts in standard 3 T GE-EPI acquisitions. Because this entry also underwent prominent public revision in Anthropic's catalog following external review, establishing a reproducible negative-control benchmark clarifies what standard 3 T phase acquisitions actually measure."
+            "The conjecture predicts where MRI phase should rise and where it should fall at the instant of a sleep slow wave. Its model uses electrical activity measured on the scalp and the folds of each person’s cortex. Conventional signals from blood flow, breathing and head movement can overlap that prediction."
           ]
         },
         {
-          "heading": "Physiological confounds and rationale for the two-cohort control design",
+          "heading": "What we measured",
           "paragraphs": [
-            "Testing cortical phase correlations in isolation is vulnerable to major physiological confounds. During NREM sleep, cortical slow waves trigger coupled autonomic fluctuations, cerebral blood-volume changes, and macroscopic waves of cerebrospinal fluid pulsing through the cerebral ventricles (Fultz et al., Science 2019), alongside respiratory chest-wall motion that shifts the background static magnetic field (B₀) across the head. Each of these non-neuronal mechanisms is temporally locked to the EEG slow-wave rhythm and alters MRI phase inside cortical voxels.",
-            "We paired two complementary public datasets to separate cortical neuronal currents from these artifacts. First, in simultaneous EEG–fMRI sleep scans (OpenNeuro ds005127, N = 10), we compared cortical grey matter directly against neuron-free ventricular CSF and outside-head background air: a local cortical current cannot generate stronger phase coupling inside neuron-free ventricular fluid than in the cortex itself. Second, because a single-echo sleep scan (TE = 36 ms) cannot distinguish fresh fluid inflow (an echo-time-independent phase offset) from a genuine magnetic-field shift (which scales linearly with TE via Larmor precession, Δφ = γ ΔB TE), we analyzed an awake three-echo 3 T dataset (OpenNeuro ds008792, N = 8; TE = 14, 34, and 54 ms) to decompose inflow intercepts and magnetic-field drift directly inside ventricular CSF."
+            "We tested whether phase tracked the strength of slow waves more closely near the cortical surface than in a central region enriched for fluid. We also looked at instantaneous electrical voltage. Our summary statistic discards the direction of the shift. It cannot test the predicted map of positive and negative changes."
           ]
         }
       ],
       "evidence_paragraphs": [
-        "To test anatomical specificity during sleep, we analyzed simultaneous 61-channel EEG and 3 T single-echo GE-EPI recordings from 10 sleeping adults (OpenNeuro ds005127; TE = 36 ms, repetition time TR = 3.0 s). Each scan was segmented into four non-overlapping compartments: cortical grey matter, deep white matter, neuron-free ventricular CSF, and outside-head background air. Censoring volumes affected by head motion (framewise displacement FD ≥ 0.10 mm) or global respiratory phase excursions retained 4,037 of 5,243 volumes (77.0%).",
-        "If 3 T phase fluctuations reflected neuronal currents, ventricular CSF should remain near baseline relative to cortical grey matter. Instead, EEG slow-wave amplitude–MRI phase correlation (0.3–2.5 Hz Hilbert envelope) was stronger in neuron-free ventricular CSF than in cortical grey matter in 9 of 10 subjects at zero lag (mean |r| = 0.0582 vs. 0.0474; paired Wilcoxon p = 0.0059) and in all 10 of 10 subjects at each participant's peak lag (mean |r| = 0.0731 vs. 0.0589; Wilcoxon p = 0.0020). Group-averaged CSF coupling peaked approximately +9 s after the EEG slow wave, matching the hemodynamic and ventricular CSF pulsation delay characteristic of NREM sleep. Excluding the participant with highest head motion (sub-00067, median FD = 0.143 mm) preserved stronger CSF than cortical correlation in 9 of 9 remaining subjects (Wilcoxon p = 0.0039). Motion and respiratory scrubbing also reduced zero-lag cortical correlation with raw slow-wave voltage by ~70% (group Z-score falling from +4.46 to +1.33, failing a 90-pair cross-subject EEG-swap permutation control at p = 0.076), whereas outside-head air remained null under circular time-shift permutation (Z = +0.28, p = 0.41).",
-        "To determine whether ventricular CSF phase shifts arise from fluid inflow or magnetic-field perturbations, we analyzed three-echo 3 T visual oddball recordings from 8 awake adults (OpenNeuro ds008792; TE = 14.00, 34.14, and 54.26 ms; TR = 0.7 s). Under Larmor precession, a magnetic-field perturbation produces an echo-3 to echo-1 phase ratio of 54.26 / 14.00 = 3.88×, whereas pure time-of-flight fluid inflow produces an echo-time-independent ratio of 1.00×. Inside neuron-free ventricular CSF, event-locked phase scaled linearly with TE (median R² = 0.992; root-mean-square TE3/TE1 ratio = 4.61×, rejecting pure inflow at Wilcoxon p = 0.0078). However, signed echo-3 CSF phase responses reversed polarity across individuals (5 negative, 3 positive, yielding a null signed group mean), equaled or slightly exceeded occipital visual cortex (1.33× ratio, p = 0.15), and in one recording (sub-010) occurred simultaneously in outside-head background air (−9.3 mrad alongside −23.5 mrad in ventricular CSF). Multi-echo linearity therefore demonstrates a true magnetic-field shift, while negative-control compartments show that macroscopic B₀ drift and physiological susceptibility changes — not neuronal currents — dominate 3 T GE-EPI phase."
+        "Across ten recordings, mean absolute correlation at each region’s own strongest lag was 0.073 in the fluid proxy and 0.059 in the cortical proxy. At zero delay the fluid proxy was higher in nine recordings. The group fluid curve reached 0.06052 at +9 seconds and 0.06026 at −3 seconds. Only one person peaked at +9 seconds. A common nine-second delay is not established.",
+        "For instantaneous slow-wave voltage, excluding frames with motion or abrupt phase changes reduced the mean absolute cortical correlation from 0.05279 to 0.04721. The time-shift Z-score fell from 4.46 to 1.33. The Z-score also depends on variability under the control, so these percentages answer different questions.",
+        "In a separate visual task, ventricular phase varied approximately linearly with echo time in eight awake people. Several magnetic sources can produce this behaviour. These scans lacked simultaneous EEG and cannot determine what generated the sleep signal."
       ],
       "figures": [
         {
@@ -605,39 +603,39 @@ window.CONJECTURE_AUDIT_DATA = {
             "hires": "assets/mobile/c233-mobile.png",
             "webp": "assets/mobile/c233-mobile.webp",
             "preview": "assets/mobile/c233-mobile-preview.webp",
-            "height": 7215,
-            "preview_height": 1194
+            "height": 6144,
+            "preview_height": 1212
           },
           "webp": "assets/cards/c233_card0_explainer.webp",
           "hires": "assets/cards_hires/c233_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Experimental design: evaluating direct neuronal-current MRI with neuron-free negative controls",
-          "caption": "Conceptual overview of Conjecture #233 and control architecture: delayed hemodynamic BOLD fMRI versus hypothesized zero-lag neuronal-current phase shifts (top), evaluated using four-compartment simultaneous EEG–fMRI sleep controls and three-echo Larmor scaling decomposition (bottom)."
+          "title": "Two tests of MRI phase",
+          "caption": "The sleep comparison and awake echo-time check probe possible confounds. Neither tests the predicted signed field."
         },
         {
           "webp": "assets/cards/c233_card1_slopegraph.webp",
           "hires": "assets/cards_hires/c233_card1_slopegraph.png",
           "label": "Figure 2",
-          "title": "Neuron-free ventricular CSF showed stronger slow-wave phase correlation than cortical grey matter in all 10 subjects",
-          "caption": "Paired peak EEG slow-wave amplitude–MRI phase correlation (|r|) across 10 sleeping adults (OpenNeuro ds005127). Every participant shows higher coupling in neuron-free ventricular CSF (mean 0.0731) than in cortical grey matter (mean 0.0589; paired Wilcoxon p = 0.0020). Excluding the highest-motion subject (dashed line) retains 9 of 9 subjects (p = 0.0039)."
+          "title": "Paired peak correlations",
+          "caption": "Both regions were evaluated at their own strongest delay. All ten comparisons favoured the fluid proxy. Removing the highest-motion participant left nine of nine."
         },
         {
           "webp": "assets/cards/c233_card2_lag_wave.webp",
           "hires": "assets/cards_hires/c233_card2_lag_wave.png",
           "label": "Figure 3",
-          "title": "Ventricular CSF exceeds cortical grey matter across lags and peaks ~9 s after EEG slow waves",
-          "caption": "Lag-resolved cross-correlation between EEG slow-wave amplitude and MRI phase from −12 s to +12 s (mean ± SE, N = 10). Ventricular CSF exceeds cortical grey matter across the lag window and peaks near +9 s. Head-motion and respiratory scrubbing reduces zero-lag cortical slow-wave voltage Z-score from +4.46 to +1.33 (~70% reduction); outside-head air remains null (p = 0.41)."
+          "title": "The timing varied between people",
+          "caption": "The highest group value occurred at +9 seconds. The group curve was nearly as high at −3 seconds, the median individual peak."
         },
         {
           "webp": "assets/cards/c233_card3_multiecho_fan.webp",
           "hires": "assets/cards_hires/c233_card3_multiecho_fan.png",
           "label": "Figure 4",
-          "title": "Awake multi-echo ventricular CSF phase scales linearly with echo time but reverses polarity across subjects",
-          "caption": "Ventricular CSF phase shifts across three echo times (TE = 14.00, 34.14, 54.26 ms) in 8 awake subjects (OpenNeuro ds008792). Trajectories scale linearly with TE (median R² = 0.992; RMS TE3/TE1 = 4.61× vs. 3.88× Larmor expectation and 1.00× pure inflow) but divide across opposite polarities (5 negative, 3 positive), with concurrent outside-head air drift in sub-010 (−9.3 mrad air vs. −23.5 mrad CSF)."
+          "title": "Awake echo-time comparison",
+          "caption": "Median fit R² was 0.992. Different signs across people in a separate visual task cannot identify the source during sleep."
         }
       ],
       "metrics_table": {
-        "caption": "Verified cohort statistics across OpenNeuro ds005127 (NREM sleep) and ds008792 (awake three-echo)",
+        "caption": "Selected recordings from OpenNeuro ds005127 and ds008792. CSF and grey matter labels denote proxy masks.",
         "headers": [
           "Test / Compartment",
           "Primary Result",
@@ -664,10 +662,10 @@ window.CONJECTURE_AUDIT_DATA = {
             "9 / 9 CSF > cortex (Wilcoxon p = 0.00391)"
           ],
           [
-            "Zero-lag slow-wave voltage–phase Z-score",
-            "Scrubbed cortex Z = +1.332",
-            "Unscrubbed Z = +4.460 (~70% reduction)",
-            "Cross-subject EEG-swap null (p = 0.076)"
+            "Instantaneous cortical voltage association",
+            "Mean |r| 0.05279 → 0.04721",
+            "Time-shift Z 4.460 → 1.332",
+            "About 11% and 70% decreases respectively"
           ],
           [
             "Outside-head air background control (sleep)",
@@ -679,24 +677,26 @@ window.CONJECTURE_AUDIT_DATA = {
             "Awake 3-echo ventricular CSF scaling (N = 8)",
             "TE3/TE1 = 4.608× (median R² 0.992)",
             "Pure inflow 1.00× · Larmor 3.876×",
-            "Rejects pure inflow (p = 0.0078); 5 neg / 3 pos"
+            "5 negative slopes and 3 positive slopes"
           ]
         ]
       },
       "methods_bullets": [
-        "NREM sleep cohort (OpenNeuro ds005127, CC0, N = 10): simultaneous 61-channel scalp EEG and 3 T single-echo GE-EPI (TE = 36 ms, TR = 3.0 s). Bandpass-filtered 0.3–2.5 Hz slow-wave voltage and Hilbert amplitude-envelope regressors were fit to complex MRI phase and magnitude across cortical grey matter, deep white matter, ventricular CSF, and outside-head air after framewise-displacement (FD < 0.10 mm) and global-phase respiratory censoring (4,037 / 5,243 volumes retained), benchmarked against all 90 cross-subject EEG swaps and voxelwise circular time-shift permutations.",
-        "Awake three-echo cohort (OpenNeuro ds008792, CC0, N = 8): 3 T MAGNETOM Cima.X Fit visual oddball acquisitions (TE = 14.00, 34.14, and 54.26 ms; TR = 0.7 s; 200 trials per subject). Linear regression of event-locked phase Δφ(TE) = φ₀ + Δω·TE separated echo-time-independent inflow intercepts (φ₀) from echo-time-linear Larmor frequency shifts (Δω) across post-stimulus windows w1 (0.1–0.4 s), w2 (0.1–0.9 s), and w3 (0.5–1.5 s)."
+        "OpenNeuro ds005127 (v2.0.3 dataset reference, Picchioni, Duyn and de Zwart). We analysed one simultaneous EEG and MRI run per person. A motion and global phase screen retained 4,037 of 5,243 volumes. The original analysis counted sleep stages but did not restrict the regressions to N2 and N3 sleep.",
+        "Intensity and distance from the head boundary defined approximate tissue masks. We averaged the absolute voxelwise correlations with frontocentral slow-wave amplitude at nine delays from −12 to +12 seconds. The paired test compares participant-level maxima, chosen separately by region.",
+        "OpenNeuro ds008792. We examined ventricular phase over three echo times during an awake visual task in eight different people. The regression had only three points per person."
       ],
       "limitations": [
-        "Compartment-averaged analysis: this study evaluated macroscopic tissue masks and did not fit subject-specific cortical surface dipole cancellation models (sulcal-wall Biot–Savart geometry).",
-        "Scope restricted to conventional 3 T GE-EPI: ultra-high-field (7 T+) acquisitions, spin-echo sequences, or protocols incorporating concurrent nuclear magnetic resonance (NMR) field probes and invasive electrophysiology are not excluded.",
-        "Consistent with Anthropic's subsequent v4 catalog note on #233, respiration- and motion-induced susceptibility shifts satisfy linear echo-time scaling and are unaffected by reversed phase-encoding checks."
+        "The fluid and cortical masks are anatomical approximations. Tissue purity and contamination near boundaries require independent verification.",
+        "We did not fit either individual head model or isolate the subset of regular heartbeats specified in the revised analysis. A small signed field could coexist with our finding.",
+        "The cross-person EEG comparison reuses participants in multiple pairs. Its nominal probability is exploratory. Failure to cross a significance threshold cannot establish absence of a signal.",
+        "The notebook checks exported data. The separate raw-data prototype does not regenerate these tables and should not be used to claim independent replication."
       ],
-      "next_step": "Any prospective direct neuronal-current MRI protocol should combine multi-echo complex phase readouts with alternating readout-gradient polarity, concurrent external B₀ NMR field probes, respiratory belt and end-tidal CO₂ monitoring, cued-breathing calibration runs, and pre-registered ventricular CSF plus outside-head air negative-control masks.",
+      "next_step": "First reproduce the timing and phase sign on development scans. Then compare the predicted and observed signed maps during N2 and N3 sleep, with heartbeat, breathing and motion controls. Report the frontal model and the detailed model separately.",
       "aside_summary": [
         {
           "k": "Verdict",
-          "v": "Refuted (3 T GE-EPI)"
+          "v": "Challenged — unresolved"
         },
         {
           "k": "Sleep Cohort",
@@ -707,63 +707,63 @@ window.CONJECTURE_AUDIT_DATA = {
           "v": "OpenNeuro ds008792 (N = 8)"
         },
         {
-          "k": "Dominant Mechanism",
-          "v": "CSF dynamics & B₀ field drift"
+          "k": "Unresolved question",
+          "v": "Is there a smaller, direct neuronal field?"
         }
       ],
       "checklist": [
-        "Multi-echo complex phase decomposition",
-        "Alternating / bipolar readout gradients",
-        "External B₀ field probes & respiratory monitoring",
-        "Ventricular CSF & outside-head air negative controls"
+        "Validate tissue masks against anatomy",
+        "Check scanner triggers and slice order",
+        "Restrict to eligible sleep and heartbeats",
+        "Test signed predictions against shifted timing"
       ],
       "technical_notes": [
         {
-          "heading": "Prior Neuronal-Current MRI Literature & Sleep CSF Coupling",
-          "body": "Efforts to detect neuronal currents directly by MRI span wire-phantom validations (Bodurka & Bandettini 2002) and blood-free isolated tissue preparations (Petridou et al. 2006; Sundaram et al. 2016), alongside negative in vivo human visual and alpha-rhythm studies at 3 T (Chu et al. 2004; Mandelkow et al. 2007) and replication failures following the 2022–2025 direct imaging of neuronal activity (DIANA) reports. During NREM sleep specifically, Fultz et al. (Science 2019) demonstrated that slow oscillations drive coupled cerebral blood-volume oscillations and macroscopic fourth-ventricle and lateral-ventricle CSF waves — introducing a large, slow-wave-locked non-neuronal phase signal throughout intracranial compartments."
+          "heading": "Which version did we test?",
+          "body": "Version 3 already predicted a spatial field. Version 4, released on 22 December 2026 UTC, expanded the analysis and added a replication appendix. It reports both models in 15 people. This audit uses a different selection of ten recordings. The revision clarified a gap in our test."
         },
         {
-          "heading": "Why Linear Echo-Time Scaling Does Not Isolate Neuronal Magnetic Fields",
-          "body": "Both local neuronal current dipoles and macroscopic respiratory or vascular susceptibility fluctuations perturb the magnetic field ΔB and therefore accumulate phase linearly with echo time (Δφ = γ ΔB TE). In ds008792, neuron-free ventricular CSF exhibits per-subject median R² = 0.9921 and RMS TE3/TE1 = 4.608× — statistically rejecting echo-time-independent fluid inflow (1.00×) while demonstrating that non-neuronal B₀ fluctuations satisfy Larmor scaling inside neuron-free fluid. Excluding sub-010 eliminates outside-head air linearity (group-RMS R² dropping from 0.8859 to 0.0144; TE3/TE1 from 3.174× to 0.789×) while ventricular CSF remains strictly linear (group-RMS R² = 0.9987; per-subject median R² = 0.9893 across N = 7; TE3/TE1 = 4.374×), confirming persistent intracranial field drift even when global extracranial air drift is absent."
+          "heading": "Why timing and sign matter",
+          "body": "The frontal model maps scalp voltage to currents normal to the folded frontal cortex. The detailed model estimates distributed currents across cortical patches. A head model predicts the resulting field along the scanner axis. A matched test compares phase against that signed prediction at each slice time. A stronger unsigned correlation elsewhere does not contradict that prediction."
         }
       ],
-      "bibtex": "@misc{hussey2026_c233,\n  author       = {Daniel Hussey},\n  title        = {Neuron-Free Ventricular Fluid Exceeds Cortical Grey Matter in 3 T Slow-Wave MRI Phase (Conjecture \\#233)},\n  year         = {2026},\n  month        = {dec},\n  howpublished = {Conjecture Audit Open Technical Brief},\n  url          = {https://danhussey.github.io/conjecture-audit/#233}\n}",
+      "bibtex": "@misc{hussey2026_c233,\n  author       = {Daniel Hussey},\n  title        = {Sleep waves and MRI phase share a signal. Where does it come from? (Conjecture \\#233)},\n  year         = {2026},\n  month        = {dec},\n  howpublished = {Conjecture Audit Open Technical Brief},\n  url          = {https://danhussey.github.io/conjecture-audit/#233}\n}",
       "thread": {
         "optionA": {
-          "chars": "277 / 280",
-          "image": "assets/cards/c233_card1_slopegraph.webp",
-          "text": "Can standard 3 T MRI phase detect neuronal magnetic fields directly during sleep slow waves (#233)?\n\nTesting neuron-free ventricular CSF refutes this: CSF correlated more strongly with slow waves than cortical grey matter in 10/10 subjects (p = 0.002).\n\nhttps://danhussey.github.io/conjecture-audit/#233"
+          "chars": "267 / 280",
+          "text": "Correction to our #233 audit. A fluid-rich region tracked sleep-wave amplitude more strongly than the cortical proxy in 10/10 recordings. That comparison cannot rule out the predicted neuronal field. Verdict revised to challenged — unresolved. https://danhussey.github.io/conjecture-audit/#233",
+          "image": "assets/cards/c233_card1_slopegraph.webp"
         },
         "optionB": [
           {
             "label": "Post 1",
-            "chars": "274 / 280",
-            "image": null,
-            "text": "Standard BOLD fMRI tracks delayed blood-oxygenation changes seconds after neural activity.\n\nConjecture #233 asks whether 3 T MRI phase (which measures local magnetic-field shifts) directly detects neuronal currents during NREM sleep slow waves. We tested two public cohorts."
+            "chars": "136 / 280",
+            "text": "Can MRI detect the magnetic fields of neuronal currents during sleep? We revised our #233 verdict. The direct signal remains unresolved.",
+            "image": "assets/cards/c233_card0_explainer.webp"
           },
           {
             "label": "Post 2",
-            "chars": "275 / 280",
-            "image": "assets/cards/c233_card1_slopegraph.webp",
-            "text": "Decisive negative control: ventricular cerebrospinal fluid (CSF) contains zero neurons.\n\nAcross 10 simultaneous EEG–fMRI sleep scans (ds005127), slow-wave amplitude correlated more strongly with MRI phase in CSF than in cortical grey matter in all 10/10 subjects (p = 0.002)."
+            "chars": "139 / 280",
+            "text": "In ten recordings the fluid proxy had a stronger peak association with slow-wave amplitude. This cannot tell us where the field originated.",
+            "image": "assets/cards/c233_card1_slopegraph.webp"
           },
           {
             "label": "Post 3",
-            "chars": "269 / 280",
-            "image": "assets/cards/c233_card2_lag_wave.webp",
-            "text": "Temporal lag analysis confirms a physiological mechanism: CSF coupling exceeds cortex across lags and peaks ~9 s after the EEG slow wave, matching coupled blood-volume and CSF pulsatility.\n\nMotion and respiratory scrubbing reduced zero-lag cortical correlation by ~70%."
+            "chars": "167 / 280",
+            "text": "Only one participant peaked at +9 seconds. Cleaning reduced the mean absolute cortical voltage correlation by about 11%. The previously quoted 70% described a Z-score.",
+            "image": "assets/cards/c233_card2_lag_wave.webp"
           },
           {
             "label": "Post 4",
-            "chars": "271 / 280",
-            "image": "assets/cards/c233_card3_multiecho_fan.webp",
-            "text": "To separate fluid inflow from magnetic-field shifts, we analyzed 8 awake 3-echo scans (TE = 14, 34, 54 ms; ds008792).\n\nVentricular CSF phase scaled linearly with TE (median R² = 0.992), but reversed sign across subjects (5 neg, 3 pos), with outside-air drift in one scan."
+            "chars": "130 / 280",
+            "text": "An awake experiment in eight other people found approximately linear echo-time scaling. Several sources can generate this pattern.",
+            "image": "assets/cards/c233_card3_multiecho_fan.webp"
           },
           {
             "label": "Post 5",
-            "chars": "263 / 280",
-            "image": null,
-            "text": "Conclusion: conventional 3 T GE-EPI phase reflects CSF dynamics and macroscopic B0 drift rather than neuronal currents.\n\nCortical surface dipole models, spin-echo, 7 T+, and B0 field-probe protocols remain untested. One-click Colab & data:\nhttps://danhussey.github.io/conjecture-audit/#233"
+            "chars": "161 / 280",
+            "text": "Next test the predicted positive and negative shifts in each person’s brain at the exact time of each slice. Methods and correction here. https://danhussey.github.io/conjecture-audit/#233",
+            "image": null
           }
         ]
       }
@@ -795,12 +795,12 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "label": "Anthropic Catalog #188",
           "url": "https://conjectures.claude.com/genome-gazing/188",
-          "version_audited": "v1"
+          "version_audited": "v3 · first public release"
         },
         {
           "label": "Anthropic Catalog #45",
           "url": "https://conjectures.claude.com/genome-gazing/45",
-          "version_audited": "v1"
+          "version_audited": "v3 · first public release"
         }
       ],
       "title": "Protein language and structure models recognize sequence periodicity but fail compensatory residue-pairing tests",
@@ -1242,7 +1242,7 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "label": "Anthropic Catalog #98",
           "url": "https://conjectures.claude.com/genome-gazing/98",
-          "version_audited": "v1"
+          "version_audited": "v3 · first public release"
         }
       ],
       "title": "Two evolutionarily distinct CRISPR systems exhibit PAM-localized, strand-shifted Nanopore basecalling disruptions without DNA sequence change",

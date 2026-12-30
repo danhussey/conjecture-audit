@@ -190,6 +190,13 @@ def reproduce_233(checks: list[dict]) -> list[str]:
     assert len(lags) == 9, f"Expected 9 lag bins, got {len(lags)}"
     assert len(vob) == 8, f"Expected 8 multi-echo subjects, got {len(vob)}"
 
+    # The group maximum is distinct from the individual peak distribution.
+    delays = [int(r["env_phi_csf_peak_lag_s"]) for r in sleep]
+    check_close("#233 individual fluid peaks at +9 s", delays.count(9), 1, 0, checks)
+    check_close("#233 median fluid peak lag", statistics.median(delays), -3, 0, checks)
+    check_close("#233 cortical mean absolute voltage correlation after screening",
+                statistics.mean(float(r["sw_gm_abs_r"]) for r in sleep), 0.04721, 1e-5, checks)
+
     # 1. Peak slow-wave envelope -> MRI phase: Ventricular CSF vs Cortical GM (N = 10)
     csf_peak = [float(r["env_phi_csf_peak_abs_r"]) for r in sleep]
     gm_peak = [float(r["env_phi_gm_peak_abs_r"]) for r in sleep]

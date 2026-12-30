@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""End-to-end raw OpenNeuro S3 reproduction pipeline for Conjecture #233.
+"""Historical prototype for #233. This does not reproduce the published tables.
+
+It expects separate phase files and averages EEG within a volume. The audit used
+complex images and per-slice sampling. Use reproduce.py --audit 233 for table checks.
 
 Fetches public 3 T MRI phase/magnitude NIfTI volumes and simultaneous EEG
 recordings directly from anonymous OpenNeuro S3 buckets (no AWS account
@@ -401,7 +404,7 @@ def run_ds008792(raw_dir: Path, out_dir: Path, dry_run: bool) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch raw OpenNeuro ds005127 & ds008792 data and recompute Audit #233 tables.")
+    parser = argparse.ArgumentParser(description="Explore an alternative pipeline. Does not reproduce audit #233.")
     parser.add_argument("--dataset", choices=["ds005127", "ds008792", "all"], default="all")
     parser.add_argument("--raw-dir", type=Path, default=Path("raw_openneuro"))
     parser.add_argument("--out-dir", type=Path, default=Path("out_233"))

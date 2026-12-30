@@ -2,7 +2,7 @@
 
 This directory contains the complete empirical data tables (`reproduce/data/`) and standalone raw-accession pipeline scripts (`reproduce/from_raw/`) for all four published technical briefs on [Conjecture Audit](https://danhussey.github.io/conjecture-audit/):
 
-- **Conjecture #233** — 3 T MRI phase during NREM sleep and awake multi-echo validation
+- **Conjecture #233** — 3 T MRI phase in selected sleep recordings and a separate awake comparison (challenged — unresolved)
 - **Conjectures #188 + #45** — Protein language models, structure co-folding, and 140.0 ns OpenMM molecular dynamics
 - **Conjecture #255** — Bacteriophage cytosine modification and Oxford Nanopore metagenomic dropout
 - **Conjecture #98** — Two-genus CRISPR-associated site-specific DNA modification
@@ -51,7 +51,7 @@ python3 reproduce.py --json
 
 ## Tier 2: One-Click Google Colab Notebooks
 
-Every notebook runs **Part 1** (full statistical verification plus matplotlib summary figures) in under 10 seconds on a free CPU Colab runtime, and includes an optional **Part 2** section to invoke the raw-accession or GPU pipelines.
+The notebooks run **Part 1** (full statistical verification plus matplotlib summary figures) in under 10 seconds on a free CPU Colab runtime, and includes an optional **Part 2** section to invoke the raw-accession or GPU pipelines.
 
 | Notebook | Scope | Open in Google Colab |
 | --- | --- | --- |
@@ -65,16 +65,16 @@ Every notebook runs **Part 1** (full statistical verification plus matplotlib su
 
 ## Tier 3: End-to-End Regeneration from Raw Public Accessions & Models
 
-The standalone scripts in `reproduce/from_raw/` document and execute the full upstream pipelines starting from public repositories and model checkpoints. Every script supports `--dry-run` to inspect exact download and processing commands before transferring multi-gigabyte archives.
+The raw scripts have different scopes. The #233 prototype expects different files and bins EEG by volume. It cannot reproduce the original slice-level analysis. Use the published CSVs for statistical checks.
 
 | Script | Public Accessions / Models | Main Tools | Dry-Run Preview |
 | --- | --- | --- | --- |
-| `from_raw/fetch_and_run_233_openneuro.py` | OpenNeuro `ds005127`, `ds008792` (unsigned S3) | `awscli`, `nibabel`, `mne`, `scipy` | `python3 reproduce/from_raw/fetch_and_run_233_openneuro.py --dry-run` |
+| `from_raw/fetch_and_run_233_openneuro.py` | Prototype only | Different inputs and timing | Use `python3 reproduce.py --audit 233` for the summary check |
 | `from_raw/run_188_45_protein_models.py` | `ESM-2 650M`, `ESMFold`, `Boltz-2.2.1`, `Chai-1 0.6.1`, `OpenMM` | `torch`, `transformers`, `boltz`, `chai_lab`, `openmm` | `python3 reproduce/from_raw/run_188_45_protein_models.py --dry-run` |
 | `from_raw/fetch_and_run_255_ena.py` | ENA `PRJEB90666` (`ERR15468882`, `ERR15479330`, `ERR15463326`), `PRJEB49168` (`ERR7625372`, `ERR7625319`) | `curl`, `minimap2`, `samtools`, `pysam` | `python3 reproduce/from_raw/fetch_and_run_255_ena.py --dry-run` |
 | `from_raw/fetch_and_run_98_sra.py` | SRA `PRJNA1305322` (`SRR35295652`, `SRR34988030`), `SRR23653020`, GenBank `NC_016510.2` | `fasterq-dump`, `megahit`, `minimap2`, `samtools`, `pysam` | `python3 reproduce/from_raw/fetch_and_run_98_sra.py --dry-run` |
 
 ### Notes on Upstream Determinism
-- **MRI (`#233`):** Anonymous S3 sync (`aws s3 sync --no-sign-request s3://openneuro.org/...`) downloads original BIDS NIfTI and EEG files without credentials.
+- **MRI (#233)** — The sleep analysis used complex images from `func-complex`. The prototype assumes separate phase and magnitude inputs.
 - **Protein Models & MD (`#188 + #45`):** Diffusion-based structure predictors (`Boltz-2`, `Chai-1`) and Langevin molecular dynamics (`OpenMM`) depend on random seeds and GPU floating-point ordering; exact numerical outputs match within sampling variance while reproducing the qualitative separation and initial-conformation effect.
 - **Long-Read Genomics (`#255`, `#98`):** All raw FASTQs are downloaded directly from ENA/SRA and aligned deterministically against the published UHGV / GenBank / Illumina-only MEGAHIT references.
