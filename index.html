@@ -948,32 +948,46 @@
     /* Accessible Hover / Focus / Tap Glossary Tooltips (MWG tooltip) */
     .term-tip {
       display: inline;
-      padding: 0 0.08em;
+      padding: 0;
       margin: 0;
       border: 0;
       background: transparent;
       color: inherit;
       font: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      font-style: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
       line-height: inherit;
+      text-align: inherit;
       cursor: help;
-      interest-delay: 140ms 160ms;
-      text-decoration: underline dotted var(--ink-muted) 1.5px;
-      text-underline-offset: 3px;
+      --interest-delay-start: 140ms;
+      --interest-delay-end: 160ms;
+      interest-delay-start: var(--interest-delay-start);
+      interest-delay-end: var(--interest-delay-end);
+      text-decoration: underline dotted color-mix(in srgb, var(--ink-muted) 68%, transparent) 1.25px;
+      text-underline-offset: 3.5px;
+      text-decoration-skip-ink: auto;
       border-radius: 2px;
       transition: background-color 0.14s ease, text-decoration-color 0.14s ease;
     }
     .term-tip:hover,
     .term-tip:focus-visible,
+    .term-tip:is(:interest-source, .interest-source),
     .term-tip[aria-expanded="true"] {
-      background: color-mix(in srgb, var(--cobalt-bg) 70%, transparent);
+      background: color-mix(in srgb, var(--cobalt-bg) 75%, transparent);
       text-decoration-color: var(--cobalt);
+    }
+    body:has(.term-tip:is(:interest-source, [aria-expanded="true"])) .term-tip {
+      --interest-delay-start: 0s;
     }
 
     .tip-pop[popover] {
-      inset: auto;
-      margin: 0;
-      padding: 0.6rem 0.8rem;
-      max-width: min(34ch, calc(100vw - 2rem));
+      padding: 0.65rem 0.85rem;
+      max-width: min(38ch, calc(100vw - 2rem));
+      width: max-content;
       border: 1px solid var(--rule-strong);
       border-radius: 4px;
       background: var(--paper-elev);
@@ -982,11 +996,19 @@
       font-style: normal;
       font-size: 0.82rem;
       font-weight: 420;
-      line-height: 1.48;
+      line-height: 1.5;
+      letter-spacing: normal;
+      text-transform: none;
       text-align: left;
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
       box-shadow: 0 12px 30px rgba(17, 19, 24, 0.16);
       opacity: 0;
       transition: opacity 0.14s ease, display 0.14s allow-discrete, overlay 0.14s allow-discrete;
+    }
+    html[data-theme="dark"] .tip-pop[popover] {
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
     .tip-pop[popover]:popover-open {
       opacity: 1;
@@ -997,18 +1019,19 @@
     .tip-pop .tip-term {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 0.74rem;
+      font-weight: 620;
+      letter-spacing: 0.01em;
+      text-transform: none;
       color: var(--ink);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.24rem;
     }
     @supports (position-area: block-start) {
       .tip-pop[popover] {
+        inset: auto;
+        margin: 0.45rem 0.5rem;
         position-area: block-start;
-        position-try-fallbacks: flip-block, flip-inline;
-        margin-block-end: 0.45rem;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1626,33 +1649,371 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
     const supportsAnchor = typeof CSS !== "undefined" && CSS.supports && CSS.supports("position-area", "block-start");
     const supportsInterest = typeof HTMLButtonElement !== "undefined" && "interestForElement" in HTMLButtonElement.prototype;
 
-    function buildGlossaryRegex(glossary) {
-      const keys = Object.keys(glossary || {}).sort((a, b) => b.length - a.length);
+    if (!supportsHint) {
+      document.addEventListener("beforetoggle", (e) => {
+        const target = e.target;
+        if (e.newState === "open" && target && target.getAttribute && target.getAttribute("popover") === "hint") {
+          try { target.popover = "auto"; } catch (_) {}
+        }
+      }, true);
+    }
+
+    const glossaryCache = new WeakMap();
+
+    function normalizeDef(def) {
+      return String(def || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/[—–-]/g, "-")
+        .replace(/[’']/g, "'");
+    }
+
+    function escapeRx(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function toCiText(s) {
+      let out = "";
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch >= "A" && ch <= "Z") out += `[${ch}${ch.toLowerCase()}]`;
+        else if (ch >= "a" && ch <= "z") out += `[${ch.toUpperCase()}${ch}]`;
+        else if (ch === "å" || ch === "Å") out += "[Åå]";
+        else if (ch === "ö" || ch === "Ö") out += "[Öö]";
+        else if (ch === "'" || ch === "’") out += "['’]";
+        else out += escapeRx(ch);
+      }
+      return out;
+    }
+
+    function buildKeyPattern(rawKey) {
+      const isCodeOrFlag = rawKey.startsWith("--") || /[=_|]/.test(rawKey) || /\.[a-z]{2,4}$/i.test(rawKey);
+      if (isCodeOrFlag) {
+        const pat = escapeRx(rawKey).replace(/\s+/g, "\\s+");
+        return { isExact: true, pattern: pat };
+      }
+
+      const upperCount = (rawKey.match(/[A-Z]/g) || []).length;
+      const hasSpecialSymbol = /[₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹²³Å′→Δφγω·]/.test(rawKey);
+      const hasDigitWithUpper = upperCount >= 1 && /\d/.test(rawKey);
+      const hasSingleCapPrefix = /^[A-Z]-/.test(rawKey);
+      const isExact = rawKey.length <= 4 || upperCount >= 2 || hasSpecialSymbol || hasDigitWithUpper || hasSingleCapPrefix;
+
+      const lastAlpha = rawKey.match(/[A-Za-z]+$/);
+      const lastWord = lastAlpha ? lastAlpha[0] : "";
+      const nonPluralAdj = /^(?:free|rich|matched|based|only)$/i;
+      const quantifierPrefix = /^(?:one|two|three|four|five|six|seven|eight|nine|ten|single|multi)$/i;
+
+      if (!isExact) {
+        let base = rawKey;
+        let suffix = "";
+        if (rawKey.length >= 3 && lastWord.length >= 3 && !/s$/i.test(lastWord) && !nonPluralAdj.test(lastWord)) {
+          if (/helix$/i.test(lastWord)) {
+            base = rawKey.slice(0, -1);
+            suffix = "(?:[Xx]|[Cc][Ee][Ss])";
+          } else if (/[^aeiouAEIOU]y$/i.test(lastWord)) {
+            base = rawKey.slice(0, -1);
+            suffix = "(?:[Yy]|[Ii][Ee][Ss])";
+          } else if (/(?:ch|sh|x)$/i.test(lastWord)) {
+            suffix = "(?:[Ee][Ss])?";
+          } else {
+            suffix = "[Ss]?";
+          }
+        }
+        const tokens = base.split(/(\s+|[-–])/);
+        let pat = "";
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          if (!tok) continue;
+          if (/^\s+$/.test(tok)) {
+            const prev = tokens[i - 1] || "";
+            const next = tokens[i + 1] || "";
+            pat += (/[A-Za-z]$/.test(prev) && /^[A-Za-z]/.test(next)) ? "[\\s-]" : "\\s+";
+          } else if (tok === "-" || tok === "–") {
+            const prev = tokens[i - 1] || "";
+            const next = tokens[i + 1] || "";
+            pat += (/[a-z]{2,}$/.test(prev) && /^[a-z]{2,}/.test(next) && !quantifierPrefix.test(prev)) ? "[-–\\s]" : "[-–]";
+          } else {
+            pat += toCiText(tok);
+          }
+        }
+        return { isExact: false, pattern: pat + suffix };
+      }
+
+      // Case-sensitive exact keys (short acronyms, multi-cap codes, versioned names, symbols)
+      let pat = "";
+      if (rawKey.length >= 5 && /[\s–-]/.test(rawKey)) {
+        const tokens = rawKey.split(/(\s+|[-–])/);
+        for (let i = 0; i < tokens.length; i++) {
+          const tok = tokens[i];
+          if (!tok) continue;
+          if (/^\s+$/.test(tok)) {
+            const prev = tokens[i - 1] || "";
+            const next = tokens[i + 1] || "";
+            pat += (/[A-Za-z]{2,}$/.test(prev) && /^[A-Za-z]/.test(next)) ? "[\\s-]" : "\\s+";
+          } else if (tok === "-" || tok === "–") {
+            pat += "[-–]";
+          } else if (/^[a-z]{3,}$/.test(tok)) {
+            pat += `[${tok[0].toUpperCase()}${tok[0]}]${escapeRx(tok.slice(1))}`;
+          } else {
+            pat += escapeRx(tok).replace(/['’]/g, "['’]");
+          }
+        }
+      } else {
+        pat = escapeRx(rawKey).replace(/[-–]/g, "[-–]").replace(/['’]/g, "['’]");
+      }
+
+      if (/^[A-Z][A-Za-z]+-\d+$/.test(rawKey)) {
+        pat += "(?:\\.\\d+)*";
+      } else if (
+        rawKey.length >= 3
+        && (/^[A-Z]{3,}$/.test(lastWord) || /^[a-z]{3,}$/.test(lastWord))
+        && !/s$/i.test(lastWord)
+        && !nonPluralAdj.test(lastWord)
+      ) {
+        pat += "s?";
+      }
+      return { isExact: true, pattern: pat };
+    }
+
+    function compileGlossary(glossary) {
+      if (!glossary || typeof glossary !== "object") return null;
+      const keys = Object.keys(glossary).filter((k) => k && typeof glossary[k] === "string" && glossary[k].trim());
       if (!keys.length) return null;
-      const escaped = keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-      return new RegExp(`(?<![A-Za-z0-9_-])(${escaped.join("|")})(?![A-Za-z0-9_-])`, "g");
+
+      const cached = glossaryCache.get(glossary);
+      if (cached && cached.keyCount === keys.length) return cached;
+
+      keys.sort((a, b) => b.length - a.length || a.localeCompare(b));
+
+      const entries = [];
+      const exactMap = new Map();
+      const ciExactMap = new Map();
+
+      for (const key of keys) {
+        const def = glossary[key].trim();
+        const normDef = normalizeDef(def);
+        const normPrefix = normDef.length >= 40 ? normDef.slice(0, 40) : normDef;
+        const { isExact, pattern } = buildKeyPattern(key);
+        const entry = {
+          key,
+          def,
+          normDef,
+          normPrefix,
+          isExact,
+          pattern,
+          fullRx: new RegExp(`^(?:${pattern})$`)
+        };
+        entries.push(entry);
+        if (!exactMap.has(key)) exactMap.set(key, entry);
+        if (!isExact) {
+          const low = key.toLowerCase();
+          if (!ciExactMap.has(low)) ciExactMap.set(low, entry);
+        }
+      }
+
+      const rx = new RegExp(
+        `(?<![A-Za-z0-9_])(?<![A-Za-z0-9_]-)(?:${entries.map((e) => e.pattern).join("|")})(?![A-Za-z0-9_])(?![-][A-Za-z0-9_])`,
+        "g"
+      );
+
+      const compiled = {
+        keyCount: keys.length,
+        entries,
+        exactMap,
+        ciExactMap,
+        resolvedCache: new Map(),
+        rx
+      };
+      glossaryCache.set(glossary, compiled);
+      return compiled;
+    }
+
+    function resolveEntry(compiled, surface) {
+      const exact = compiled.exactMap.get(surface);
+      if (exact) return exact;
+      const cached = compiled.resolvedCache.get(surface);
+      if (cached !== undefined) return cached;
+
+      const low = surface.toLowerCase();
+      const ciHit = compiled.ciExactMap.get(low);
+      if (ciHit && ciHit.fullRx.test(surface)) {
+        compiled.resolvedCache.set(surface, ciHit);
+        return ciHit;
+      }
+
+      for (let i = 0; i < compiled.entries.length; i++) {
+        if (compiled.entries[i].fullRx.test(surface)) {
+          compiled.resolvedCache.set(surface, compiled.entries[i]);
+          return compiled.entries[i];
+        }
+      }
+      compiled.resolvedCache.set(surface, null);
+      return null;
+    }
+
+    function matchGlossary(text, seenTerms, onPlain, onTip) {
+      const raw = String(text ?? "");
+      if (!raw) return false;
+      const compiled = compileGlossary(DATA && DATA.glossary);
+      if (!compiled) {
+        onPlain(raw);
+        return false;
+      }
+      const seen = seenTerms || new Set();
+      const rx = compiled.rx;
+      rx.lastIndex = 0;
+      let lastIdx = 0;
+      let prevEnd = -1;
+      let prevEntry = null;
+      let matchedAny = false;
+      let m;
+
+      while ((m = rx.exec(raw)) !== null) {
+        const surface = m[0];
+        const start = m.index;
+        const end = start + surface.length;
+        const entry = resolveEntry(compiled, surface);
+        let skip = !entry || seen.has("k:" + entry.key) || seen.has("d:" + entry.normDef);
+        if (!skip && prevEntry && prevEnd >= 0) {
+          const gap = raw.slice(prevEnd, start);
+          if (
+            (gap === " (" || gap === ", " || gap === " (the ")
+            && prevEntry.normPrefix
+            && prevEntry.normPrefix === entry.normPrefix
+          ) {
+            skip = true;
+          }
+        }
+        if (skip) continue;
+        if (start > lastIdx) onPlain(raw.slice(lastIdx, start));
+        seen.add("k:" + entry.key);
+        seen.add("d:" + entry.normDef);
+        onTip(surface, entry);
+        lastIdx = end;
+        prevEnd = end;
+        prevEntry = entry;
+        matchedAny = true;
+      }
+
+      if (lastIdx < raw.length) onPlain(raw.slice(lastIdx));
+      return matchedAny;
     }
 
     function glossify(text, seenTerms) {
-      const safe = esc(text);
-      const glossary = DATA && DATA.glossary;
-      const rx = buildGlossaryRegex(glossary);
-      if (!rx) return safe;
       const popMode = supportsHint ? "hint" : "auto";
-      return safe.replace(rx, (match) => {
-        if (!glossary[match] || seenTerms.has(match)) return match;
-        seenTerms.add(match);
-        const id = `tip-${++tipSeq}`;
-        const anchor = `--ta-${tipSeq}`;
-        const def = esc(glossary[match]);
-        return `<button type="button" class="term-tip" style="anchor-name:${anchor};" popovertarget="${id}" popovertargetaction="show" interestfor="${id}" aria-describedby="${id}" aria-expanded="false">${match}</button><span id="${id}" class="tip-pop" style="position-anchor:${anchor};" popover="${popMode}" role="tooltip"><strong class="tip-term">${match}</strong>${def}</span>`;
+      const parts = [];
+      matchGlossary(
+        text,
+        seenTerms,
+        (plain) => parts.push(esc(plain)),
+        (surface, entry) => {
+          const id = `tip-${++tipSeq}`;
+          const anchor = `--ta-${tipSeq}`;
+          parts.push(
+            `<button type="button" class="term-tip" style="anchor-name:${anchor};" popovertarget="${id}" popovertargetaction="show" interestfor="${id}" aria-expanded="false">${esc(surface)}</button><span id="${id}" class="tip-pop" style="position-anchor:${anchor};" popover="${popMode}" role="tooltip"><strong class="tip-term">${esc(entry.key)}</strong>${esc(entry.def)}</span>`
+          );
+        }
+      );
+      return parts.join("");
+    }
+
+    function createTipNodes(surface, entry) {
+      const id = `tip-${++tipSeq}`;
+      const anchor = `--ta-${tipSeq}`;
+      const popMode = supportsHint ? "hint" : "auto";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "term-tip";
+      btn.style.setProperty("anchor-name", anchor);
+      btn.setAttribute("popovertarget", id);
+      btn.setAttribute("popovertargetaction", "show");
+      btn.setAttribute("interestfor", id);
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = surface;
+
+      const pop = document.createElement("span");
+      pop.id = id;
+      pop.className = "tip-pop";
+      pop.style.setProperty("position-anchor", anchor);
+      pop.setAttribute("popover", popMode);
+      pop.setAttribute("role", "tooltip");
+
+      const strong = document.createElement("strong");
+      strong.className = "tip-term";
+      strong.textContent = entry.key;
+      pop.appendChild(strong);
+      pop.appendChild(document.createTextNode(entry.def));
+
+      return [btn, pop];
+    }
+
+    function glossifyElementText(el, seenTerms) {
+      if (!el || el.dataset.glossed === "1") return;
+      el.dataset.glossed = "1";
+      const seen = seenTerms || new Set();
+      const skipSelector = "a, button, code, pre, script, style, svg, .tip-pop, .term-tip";
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const parent = node.parentElement;
+          if (!parent || parent.closest(skipSelector)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
       });
+
+      const textNodes = [];
+      let cur;
+      while ((cur = walker.nextNode())) textNodes.push(cur);
+
+      for (const node of textNodes) {
+        const frag = document.createDocumentFragment();
+        const matched = matchGlossary(
+          node.nodeValue,
+          seen,
+          (plain) => frag.appendChild(document.createTextNode(plain)),
+          (surface, entry) => {
+            const [btn, pop] = createTipNodes(surface, entry);
+            frag.appendChild(btn);
+            frag.appendChild(pop);
+          }
+        );
+        if (matched && node.parentNode) {
+          node.parentNode.replaceChild(frag, node);
+        }
+      }
+    }
+
+    function glossifyStaticSections() {
+      const idxPane = document.getElementById("view-index");
+      if (idxPane) {
+        idxPane.querySelectorAll(".hero-lead, .repro-card .repro-head p").forEach((el) => {
+          glossifyElementText(el, new Set());
+        });
+        const seenLedger = new Set();
+        idxPane.querySelectorAll(".ledger-lbl").forEach((el) => {
+          glossifyElementText(el, seenLedger);
+        });
+        bindTooltips(idxPane);
+      }
+
+      const mthPane = document.getElementById("view-methods");
+      if (mthPane) {
+        mthPane.querySelectorAll(".hero-lead, .repro-card .repro-head p, .principle p, .abstract-box p").forEach((el) => {
+          glossifyElementText(el, new Set());
+        });
+        bindTooltips(mthPane);
+      }
     }
 
     function positionFallbackTooltip(btn, pop) {
       if (supportsAnchor) return;
       const r = btn.getBoundingClientRect();
       pop.style.position = "fixed";
+      pop.style.inset = "auto";
+      pop.style.margin = "0";
       pop.style.left = "0px";
       pop.style.top = "0px";
       const pr = pop.getBoundingClientRect();
@@ -1665,8 +2026,40 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
     }
 
     let lastEscDismiss = 0;
+    let lastEscPop = null;
+
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target && e.target.closest && e.target.closest(".term-tip")) {
+        lastEscDismiss = 0;
+        lastEscPop = null;
+      }
+    }, true);
+
+    document.addEventListener("beforetoggle", (e) => {
+      const pop = e.target;
+      if (!pop || !pop.classList || !pop.classList.contains("tip-pop")) return;
+      if (e.newState === "open" && pop === lastEscPop && Date.now() - lastEscDismiss < 450) {
+        e.preventDefault();
+      }
+    }, true);
+
+    document.addEventListener("toggle", (e) => {
+      const pop = e.target;
+      if (!pop || !pop.classList || !pop.classList.contains("tip-pop")) return;
+      const isOpen = e.newState === "open";
+      if (isOpen && pop === lastEscPop && Date.now() - lastEscDismiss < 450) {
+        try { pop.hidePopover(); } catch (_) {}
+        return;
+      }
+      const btn = pop.previousElementSibling;
+      if (btn && btn.classList && btn.classList.contains("term-tip") && btn.getAttribute("popovertarget") === pop.id) {
+        btn.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) positionFallbackTooltip(btn, pop);
+      }
+    }, true);
 
     function bindTooltips(root) {
+      if (!root) return;
       root.querySelectorAll(".term-tip").forEach((btn) => {
         const popId = btn.getAttribute("popovertarget");
         const pop = popId ? document.getElementById(popId) : null;
@@ -1675,9 +2068,14 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
 
         let hideTimer = null;
         const show = (fromFocus = false) => {
-          if (fromFocus && Date.now() - lastEscDismiss < 300) return;
+          if (fromFocus && pop === lastEscPop && Date.now() - lastEscDismiss < 300) return;
           clearTimeout(hideTimer);
           try {
+            document.querySelectorAll(".tip-pop:popover-open").forEach((other) => {
+              if (other !== pop) {
+                try { other.hidePopover(); } catch (_) {}
+              }
+            });
             if (!pop.matches(":popover-open")) pop.showPopover();
             positionFallbackTooltip(btn, pop);
           } catch (_) {}
@@ -1686,14 +2084,8 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
           clearTimeout(hideTimer);
           hideTimer = setTimeout(() => {
             try { if (pop.matches(":popover-open")) pop.hidePopover(); } catch (_) {}
-          }, 130);
+          }, 140);
         };
-
-        pop.addEventListener("toggle", (e) => {
-          const isOpen = e.newState === "open";
-          btn.setAttribute("aria-expanded", String(isOpen));
-          if (isOpen) positionFallbackTooltip(btn, pop);
-        });
 
         if (!supportsInterest) {
           btn.addEventListener("mouseenter", () => show(false));
@@ -1708,12 +2100,17 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        lastEscDismiss = Date.now();
-        document.querySelectorAll(".tip-pop:popover-open").forEach((p) => {
-          try { p.hidePopover(); } catch (_) {}
-        });
+        const openTips = document.querySelectorAll(".tip-pop:popover-open");
+        if (openTips.length) {
+          lastEscDismiss = Date.now();
+          lastEscPop = openTips[openTips.length - 1];
+          e.preventDefault();
+          openTips.forEach((p) => {
+            try { p.hidePopover(); } catch (_) {}
+          });
+        }
       }
-    });
+    }, true);
 
     // Keep article and dialog overviews complete. Only galleries use the short cover.
     function figurePicture(f, { preview = false, slug, index, eager = false } = {}) {
@@ -1759,6 +2156,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
 
       feed.innerHTML = items.map((a) => {
         const colabUrl = a.colab_url || FALLBACK_COLAB[a.slug] || masterColabUrl();
+        const seenCard = new Set();
         return `
         <article class="spread">
           <div class="spread-grid">
@@ -1769,8 +2167,8 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
                 <span class="domain-txt">${esc(a.domain)}</span>
               </div>
               <h2 class="spread-h2"><a href="#${esc(a.slug)}">${esc(a.title)}</a></h2>
-              <p class="spread-dek">${esc(a.dek)}</p>
-              <p class="stat-strip">${esc(a.stat_line)}</p>
+              <p class="spread-dek">${glossify(a.dek, seenCard)}</p>
+              <p class="stat-strip">${glossify(a.stat_line, seenCard)}</p>
               <div class="btn-row">
                 <a href="#${esc(a.slug)}" class="btn-primary">Read brief →</a>
                 <a href="${esc(colabUrl)}" target="_blank" rel="noopener noreferrer" class="btn-colab">Open in Colab ↗</a>
@@ -1790,6 +2188,8 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         </article>
       `;
       }).join("");
+
+      bindTooltips(feed);
     }
 
     function renderPaper(slug, defaultTab = "paper") {
@@ -1799,8 +2199,14 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
 
       const prev = idx > 0 ? DATA.audits[idx - 1] : null;
       const next = idx < DATA.audits.length - 1 ? DATA.audits[idx + 1] : null;
-      const seenPaperTerms = new Set();
-      const seenNoteTerms = new Set();
+
+      // Scoped per-zone deduplication so every visual block stays self-contained without intra-block clutter
+      const seenDek = new Set();
+      const seenTable = new Set();
+      const seenSec3 = new Set();
+      const seenLim = new Set();
+      const seenGlance = new Set();
+      const seenCheck = new Set();
 
       const colabUrl = a.colab_url || FALLBACK_COLAB[a.slug] || masterColabUrl();
       const reproCmd = a.repro_cmd || `python3 reproduce.py --audit ${a.slug}`;
@@ -1810,11 +2216,13 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       const railCmdId = `rail-cmd-${a.slug}`;
       const bibPreId = `bibtex-pre-${a.slug}`;
 
-      const renderFigCard = (f, fi) => `
+      const renderFigCard = (f, fi) => {
+        const seenFig = new Set();
+        return `
         <figure class="essay-fig">
           ${figurePicture(f, { slug: a.slug, index: fi })}
           <figcaption>
-            <span style="flex:1 1 320px;"><strong>${esc(f.label)}</strong>${esc(f.caption)}</span>
+            <span style="flex:1 1 320px;"><strong>${esc(f.label)}</strong>${glossify(f.caption, seenFig)}</span>
             <span class="figure-actions">
               <button type="button" class="btn-mono" data-lb-slug="${esc(a.slug)}" data-lb-idx="${fi}">Expand ⤢</button>
               ${figureLinks(f)}
@@ -1822,6 +2230,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
           </figcaption>
         </figure>
       `;
+      };
       const hasExplainer = a.figures.length > 0 && a.figures[0].is_explainer;
       const explainerHtml = hasExplainer ? renderFigCard(a.figures[0], 0) : "";
       const figsHtml = a.figures
@@ -1834,13 +2243,13 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       const tableHtml = `
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cap-${esc(a.slug)}">
           <table class="data-table">
-            <caption id="cap-${esc(a.slug)}">${esc(t.caption)}</caption>
-            <thead><tr>${t.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+            <caption id="cap-${esc(a.slug)}">${glossify(t.caption, seenTable)}</caption>
+            <thead><tr>${t.headers.map((h) => `<th scope="col">${glossify(h, seenTable)}</th>`).join("")}</tr></thead>
             <tbody>
               ${t.rows.map((r) => `
                 <tr>
-                  <th scope="row">${esc(r[0])}</th>
-                  ${r.slice(1).map((cell, ci) => `<td${ci < r.length - 2 ? ' class="mono"' : ''} data-label="${esc(t.headers[ci + 1] || "")}">${esc(cell)}</td>`).join("")}
+                  <th scope="row">${glossify(r[0], seenTable)}</th>
+                  ${r.slice(1).map((cell, ci) => `<td${ci < r.length - 2 ? ' class="mono"' : ''} data-label="${esc(t.headers[ci + 1] || "")}">${glossify(cell, seenTable)}</td>`).join("")}
                 </tr>
               `).join("")}
             </tbody>
@@ -1916,7 +2325,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
             <span class="domain-txt">${esc(a.domain)}</span>
           </div>
           <h1 class="paper-title" id="paper-h1" tabindex="-1">${esc(a.title)}</h1>
-          <p class="paper-dek">${esc(a.dek)}</p>
+          <p class="paper-dek">${glossify(a.dek, seenDek)}</p>
           <div class="byline-strip">
             <span><strong>${esc(DATA.site.author)}</strong></span>
             <span>·</span>
@@ -1938,43 +2347,46 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <div class="inner-panel" data-ip="paper" ${defaultTab !== "paper" ? "hidden" : ""}>
           <div class="panel-pad biorxiv-grid">
             <article class="manuscript">
-              <p class="glossary-hint">Hover or tap dotted technical terms for standard definitions.</p>
+              <p class="glossary-hint">Hover or tap dotted technical terms for plain-language definitions.</p>
               <div class="abstract-box">
                 <div class="sec-label">Abstract</div>
-                <p>${glossify(a.abstract, seenPaperTerms)}</p>
+                <p>${glossify(a.abstract, new Set())}</p>
               </div>
 
               <aside class="principle-box" aria-label="Measurement Principle">
                 <div class="sec-label">Measurement Principle</div>
-                <p>${glossify(a.analogy, seenPaperTerms)}</p>
+                <p>${glossify(a.analogy, new Set())}</p>
               </aside>
 
               <section class="paper-sec">
                 <h2 class="sec-label">1. Background, Rationale &amp; Overview</h2>
                 ${explainerHtml}
-                ${a.why_it_matters.map((w) => `
+                ${a.why_it_matters.map((w) => {
+                  const seenSub = new Set();
+                  return `
                   <h3>${esc(w.heading)}</h3>
-                  ${w.paragraphs.map((p) => `<p>${glossify(p, seenPaperTerms)}</p>`).join("")}
-                `).join("")}
+                  ${w.paragraphs.map((p) => `<p>${glossify(p, seenSub)}</p>`).join("")}
+                `;
+                }).join("")}
               </section>
 
               <section class="paper-sec">
                 <h2 class="sec-label">2. Results &amp; Controls</h2>
                 ${figsHtml}
-                ${a.evidence_paragraphs.map((p) => `<p>${glossify(p, seenPaperTerms)}</p>`).join("")}
+                ${a.evidence_paragraphs.map((p) => `<p>${glossify(p, new Set())}</p>`).join("")}
                 ${tableHtml}
               </section>
 
               <section class="paper-sec">
                 <h2 class="sec-label">3. Methods &amp; Public Dataset Accessions</h2>
-                <ul>${a.methods_bullets.map((b) => `<li>${glossify(b, seenPaperTerms)}</li>`).join("")}</ul>
+                <ul>${a.methods_bullets.map((b) => `<li>${glossify(b, seenSec3)}</li>`).join("")}</ul>
               </section>
 
               <section class="paper-sec">
                 <h2 class="sec-label">4. Scope Limits &amp; Validation Experiment</h2>
-                <ul>${a.limitations.map((l) => `<li>${glossify(l, seenPaperTerms)}</li>`).join("")}</ul>
+                <ul>${a.limitations.map((l) => `<li>${glossify(l, seenLim)}</li>`).join("")}</ul>
                 <h3>Validation experiment</h3>
-                <p>${glossify(a.next_step, seenPaperTerms)}</p>
+                <p>${glossify(a.next_step, new Set())}</p>
               </section>
             </article>
 
@@ -1982,7 +2394,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
               <div class="rail-block">
                 <h2 class="rail-title">At a Glance</h2>
                 <dl class="rail-dl">
-                  ${a.aside_summary.map((row) => `<div><dt>${esc(row.k)}</dt><dd>${esc(row.v)}</dd></div>`).join("")}
+                  ${a.aside_summary.map((row) => `<div><dt>${glossify(row.k, seenGlance)}</dt><dd>${glossify(row.v, seenGlance)}</dd></div>`).join("")}
                 </dl>
               </div>
               <div class="rail-block">
@@ -2002,7 +2414,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
               </div>
               <div class="rail-block">
                 <h2 class="rail-title">Control Checklist</h2>
-                <ul class="rail-list">${a.checklist.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+                <ul class="rail-list">${a.checklist.map((c) => `<li>${glossify(c, seenCheck)}</li>`).join("")}</ul>
               </div>
               <div class="rail-block">
                 <h2 class="rail-title">Cite or Share</h2>
@@ -2017,12 +2429,15 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
 
         <div class="inner-panel" data-ip="notes" ${defaultTab !== "notes" ? "hidden" : ""}>
           <div class="panel-pad" style="max-width:74ch;">
-            ${a.technical_notes.map((tn) => `
+            ${a.technical_notes.map((tn) => {
+              const seenNote = new Set();
+              return `
               <section class="paper-sec">
                 <h2 class="sec-label">${esc(tn.heading)}</h2>
-                <p>${glossify(tn.body, seenNoteTerms)}</p>
+                <p>${glossify(tn.body, seenNote)}</p>
               </section>
-            `).join("")}
+            `;
+            }).join("")}
             <section class="paper-sec">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
                 <h2 class="sec-label" style="flex:1; margin:0;">BibTeX Citation</h2>
@@ -2070,7 +2485,9 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       mobileDownload.hidden = !f.mobile;
       mobileDownload.href = f.mobile?.hires || "#";
       document.getElementById("lb-download").textContent = f.mobile ? "Desktop PNG ↓" : "PNG ↓";
-      document.getElementById("lb-cap").textContent = f.caption;
+      const lbCap = document.getElementById("lb-cap");
+      lbCap.innerHTML = glossify(f.caption, new Set());
+      bindTooltips(lbCap);
       document.getElementById("lb-download").href = f.hires;
       document.getElementById("lb-count").textContent = `${lbIndex + 1} / ${lbList.length}`;
     }
@@ -2084,6 +2501,9 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
     }
     document.getElementById("lb-prev").addEventListener("click", () => { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; renderLb(); });
     document.getElementById("lb-next").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbList.length; renderLb(); });
+    lbDlg.addEventListener("cancel", (e) => {
+      if (lastEscDismiss && Date.now() - lastEscDismiss < 150) e.preventDefault();
+    });
     lbDlg.addEventListener("close", () => { lbDlg.returnValue = ""; });
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const out = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
@@ -2164,6 +2584,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       const methodsColab = document.getElementById("methods-colab-btn");
       if (homeColab) homeColab.href = mUrl;
       if (methodsColab) methodsColab.href = mUrl;
+      glossifyStaticSections();
       renderFeed();
       applyRoute();
     }
