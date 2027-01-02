@@ -7,7 +7,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "base_url": "https://danhussey.github.io/conjecture-audit/",
     "repo_url": "https://github.com/danhussey/conjecture-audit",
     "master_colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/reproduce_all_audits.ipynb",
-    "updated_utc": "2026-12-30T23:17:39Z"
+    "updated_utc": "2027-01-01T14:00:00Z"
   },
   "allowed_conjecture_ids": [
     233,
@@ -554,7 +554,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "code": "#233",
       "verdict": "CHALLENGED",
       "domain": "Neuroimaging Physics · 3 T MRI",
-      "date": "Updated 31 December 2026",
+      "date": "Updated 1 January 2027",
       "read_time": "6 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_233_mri.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 233",
@@ -573,7 +573,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "title": "Sleep waves and MRI phase share a signal. Where does it come from?",
       "short_title": "3 T MRI phase & sleep slow waves",
       "dek": "A region selected to capture ventricular fluid tracked sleep-wave amplitude more strongly than a cortical region in all ten recordings. A smaller, direct neuronal contribution remains unresolved.",
-      "abstract": "Correction, 31 December 2026. We previously labelled the conjecture refuted. Our comparison of broad regions cannot rule out a weaker magnetic field with a specific spatial pattern. We also overstated how much the cortical correlation fell after excluding suspect frames. Its mean absolute value fell about 11%. The 70% decrease applied to a standardised score. The underlying tables are unchanged.",
+      "abstract": "Correction, 31 December 2026. We previously labelled the conjecture refuted. Our comparison of broad regions cannot rule out a weaker magnetic field with a specific spatial pattern. We also overstated how much the cortical correlation fell after excluding suspect frames. Its mean absolute value fell about 11%. The 70% decrease applied to a standardised score. The underlying tables are unchanged. Update, 1 January 2027. An independent open-source reimplementation of both signed source models across all 127 usable scans (15 sleepers, 41.15 h N2/N3 sleep) reproduced positive zero-lag slopes in 15/15 participants (Detailed 324-patch +1.356 ± 0.113, p = 9.02 × 10⁻⁹; Frontal +0.568 ± 0.113, p = 1.81 × 10⁻⁴) with a null magnitude control (p = 0.86), sharp zero-lag peak, and left–right flip reversal (−0.856), while confirming that single-TE (36 ms), single-scanner re-analysis cannot resolve the physical source.",
       "analogy": "A magnetic field extends beyond the cells that generate it. The absence of neurons in ventricular fluid does not make that region magnetically silent. A strong correlation there cautions against inferring a source from correlation strength alone.",
       "stat_line": "10 of 10 at peak correlation · 9 of 10 at zero delay · neuronal origin unresolved",
       "why_it_matters": [
@@ -766,7 +766,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "image": null
           }
         ]
-      }
+      },
+      "status_banner": "Status (Updated 1 January 2027): Challenged — unresolved. An independent open-source reimplementation across all 127 usable sleep scans (15/15 participants, 41.15 h N2/N3 sleep) reproduced positive signed zero-lag slopes (Detailed 324-patch +1.356 ± 0.113, p = 9.02 × 10⁻⁹; Frontal +0.568 ± 0.113, p = 1.81 × 10⁻⁴; 15/15 positive; magnitude control null, p = 0.86), while confirming that the physical cause (neuronal ΔBz vs. CSF/blood flow, tissue micromotion, or permittivity) remains unresolved on single-TE (36 ms), single-scanner data."
     },
     {
       "slug": "188-45",
@@ -775,9 +776,9 @@ window.CONJECTURE_AUDIT_DATA = {
         45
       ],
       "code": "#188 + #45",
-      "verdict": "REFUTED",
+      "verdict": "UNRESOLVED",
       "domain": "Protein Language & Structure Prediction · Molecular Dynamics",
-      "date": "December 2026",
+      "date": "Updated 1 January 2027",
       "read_time": "7 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_188_45_protein_ml.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 188-45",
@@ -806,7 +807,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "title": "Protein language and structure models recognize sequence periodicity but fail compensatory residue-pairing tests",
       "short_title": "Protein models & residue-pairing hypotheses",
       "dek": "Evaluated as separate benchmark suites, Conjectures #188 and #45 show that four protein models separate periodic repeats from scrambled sequences yet fail composition-matched compensatory double-mutation controls — while 140 ns simulations expose an initial-conformation confound.",
-      "abstract": "Conjectures #188 (Bifidobacterium tandem-repeat proteins) and #45 (aquatic bacteriophage antiparallel strand proteins) independently propose one-to-one residue-pairing codes across adjacent protein strands, raising a common methodological question: do current protein language models and structure predictors detect pairwise residue complementarity or merely primary-sequence periodicity? We evaluated both hypotheses separately using compensatory double-mutation tests that hold sequence length and amino-acid composition constant across matched pairs, single-mutation mismatches, and compensatory double mutants. Across 57 constructs for #188 scored with ESM-2, ESMFold, and Boltz-2 (plus 16 core constructs on Chai-1), all four models separated periodic repeats from scrambled sequences (area under the receiver operating characteristic curve, AUROC 0.93–1.00) but dropped to chance or inversion when distinguishing matched and compensatory pairs from single-mutation mismatches (AUROC 0.00–0.67). Seven 20 ns explicit-solvent OpenMM molecular dynamics trajectories (140.0 ns total) showed lower backbone root-mean-square deviation (RMSD) for the matched construct (2.20 Å vs. 5.49–6.08 Å) solely because Boltz-2 initialized the matched sequence as a compact β-sheet fold and the mutant sequences as extended α-helical hairpins — an initial-conformation confound. In a separate 12-construct Boltz-2 benchmark of #45, two-chain co-folding per-residue confidence favored intended pairs (pLDDT AUROC 0.88), whereas interface confidence ranked them last with steric clashes (ipTM AUROC 0.00). Testing physical pairing requires solution biophysics.",
+      "abstract": "Update, 1 January 2027. Verdict revised from Refuted to Unresolved (no wet-lab ground truth). An independent follow-up audit confirmed zero experimental PDB, UniProt, or literature physical-pairing structures for the discovery families, single-family dependence (F = 1), 0/35 within-group score metrics reaching two-sided permutation p < 0.05 in the positive direction, tiny Chai-1 denominator (G = 3 cycles; 3³ = 27 assignments), and exploratory #45 sample size (6 two-chain designs; 15 assignments). Computational model failure refutes in-silico support, not physical pairing in solution. Conjectures #188 (Bifidobacterium tandem-repeat proteins) and #45 (aquatic bacteriophage antiparallel strand proteins) independently propose one-to-one residue-pairing codes across adjacent protein strands, raising a common methodological question: do current protein language models and structure predictors detect pairwise residue complementarity or merely primary-sequence periodicity? We evaluated both hypotheses separately using compensatory double-mutation tests that hold sequence length and amino-acid composition constant across matched pairs, single-mutation mismatches, and compensatory double mutants. Across 57 constructs for #188 scored with ESM-2, ESMFold, and Boltz-2 (plus 16 core constructs on Chai-1), all four models separated periodic repeats from scrambled sequences (area under the receiver operating characteristic curve, AUROC 0.93–1.00) but dropped to chance or inversion when distinguishing matched and compensatory pairs from single-mutation mismatches (AUROC 0.00–0.67). Seven 20 ns explicit-solvent OpenMM molecular dynamics trajectories (140.0 ns total) showed lower backbone root-mean-square deviation (RMSD) for the matched construct (2.20 Å vs. 5.49–6.08 Å) solely because Boltz-2 initialized the matched sequence as a compact β-sheet fold and the mutant sequences as extended α-helical hairpins — an initial-conformation confound. In a separate 12-construct Boltz-2 benchmark of #45, two-chain co-folding per-residue confidence favored intended pairs (pLDDT AUROC 0.88), whereas interface confidence ranked them last with steric clashes (ipTM AUROC 0.00). Testing physical pairing requires solution biophysics.",
       "analogy": "Randomly scrambling a tandem-repeat protein destroys both its hypothesized inter-strand pairing register and its regular primary-sequence periodicity. Isolating residue-by-residue pairing specificity requires a compensatory double-mutation test — comparing a matched pair, a single-mutation mismatch, and a compensatory double mutant of identical length and amino-acid composition — so that sequence periodicity and bulk composition remain fixed while pairwise complementarity is broken and restored.",
       "stat_line": "Periodic vs. scrambled: AUROC 0.93–1.00 · Compensatory pairing test: 0.00–0.67 · 140 ns MD initial-conformation confound · #45 two-chain ipTM AUROC 0.00",
       "why_it_matters": [
@@ -923,6 +924,7 @@ window.CONJECTURE_AUDIT_DATA = {
         "Conjecture #45 separate antiparallel strand suite: 12 synthetic composition-matched designs (6 single-chain and 6 two-chain co-folding constructs: matched pair, compensatory double mutant, single-pair mismatch, avoided-pair decoy, parallel-orientation decoy, and scrambled control) scored with MSA-free Boltz-2.2.1 including interatomic clash auditing (<1.5 Å)."
       ],
       "limitations": [
+        "Evidence-gap and denominator audit (1 January 2027): zero experimental PDB, UniProt, or literature structures supply ground-truth physical-pairing labels for the discovery families; all synthetic cycles derive from a single protein family (F = 1); Chai-1 ran G = 3 single-chain cycles (27 exact permutations, minimum two-sided p = 0.074); and #45 two-chain ranking used 6 designs (2 positives vs. 4 negatives, 15 assignments), making #45 an exploratory resolution check rather than a calibrated population test.",
         "In silico refutation scope: failure of four MSA-free language and structure-prediction models demonstrates absence of computational evidence for 1:1 residue pairing, but cannot exclude weak physical association in solution.",
         "ESM-2 pseudo-log-likelihood exhibits a small positive paired difference between compensatory double mutants and single-mutation mismatches (+0.0045 two-chain / +0.0070 single-chain nats per residue), reported in full, though 200–400× smaller than the periodic-versus-scrambled shift.",
         "The Conjecture #45 benchmark tested synthetic rule-defined sequences because natural aquatic bacteriophage sequences referenced from restricted metagenomic portals were not publicly retrievable without institutional credentials."
@@ -1001,7 +1003,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "text": "Model failure refutes computational support for 1:1 pairing, not physical binding in solution.\n\nTesting physical pairing requires circular dichroism or calorimetry on an equal-composition matched, mismatch, and compensatory peptide trio.\nhttps://danhussey.github.io/conjecture-audit/#188-45"
           }
         ]
-      }
+      },
+      "status_banner": "Status (Updated 1 January 2027): Unresolved — experimental physical-pairing ground truth is absent. Prior 'Refuted' wording described computational predictor failure on a single synthetic family (F = 1) and must not be equated with experimental refutation of physical pairing. Zero experimental PDB, UniProt, or literature structures exist for the discovery families; Chai-1 evaluated G = 3 cycles (27 exact permutations, mathematically unable to reach two-sided α = 0.05), and #45 had 6 two-chain designs (15 assignments, exploratory)."
     },
     {
       "slug": "255",
@@ -1221,7 +1224,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "text": "Basecall error patterns confirm dense, GCA-sparing cytosine modification on native R10.4.1 pores, warning against Nanopore-only gut virome counts.\n\nIdentifying the exact chemical adduct requires nucleoside LC-MS/MS. One-click Colab & data:\nhttps://danhussey.github.io/conjecture-audit/#255"
           }
         ]
-      }
+      },
+      "status_banner": "Status (January 2027): Confirmed on public multi-platform sequencing data (Oxford Nanopore R9.4.1/R10.4.1, PacBio Revio HiFi, and PCR-amplified Illumina NextSeq 2000 from specimen 21BR240s1). Identifying the exact chemical cytosine adduct requires nucleoside LC-MS/MS."
     },
     {
       "slug": "98",
@@ -1429,7 +1433,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "text": "Nanopore error profiles cannot yet distinguish a covalent base modification from a bulky DNA lesion.\n\nValidation protocol on ATCC 49512: native vs whole-genome-amplified Nanopore sequencing, spacer deletion, and nucleoside LC-MS/MS.\nhttps://danhussey.github.io/conjecture-audit/#98"
           }
         ]
-      }
+      },
+      "status_banner": "Status (January 2027): Confirmed across two evolutionarily unrelated CRISPR systems (Type I-C Cascade and Type II-C Cas9) on public Nanopore and paired Illumina datasets. Identifying the exact chemical adduct requires whole-genome-amplified Nanopore controls, spacer deletion, and LC-MS/MS."
     }
   ]
 };

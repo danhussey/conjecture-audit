@@ -59,6 +59,8 @@
       --pine-bg: #E5F2EE;
       --cobalt: #1D4F96;
       --cobalt-bg: #E8EFF8;
+      --amber: #8C5311;
+      --amber-bg: #F9F0E2;
       --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -81,6 +83,8 @@
       --pine-bg: #142B26;
       --cobalt: #79AEF6;
       --cobalt-bg: #172335;
+      --amber: #E8B165;
+      --amber-bg: #2D2315;
     }
 
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -389,6 +393,19 @@
     .v-REFUTED .badge-dot { background: var(--vermilion); }
     .v-CONFIRMED { color: var(--pine); background: var(--pine-bg); }
     .v-CONFIRMED .badge-dot { background: var(--pine); }
+    .v-UNRESOLVED { color: var(--amber); background: var(--amber-bg); }
+    .v-UNRESOLVED .badge-dot { background: var(--amber); }
+    .status-banner {
+      margin: 0 0 1.25rem;
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--cobalt);
+      background: var(--paper-subtle);
+      border-radius: 2px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+    .status-banner strong { color: var(--ink); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
     .spread-h2 {
       font-family: var(--font-serif);
@@ -1358,8 +1375,8 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <input type="search" id="search-input" class="search-input" placeholder="Filter by #ID, domain, organism, accession, or statistical finding…" aria-label="Filter audits" />
         <div role="group" aria-label="Filter by verdict" style="display:flex; flex-wrap:wrap; gap:0.4rem;">
           <button type="button" class="pill" data-verdict="ALL" aria-pressed="true">All (4)</button>
-          <button type="button" class="pill" data-verdict="REFUTED" aria-pressed="false">Refuted (1)</button>
           <button type="button" class="pill" data-verdict="CHALLENGED" aria-pressed="false">Challenged (1)</button>
+          <button type="button" class="pill" data-verdict="UNRESOLVED" aria-pressed="false">Unresolved (1)</button>
           <button type="button" class="pill" data-verdict="CONFIRMED" aria-pressed="false">Confirmed (2)</button>
         </div>
       </div>
@@ -2166,7 +2183,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
             <div>
               <div class="meta-row">
                 <span class="code-id">${esc(a.code)}</span>
-                <span class="badge v-${esc(a.verdict)}"><span class="badge-dot"></span>${a.verdict === 'CHALLENGED' ? 'Challenged — unresolved' : esc(a.verdict)}</span>
+                <span class="badge v-${esc(a.verdict)}"><span class="badge-dot"></span>${a.verdict === 'CHALLENGED' ? 'Challenged — unresolved' : (a.verdict === 'UNRESOLVED' ? 'Unresolved — no wet-lab ground truth' : esc(a.verdict))}</span>
                 <span class="domain-txt">${esc(a.domain)}</span>
               </div>
               <h2 class="spread-h2"><a href="#${esc(a.slug)}">${esc(a.title)}</a></h2>
@@ -2324,7 +2341,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <header class="paper-masthead">
           <div class="meta-row">
             <span class="code-id">CONJECTURE AUDIT · ${esc(a.code)}</span>
-            <span class="badge v-${esc(a.verdict)}"><span class="badge-dot"></span>${a.verdict === 'CHALLENGED' ? 'Challenged — unresolved' : esc(a.verdict)}</span>
+            <span class="badge v-${esc(a.verdict)}"><span class="badge-dot"></span>${a.verdict === 'CHALLENGED' ? 'Challenged — unresolved' : (a.verdict === 'UNRESOLVED' ? 'Unresolved — no wet-lab ground truth' : esc(a.verdict))}</span>
             <span class="domain-txt">${esc(a.domain)}</span>
           </div>
           <h1 class="paper-title" id="paper-h1" tabindex="-1">${esc(a.title)}</h1>
@@ -2351,6 +2368,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
           <div class="panel-pad biorxiv-grid">
             <article class="manuscript">
               <p class="glossary-hint">Hover or tap dotted technical terms for plain-language definitions.</p>
+              ${a.status_banner ? `<div class="status-banner" role="note"><strong>Status</strong> · ${esc(a.status_banner.replace(/^Status\s*/, ''))}</div>` : ''}
               <div class="abstract-box">
                 <div class="sec-label">Abstract</div>
                 <p>${glossify(a.abstract, new Set())}</p>
