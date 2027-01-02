@@ -3,11 +3,11 @@
     "title": "Conjecture Audit",
     "subtitle": "Independent empirical evaluations of Anthropic's Claude Conjectures",
     "author": "Daniel Hussey",
-    "author_bio": "Third-year medical student and honours mechatronic/space engineer (Sydney, Australia). AI tools assisted with software implementation and literature search; all datasets, negative controls, and statistical analyses were verified manually.",
+    "author_bio": "Medical student and engineer in Sydney, Australia.",
     "base_url": "https://danhussey.github.io/conjecture-audit/",
     "repo_url": "https://github.com/danhussey/conjecture-audit",
     "master_colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/reproduce_all_audits.ipynb",
-    "updated_utc": "2026-12-30T23:17:39Z"
+    "updated_utc": "2027-01-02T00:00:00Z"
   },
   "allowed_conjecture_ids": [
     233,
@@ -380,8 +380,8 @@
     "dinucleotide": "A consecutive two-letter DNA pair along one strand (such as 'CC', two cytosines in a row), analyzed to test how immediate neighboring letters affect base modification.",
     "CC dinucleotide": "Two cytosine letters sitting back-to-back ('CC') along the same DNA strand, tested in Gubaphages to check whether neighboring cytosines carry or escape chemical modification.",
     "CC Dinucleotides": "Two cytosine letters sitting back-to-back ('CC') along the same DNA strand, tested in Gubaphages to check whether neighboring cytosines carry or escape chemical modification.",
-    "CC-sparing": "The refuted secondary hypothesis that adjacent 'CC' cytosines in Gubaphage DNA escape modification; native Nanopore reads instead show high error at CC pairs matching other non-GCA sites.",
-    "CC sparing": "The refuted secondary hypothesis that adjacent 'CC' cytosines in Gubaphage DNA escape modification; native Nanopore reads instead show high error at CC pairs matching other non-GCA sites.",
+    "CC-sparing": "A proposal that pairs of adjacent cytosines would show fewer errors. The observed error rate remained elevated.",
+    "CC sparing": "A proposal that pairs of adjacent cytosines would show fewer errors. The observed error rate remained elevated.",
     "trinucleotide": "A consecutive three-letter DNA word along one strand, such as the 5′-GCA-3′ motif spared from cytosine modification in Gubaphage genomes.",
     "GC content": "The percentage of a genome's DNA letters that are G or C rather than A or T; matching controls on GC content rules out generic composition bias across sequencers.",
     "GC-matched": "Control phage genomes selected to share the same G+C letter percentage (27%–42%) as Gubaphages so base-composition differences cannot explain Nanopore dropout.",
@@ -552,10 +552,10 @@
         233
       ],
       "code": "#233",
-      "verdict": "CHALLENGED",
-      "domain": "Neuroimaging Physics · 3 T MRI",
-      "date": "Updated 31 December 2026",
-      "read_time": "6 min read",
+      "verdict": "OBSERVATION",
+      "domain": "Brain imaging",
+      "date": "2 January 2027",
+      "read_time": "2 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_233_mri.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 233",
       "repro_files": [
@@ -570,31 +570,11 @@
           "version_audited": "v3 audit · v4 reviewed"
         }
       ],
-      "title": "Sleep waves and MRI phase share a signal. Where does it come from?",
-      "short_title": "3 T MRI phase & sleep slow waves",
-      "dek": "A region selected to capture ventricular fluid tracked sleep-wave amplitude more strongly than a cortical region in all ten recordings. A smaller, direct neuronal contribution remains unresolved.",
-      "abstract": "Correction, 31 December 2026. We previously labelled the conjecture refuted. Our comparison of broad regions cannot rule out a weaker magnetic field with a specific spatial pattern. We also overstated how much the cortical correlation fell after excluding suspect frames. Its mean absolute value fell about 11%. The 70% decrease applied to a standardised score. The underlying tables are unchanged.",
-      "analogy": "A magnetic field extends beyond the cells that generate it. The absence of neurons in ventricular fluid does not make that region magnetically silent. A strong correlation there cautions against inferring a source from correlation strength alone.",
-      "stat_line": "10 of 10 at peak correlation · 9 of 10 at zero delay · neuronal origin unresolved",
-      "why_it_matters": [
-        {
-          "heading": "What would count as direct detection?",
-          "paragraphs": [
-            "The conjecture predicts where MRI phase should rise and where it should fall at the instant of a sleep slow wave. Its model uses electrical activity measured on the scalp and the folds of each person’s cortex. Conventional signals from blood flow, breathing and head movement can overlap that prediction."
-          ]
-        },
-        {
-          "heading": "What we measured",
-          "paragraphs": [
-            "We tested whether phase tracked the strength of slow waves more closely near the cortical surface than in a central region enriched for fluid. We also looked at instantaneous electrical voltage. Our summary statistic discards the direction of the shift. It cannot test the predicted map of positive and negative changes."
-          ]
-        }
-      ],
-      "evidence_paragraphs": [
-        "Across ten recordings, mean absolute correlation at each region’s own strongest lag was 0.073 in the fluid proxy and 0.059 in the cortical proxy. At zero delay the fluid proxy was higher in nine recordings. The group fluid curve reached 0.06052 at +9 seconds and 0.06026 at −3 seconds. Only one person peaked at +9 seconds. A common nine-second delay is not established.",
-        "For instantaneous slow-wave voltage, excluding frames with motion or abrupt phase changes reduced the mean absolute cortical correlation from 0.05279 to 0.04721. The time-shift Z-score fell from 4.46 to 1.33. The Z-score also depends on variability under the control, so these percentages answer different questions.",
-        "In a separate visual task, ventricular phase varied approximately linearly with echo time in eight awake people. Several magnetic sources can produce this behaviour. These scans lacked simultaneous EEG and cannot determine what generated the sleep signal."
-      ],
+      "title": "Can MRI detect the electrical activity of a sleeping brain?",
+      "short_title": "Sleep MRI",
+      "dek": "The signal moved in the predicted direction in all 15 people. Its physical source remains uncertain.",
+      "abstract": "The signal followed the predicted direction in this dataset. A slope of one would match the predicted scale. The detailed estimate was larger, and the frontal estimate smaller. Neither establishes a direct electrical origin.",
+      "stat_line": "Positive estimates in 15 people",
       "figures": [
         {
           "is_explainer": true,
@@ -609,164 +589,155 @@
           "webp": "assets/cards/c233_card0_explainer.webp",
           "hires": "assets/cards_hires/c233_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Two tests of MRI phase",
-          "caption": "The sleep comparison and awake echo-time check probe possible confounds. Neither tests the predicted signed field."
+          "title": "Sleep MRI · archived figure 1",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c233_card1_slopegraph.webp",
           "hires": "assets/cards_hires/c233_card1_slopegraph.png",
           "label": "Figure 2",
-          "title": "Paired peak correlations",
-          "caption": "Both regions were evaluated at their own strongest delay. All ten comparisons favoured the fluid proxy. Removing the highest-motion participant left nine of nine."
+          "title": "Sleep MRI · archived figure 2",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c233_card2_lag_wave.webp",
           "hires": "assets/cards_hires/c233_card2_lag_wave.png",
           "label": "Figure 3",
-          "title": "The timing varied between people",
-          "caption": "The highest group value occurred at +9 seconds. The group curve was nearly as high at −3 seconds, the median individual peak."
+          "title": "Sleep MRI · archived figure 3",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c233_card3_multiecho_fan.webp",
           "hires": "assets/cards_hires/c233_card3_multiecho_fan.png",
           "label": "Figure 4",
-          "title": "Awake echo-time comparison",
-          "caption": "Median fit R² was 0.992. Different signs across people in a separate visual task cannot identify the source during sleep."
+          "title": "Sleep MRI · archived figure 4",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         }
       ],
       "metrics_table": {
-        "caption": "Selected recordings from OpenNeuro ds005127 and ds008792. CSF and grey matter labels denote proxy masks.",
+        "caption": "Pooled estimates across 15 people",
         "headers": [
-          "Test / Compartment",
-          "Primary Result",
-          "Control / Reference",
-          "Statistical Evaluation"
+          "Prediction",
+          "Slope",
+          "95% interval"
         ],
         "rows": [
           [
-            "Sleep peak slow-wave amplitude–phase |r| (N = 10)",
-            "Ventricular CSF: 0.07305",
-            "Cortical grey matter: 0.05888",
-            "10 / 10 CSF > cortex (Wilcoxon p = 0.00195)"
+            "Detailed",
+            "1.355",
+            "1.114 to 1.597"
           ],
           [
-            "Sleep zero-lag amplitude–phase |r| (N = 10)",
-            "Ventricular CSF: 0.05818",
-            "Cortical grey matter: 0.04741",
-            "9 / 10 CSF > cortex (Wilcoxon p = 0.0059)"
+            "Frontal",
+            "0.568",
+            "0.326 to 0.809"
           ],
           [
-            "Low-motion sleep subset peak |r| (N = 9)",
-            "Ventricular CSF > cortex",
-            "Excludes sub-00067 (FD 0.143 mm)",
-            "9 / 9 CSF > cortex (Wilcoxon p = 0.00391)"
-          ],
-          [
-            "Instantaneous cortical voltage association",
-            "Mean |r| 0.05279 → 0.04721",
-            "Time-shift Z 4.460 → 1.332",
-            "About 11% and 70% decreases respectively"
-          ],
-          [
-            "Outside-head air background control (sleep)",
-            "Circular-shift Z = +0.277",
-            "Non-tissue background mask",
-            "Null under time-shift permutation (p = 0.413)"
-          ],
-          [
-            "Awake 3-echo ventricular CSF scaling (N = 8)",
-            "TE3/TE1 = 4.608× (median R² 0.992)",
-            "Pure inflow 1.00× · Larmor 3.876×",
-            "5 negative slopes and 3 positive slopes"
+            "Brightness control",
+            "−0.008",
+            "−0.100 to 0.084"
           ]
         ]
       },
-      "methods_bullets": [
-        "OpenNeuro ds005127 (v2.0.3 dataset reference, Picchioni, Duyn and de Zwart). We analysed one simultaneous EEG and MRI run per person. A motion and global phase screen retained 4,037 of 5,243 volumes. The original analysis counted sleep stages but did not restrict the regressions to N2 and N3 sleep.",
-        "Intensity and distance from the head boundary defined approximate tissue masks. We averaged the absolute voxelwise correlations with frontocentral slow-wave amplitude at nine delays from −12 to +12 seconds. The paired test compares participant-level maxima, chosen separately by region.",
-        "OpenNeuro ds008792. We examined ventricular phase over three echo times during an awake visual task in eight different people. The regression had only three points per person."
-      ],
-      "limitations": [
-        "The fluid and cortical masks are anatomical approximations. Tissue purity and contamination near boundaries require independent verification.",
-        "We did not fit either individual head model or isolate the subset of regular heartbeats specified in the revised analysis. A small signed field could coexist with our finding.",
-        "The cross-person EEG comparison reuses participants in multiple pairs. Its nominal probability is exploratory. Failure to cross a significance threshold cannot establish absence of a signal.",
-        "The notebook checks exported data. The separate raw-data prototype does not regenerate these tables and should not be used to claim independent replication."
-      ],
-      "next_step": "First reproduce the timing and phase sign on development scans. Then compare the predicted and observed signed maps during N2 and N3 sleep, with heartbeat, breathing and motion controls. Report the frontal model and the detailed model separately.",
       "aside_summary": [
         {
-          "k": "Verdict",
-          "v": "Challenged — unresolved"
+          "k": "Finding",
+          "v": "Positive estimates in 15 people"
         },
         {
-          "k": "Sleep Cohort",
-          "v": "OpenNeuro ds005127 (N = 10)"
-        },
-        {
-          "k": "Multi-Echo Cohort",
-          "v": "OpenNeuro ds008792 (N = 8)"
-        },
-        {
-          "k": "Unresolved question",
-          "v": "Is there a smaller, direct neuronal field?"
+          "k": "Scope",
+          "v": "Each person contributed repeated scans. Positive estimates can still be uncertain."
         }
       ],
       "checklist": [
-        "Validate tissue masks against anatomy",
-        "Check scanner triggers and slice order",
-        "Restrict to eligible sleep and heartbeats",
-        "Test signed predictions against shifted timing"
+        "Each person contributed repeated scans. Positive estimates can still be uncertain.",
+        "All scans came from one scanner at one echo time. Breathing, slight movements and fluid flow could contribute. A control interval spanning zero does not establish a difference between the two signals."
       ],
       "technical_notes": [
         {
-          "heading": "Which version did we test?",
-          "body": "Version 3 already predicted a spatial field. Version 4, released on 22 December 2026 UTC, expanded the analysis and added a replication appendix. It reports both models in 15 people. This audit uses a different selection of ten recordings. The revision clarified a gap in our test."
+          "heading": "Data behind the comparison",
+          "body": "The original regional analysis summarised ten recordings. The later result combines participant estimates across 41.15 hours of sleep. The 95% intervals use estimated between-person variation and 14 degrees of freedom. Participant uncertainty estimates came from the saved analysis. The detailed slope rounds to 1.355 at three decimal places."
         },
         {
-          "heading": "Why timing and sign matter",
-          "body": "The frontal model maps scalp voltage to currents normal to the folded frontal cortex. The detailed model estimates distributed currents across cortical patches. A head model predicts the resulting field along the scanner axis. A matched test compares phase against that signed prediction at each slice time. A stronger unsigned correlation elsewhere does not contradict that prediction."
+          "heading": "Interpretation",
+          "body": "The signal followed the predicted direction in this dataset. A slope of one would match the predicted scale. The detailed estimate was larger, and the frontal estimate smaller. Neither establishes a direct electrical origin."
+        },
+        {
+          "heading": "Scope of the numerical checks",
+          "body": "The public notebook checks the earlier regional comparison and separate awake measurements. The later pooled estimates were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
         }
       ],
-      "bibtex": "@misc{hussey2026_c233,\n  author       = {Daniel Hussey},\n  title        = {Sleep waves and MRI phase share a signal. Where does it come from? (Conjecture \\#233)},\n  year         = {2026},\n  month        = {dec},\n  howpublished = {Conjecture Audit Open Technical Brief},\n  url          = {https://danhussey.github.io/conjecture-audit/#233}\n}",
-      "thread": {
-        "optionA": {
-          "chars": "267 / 280",
-          "text": "Correction to our #233 audit. A fluid-rich region tracked sleep-wave amplitude more strongly than the cortical proxy in 10/10 recordings. That comparison cannot rule out the predicted neuronal field. Verdict revised to challenged — unresolved. https://danhussey.github.io/conjecture-audit/#233",
-          "image": "assets/cards/c233_card1_slopegraph.webp"
+      "bibtex": "@misc{hussey2027_233,\n  author = {Daniel Hussey},\n  title = {Can MRI detect the electrical activity of a sleeping brain?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#233}\n}",
+      "chart": {
+        "title": "People with a positive estimate",
+        "rows": [
+          [
+            "Detailed prediction",
+            15
+          ],
+          [
+            "Frontal prediction",
+            15
+          ],
+          [
+            "Brightness control",
+            8
+          ]
+        ],
+        "max": 15,
+        "unit": "",
+        "note": "Each person contributed repeated scans. Positive estimates can still be uncertain."
+      },
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "paragraphs": [
+            "A direct measure of electrical activity could help locate brain signals during sleep. Blood flow and movement can also change the scanner signal."
+          ]
         },
-        "optionB": [
-          {
-            "label": "Post 1",
-            "chars": "136 / 280",
-            "text": "Can MRI detect the magnetic fields of neuronal currents during sleep? We revised our #233 verdict. The direct signal remains unresolved.",
-            "image": "assets/cards/c233_card0_explainer.webp"
-          },
-          {
-            "label": "Post 2",
-            "chars": "139 / 280",
-            "text": "In ten recordings the fluid proxy had a stronger peak association with slow-wave amplitude. This cannot tell us where the field originated.",
-            "image": "assets/cards/c233_card1_slopegraph.webp"
-          },
-          {
-            "label": "Post 3",
-            "chars": "167 / 280",
-            "text": "Only one participant peaked at +9 seconds. Cleaning reduced the mean absolute cortical voltage correlation by about 11%. The previously quoted 70% described a Z-score.",
-            "image": "assets/cards/c233_card2_lag_wave.webp"
-          },
-          {
-            "label": "Post 4",
-            "chars": "130 / 280",
-            "text": "An awake experiment in eight other people found approximately linear echo-time scaling. Several sources can generate this pattern.",
-            "image": "assets/cards/c233_card3_multiecho_fan.webp"
-          },
-          {
-            "label": "Post 5",
-            "chars": "161 / 280",
-            "text": "Next test the predicted positive and negative shifts in each person’s brain at the exact time of each slice. Methods and correction here. https://danhussey.github.io/conjecture-audit/#233",
-            "image": null
-          }
-        ]
-      }
+        {
+          "heading": "The hypothesis",
+          "paragraphs": [
+            "The idea is that scalp electrical recordings predict the direction and timing of changes in MRI phase, a property of the recorded signal."
+          ]
+        },
+        {
+          "heading": "What we did",
+          "paragraphs": [
+            "The original analysis compared broad regions in ten recordings. A later analysis tested the predicted direction across 127 scans from 15 people. Repeated scans of one person contribute to a single participant estimate."
+          ]
+        },
+        {
+          "heading": "What we found",
+          "paragraphs": [
+            "In the earlier comparison, the peak association was stronger in fluid spaces than in the cortex in all ten recordings. This comparison could not test the predicted direction. In the later analysis both phase estimates were positive in all 15 people. The brightness control was positive in eight."
+          ]
+        },
+        {
+          "heading": "What we can conclude",
+          "paragraphs": [
+            "The signal followed the predicted direction in this dataset. A slope of one would match the predicted scale. The detailed estimate was larger, and the frontal estimate smaller. Neither establishes a direct electrical origin."
+          ]
+        },
+        {
+          "heading": "What remains uncertain",
+          "paragraphs": [
+            "All scans came from one scanner at one echo time. Breathing, slight movements and fluid flow could contribute. A control interval spanning zero does not establish a difference between the two signals."
+          ]
+        },
+        {
+          "heading": "What would settle it",
+          "paragraphs": [
+            "A separate dataset with independent physiological measurements and different scanner settings could help distinguish those explanations."
+          ]
+        },
+        {
+          "heading": "Reproduce the findings",
+          "paragraphs": [
+            "The public notebook checks the earlier regional comparison and separate awake measurements. The later pooled estimates were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
+          ]
+        }
+      ]
     },
     {
       "slug": "188-45",
@@ -775,10 +746,10 @@
         45
       ],
       "code": "#188 + #45",
-      "verdict": "REFUTED",
-      "domain": "Protein Language & Structure Prediction · Molecular Dynamics",
-      "date": "December 2026",
-      "read_time": "7 min read",
+      "verdict": "MODEL",
+      "domain": "Protein modelling",
+      "date": "2 January 2027",
+      "read_time": "2 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_188_45_protein_ml.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 188-45",
       "repro_files": [
@@ -803,34 +774,11 @@
           "version_audited": "v3 · first public release"
         }
       ],
-      "title": "Protein language and structure models recognize sequence periodicity but fail compensatory residue-pairing tests",
-      "short_title": "Protein models & residue-pairing hypotheses",
-      "dek": "Evaluated as separate benchmark suites, Conjectures #188 and #45 show that four protein models separate periodic repeats from scrambled sequences yet fail composition-matched compensatory double-mutation controls — while 140 ns simulations expose an initial-conformation confound.",
-      "abstract": "Conjectures #188 (Bifidobacterium tandem-repeat proteins) and #45 (aquatic bacteriophage antiparallel strand proteins) independently propose one-to-one residue-pairing codes across adjacent protein strands, raising a common methodological question: do current protein language models and structure predictors detect pairwise residue complementarity or merely primary-sequence periodicity? We evaluated both hypotheses separately using compensatory double-mutation tests that hold sequence length and amino-acid composition constant across matched pairs, single-mutation mismatches, and compensatory double mutants. Across 57 constructs for #188 scored with ESM-2, ESMFold, and Boltz-2 (plus 16 core constructs on Chai-1), all four models separated periodic repeats from scrambled sequences (area under the receiver operating characteristic curve, AUROC 0.93–1.00) but dropped to chance or inversion when distinguishing matched and compensatory pairs from single-mutation mismatches (AUROC 0.00–0.67). Seven 20 ns explicit-solvent OpenMM molecular dynamics trajectories (140.0 ns total) showed lower backbone root-mean-square deviation (RMSD) for the matched construct (2.20 Å vs. 5.49–6.08 Å) solely because Boltz-2 initialized the matched sequence as a compact β-sheet fold and the mutant sequences as extended α-helical hairpins — an initial-conformation confound. In a separate 12-construct Boltz-2 benchmark of #45, two-chain co-folding per-residue confidence favored intended pairs (pLDDT AUROC 0.88), whereas interface confidence ranked them last with steric clashes (ipTM AUROC 0.00). Testing physical pairing requires solution biophysics.",
-      "analogy": "Randomly scrambling a tandem-repeat protein destroys both its hypothesized inter-strand pairing register and its regular primary-sequence periodicity. Isolating residue-by-residue pairing specificity requires a compensatory double-mutation test — comparing a matched pair, a single-mutation mismatch, and a compensatory double mutant of identical length and amino-acid composition — so that sequence periodicity and bulk composition remain fixed while pairwise complementarity is broken and restored.",
-      "stat_line": "Periodic vs. scrambled: AUROC 0.93–1.00 · Compensatory pairing test: 0.00–0.67 · 140 ns MD initial-conformation confound · #45 two-chain ipTM AUROC 0.00",
-      "why_it_matters": [
-        {
-          "heading": "Why Conjectures #188 and #45 are evaluated together, and why scrambled controls are insufficient",
-          "paragraphs": [
-            "Conjecture #188 proposes that tandem peptide repeats in a Bifidobacterium protein family pair across adjacent strands via a specific one-to-one amino-acid complementarity code analogous to DNA base pairing. Conjecture #45 independently proposes a residue-by-residue antiparallel strand-pairing code between paired proteins in aquatic bacteriophages. Although biologically distinct and scored as strictly separate benchmark suites below, both hypotheses encounter the same confounding effect when protein language models and structure predictors are used for computational validation.",
-            "In computational screens of repeat proteins, comparing a native or designed repeat against a randomly scrambled sequence is an inadequate negative control. Scrambling destroys tandem-repeat periodicity, local secondary-structure propensity, and periodic hydropathy patterns simultaneously. Models trained on natural solenoid and β-sheet repeat families consistently assign high likelihood and folding confidence to any periodic repeat relative to a scrambled polypeptide, even when the model has no representation of inter-strand residue-pairing specificity."
-          ]
-        },
-        {
-          "heading": "Compensatory double-mutation controls and initial-conformation confounds",
-          "paragraphs": [
-            "To isolate pairwise residue specificity from sequence periodicity, we constructed compensatory double-mutation panels of identical length and exact amino-acid composition: (i) a matched pair satisfying the proposed pairing rule, (ii) a single-mutation mismatch substituting residues on one strand to disrupt pairing, and (iii) a compensatory double mutant introducing the reciprocal substitution on the opposing strand to restore the proposed pairing rule. Any computational metric sensitive to residue-level pairing must rank both matched and compensatory double-mutant constructs above single-mutation mismatches.",
-            "Applying this experimental design across four neural architectures and explicit-solvent molecular dynamics (MD) identified three distinct methodological failure modes: (1) homotypic residue self-similarity bias in protein language-model contact attention, (2) opposing rankings between local per-residue confidence (pLDDT) and inter-chain interface confidence (ipTM) in two-chain co-folding, and (3) an initial-conformation confound in short MD trajectories, where simulations initialized from upstream predicted structures reflect initial fold assignment rather than thermodynamic pairing stability."
-          ]
-        }
-      ],
-      "evidence_paragraphs": [
-        "We evaluated Conjectures #188 and #45 as separate suites. For Conjecture #188, we scored 57 length- and composition-matched synthetic Bifidobacterium repeat constructs across ESM-2 (650M parameters), ESMFold, and Boltz-2.2.1, alongside 16 core constructs (12 single-chain and 4 two-chain co-folding designs) on Chai-1 (v0.6.1). All four models strongly separated periodic repeat constructs from composition-matched scrambled controls: AUROC = 1.00 on ESM-2 pseudo-log-likelihood and contact attention, 0.93 on ESMFold inter-arm predicted aligned error (PAE), 0.97 on Boltz-2 two-chain co-folding pLDDT, and 1.00 on Chai-1 single-chain predicted template modeling score (pTM).",
-        "When evaluated on the compensatory double-mutation test — comparing matched and compensatory double-mutant constructs against single-mutation mismatches of identical amino-acid composition — every model failed. ESM-2 anti-diagonal contact attention inverted completely (AUROC = 0.00) because introducing a single-strand mismatch aligned identical aromatic residues across strands (homotypic Trp:Trp and His:His pairs), eliciting stronger self-similarity attention than the hypothesized heterotypic Trp:His pair. ESMFold inter-arm PAE dropped to non-significant discrimination (AUROC = 0.67, one-sided Mann–Whitney p = 0.145). Boltz-2 two-chain co-folding yielded AUROC = 0.39 on pLDDT and 0.53 on ipTM (p = 0.446), folding constructs into α-helices with 0 of 18 expected inter-strand β-sheet hydrogen bonds. Chai-1 single-chain pTM and pLDDT both fell to AUROC = 0.67 (p = 0.274), collapsing all nine periodic constructs (matched, mismatch, and compensatory) into identical geometries with zero inter-strand Trp–His π-stacking contacts. Across all 53 evaluated metrics for #188, none significantly separated paired constructs from single-mutation mismatches.",
-        "To test whether physics-based atomistic relaxation could resolve pairing specificity where static structure predictors failed, we ran seven 20.0 ns explicit-solvent OpenMM MD simulations (140.0 ns total: three matched, two single-mutation mismatch, and two compensatory double-mutant replicates) initialized directly from Boltz-2 predicted coordinates. Although backbone Cα RMSD remained lower in matched trajectories (2.20 Å) than in mismatch (6.08 Å) or compensatory double-mutant (5.49 Å) trajectories, inspecting the initial t = 0 structures revealed an initial-conformation confound. Boltz-2 had initialized the matched construct as a compact β-sheet fold (~9,400 solvated atoms, maintaining ~8.5 inter-arm hydrogen bonds), whereas both mismatch and compensatory double-mutant constructs were initialized as extended α-helical hairpins requiring 4.1–4.6× larger periodic water boxes (~38,200–42,500 solvated atoms) and zero inter-arm hydrogen bonds. Because 20 ns of unbiased MD cannot cross global folding barriers between extended α-helices and compact β-sheets, RMSD differences solely reflected upstream initial fold assignment.",
-        "In a separate 12-construct Boltz-2.2.1 benchmark of Conjecture #45 (6 single-chain folding and 6 two-chain co-folding designs spanning matched, compensatory double mutant, single-pair mismatch, avoided-pair decoy, parallel-orientation decoy, and scrambled controls), single-chain pTM performed at random chance (intended pairs vs. decoys AUROC = 0.50, two-sided p = 1.00). In two-chain co-folding, per-residue and interface metrics pointed in opposite directions: per-residue pLDDT ranked the matched pair first (0.727; intended pairs vs. decoys AUROC = 0.88), whereas inter-chain ipTM ranked the wrong-orientation parallel decoy first (0.630) and placed the matched pair last (0.522; ipTM AUROC = 0.00), with all five severe steric clashes (<1.5 Å interatomic distance) occurring in the matched complex."
-      ],
+      "title": "Can protein models tell which parts of a protein fit together?",
+      "short_title": "Protein pairing",
+      "dek": "Four models recognised repeating patterns. The scores gave no reliable answer about which parts actually pair up. The physical question remains open.",
+      "abstract": "The results give a reason to be cautious about using model confidence to infer physical pairing. The models could distinguish patterns very well while disagreeing about the proposed contacts. These data leave both pairing rules unresolved.",
+      "stat_line": "Two scores gave conflicting rankings",
       "figures": [
         {
           "is_explainer": true,
@@ -845,163 +793,153 @@
           "webp": "assets/cards/c188_c45_card0_explainer.webp",
           "hires": "assets/cards_hires/c188_c45_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Experimental design: separating sequence periodicity from residue-pairing specificity via compensatory double mutations",
-          "caption": "Methodological overview of Conjectures #188 and #45: naive periodic-versus-scrambled comparisons test sequence periodicity alone (top), whereas composition-matched compensatory double-mutation controls isolate pairwise residue specificity alongside initial-conformation checks for short MD simulations (bottom)."
+          "title": "Protein pairing · archived figure 1",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/card1_grammar_vs_pairing.webp",
           "hires": "assets/cards_hires/card1_grammar_vs_pairing.png",
           "label": "Figure 2",
-          "title": "Four protein prediction models detect sequence periodicity but fail compensatory pairing controls",
-          "caption": "AUROC comparison (0.50 = random chance). Across Conjecture #188, periodic repeats versus scrambled controls (blue) achieve AUROC 0.93–1.00, whereas matched plus compensatory double mutants versus single-mutation mismatches (red) fall to 0.00–0.67 (Boltz-2 row reports two-chain co-folding pLDDT for both metrics). The separate Conjecture #45 row shows Boltz-2 two-chain co-folding ipTM AUROC = 0.00."
+          "title": "Protein pairing · archived figure 2",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/card3_md_starting_basin.webp",
           "hires": "assets/cards_hires/card3_md_starting_basin.png",
           "label": "Figure 3",
-          "title": "Apparent 140 ns molecular dynamics separation reflects an upstream initial-conformation confound",
-          "caption": "Backbone Cα RMSD over 20.0 ns across seven explicit-solvent OpenMM trajectories (140.0 ns total; 1-ns rolling mean). Matched trajectories (blue) remain near 2.20 Å because Boltz-2 initialized them in a compact fold (~9,400 atoms, ~8.5 sustained inter-arm hydrogen bonds), whereas single-mutation mismatch and compensatory double-mutant trajectories (red) were initialized as extended α-helical hairpins in 4.1–4.6× larger water boxes with 0 inter-arm hydrogen bonds."
+          "title": "Protein pairing · archived figure 3",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/card2_c45_inversion.webp",
           "hires": "assets/cards_hires/card2_c45_inversion.png",
           "label": "Figure 4",
-          "title": "Conjecture #45 two-chain co-folding: per-residue pLDDT favors intended pairs while interface ipTM ranks them last",
-          "caption": "Metric rank inversion across six two-chain Boltz-2.2.1 constructs for Conjecture #45. Per-residue pLDDT ranks the matched pair highest (0.727; intended pairs vs. decoys AUROC = 0.88), whereas inter-chain ipTM ranks the parallel-orientation decoy first (0.630) and the matched pair last (0.522, containing all 5 steric clashes <1.5 Å; AUROC = 0.00)."
+          "title": "Protein pairing · archived figure 4",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         }
       ],
       "metrics_table": {
-        "caption": "Separated Conjecture #188 (4 models + 140.0 ns OpenMM MD) and Conjecture #45 (12 Boltz-2 constructs) results",
+        "caption": "Ranking results across two tasks",
         "headers": [
-          "Benchmark Suite & Model",
-          "Periodicity / Local Metric",
-          "Compensatory / Interface Test",
-          "Identified Confound or Failure Mode"
+          "Comparison",
+          "Result"
         ],
         "rows": [
           [
-            "#188 · ESM-2 650M (57 constructs)",
-            "Periodic vs. scrambled: 1.00",
-            "Pairing AUROC 0.00 (contact head)",
-            "Homotypic Trp:Trp / His:His self-similarity inversion"
+            "Repeat versus scrambled",
+            "93–100%"
           ],
           [
-            "#188 · ESMFold (57 constructs)",
-            "Periodic vs. scrambled: 0.93",
-            "Pairing AUROC 0.67 (p = 0.145)",
-            "Sequence periodicity dominates; insensitive to swaps"
+            "Proposed versus mismatched",
+            "0–67%"
           ],
           [
-            "#188 · Boltz-2.2.1 (57 constructs)",
-            "Periodic vs. scrambled: 0.97",
-            "Two-chain pLDDT 0.39 / ipTM 0.53",
-            "α-Helical bias; 0 / 18 inter-strand β-sheet H-bonds"
+            "Local confidence, separate test",
+            "7 of 8"
           ],
           [
-            "#188 · Chai-1 0.6.1 (16 core constructs)",
-            "Periodic vs. scrambled: 1.00",
-            "Single-chain pTM AUROC 0.67 (p = 0.274)",
-            "All 9 periodic constructs collapse to same geometry"
-          ],
-          [
-            "#188 · OpenMM MD (7 × 20 ns = 140.0 ns)",
-            "Compact matched construct: 2.20 Å",
-            "Extended mutant constructs: 5.49–6.08 Å",
-            "Initial-conformation confound (4.1–4.6× water box)"
-          ],
-          [
-            "#45 · Boltz-2.2.1 two-chain (12 total)",
-            "Intended vs. decoys pLDDT: 0.88",
-            "Intended vs. decoys ipTM: 0.00",
-            "Parallel decoy ranked first (0.630); 5 clashes in matched"
+            "Interface confidence, separate test",
+            "0 of 8"
           ]
         ]
       },
-      "methods_bullets": [
-        "Conjecture #188 compensatory double-mutation suite: 57 length- and composition-matched synthetic Bifidobacterium tandem-repeat constructs (matched pair, single-mutation mismatch, compensatory double mutant, and scrambled control across single-chain linker variants and two-chain co-folding) evaluated with ESM-2 650M, ESMFold, and multiple-sequence-alignment-free (MSA-free) Boltz-2.2.1 (plus 60 five-sample Boltz-2 diffusion runs), and 16 core constructs (12 single-chain + 4 two-chain) evaluated with Chai-1 v0.6.1 (use_esm_embeddings=True).",
-        "Explicit-solvent OpenMM 8.6.1 molecular dynamics: 7 trajectories × 20.0 ns = 140.0 ns total (AMBER14SB + TIP3P water, 150 mM NaCl, 300 K; 3 matched, 2 single-mutation mismatch, and 2 compensatory double-mutant replicates) initialized from Boltz-2 coordinates, audited by t = 0 solvation-box atom counts and inter-arm backbone hydrogen-bond geometry.",
-        "Conjecture #45 separate antiparallel strand suite: 12 synthetic composition-matched designs (6 single-chain and 6 two-chain co-folding constructs: matched pair, compensatory double mutant, single-pair mismatch, avoided-pair decoy, parallel-orientation decoy, and scrambled control) scored with MSA-free Boltz-2.2.1 including interatomic clash auditing (<1.5 Å)."
-      ],
-      "limitations": [
-        "In silico refutation scope: failure of four MSA-free language and structure-prediction models demonstrates absence of computational evidence for 1:1 residue pairing, but cannot exclude weak physical association in solution.",
-        "ESM-2 pseudo-log-likelihood exhibits a small positive paired difference between compensatory double mutants and single-mutation mismatches (+0.0045 two-chain / +0.0070 single-chain nats per residue), reported in full, though 200–400× smaller than the periodic-versus-scrambled shift.",
-        "The Conjecture #45 benchmark tested synthetic rule-defined sequences because natural aquatic bacteriophage sequences referenced from restricted metagenomic portals were not publicly retrievable without institutional credentials."
-      ],
-      "next_step": "Synthesize one matched peptide pair, one single-mutation mismatch, and one compensatory double mutant of identical amino-acid composition and measure thermal denaturation or binding enthalpy by circular dichroism (CD) spectroscopy or isothermal titration calorimetry (ITC). A genuine pairwise code requires destabilization in the single-mutation mismatch and thermodynamic restoration in the compensatory double mutant.",
       "aside_summary": [
         {
-          "k": "Verdict",
-          "v": "Refuted (in silico)"
+          "k": "Finding",
+          "v": "Two scores gave conflicting rankings"
         },
         {
-          "k": "#188 Benchmark",
-          "v": "57 constructs · 4 models · 140 ns MD"
-        },
-        {
-          "k": "#45 Benchmark",
-          "v": "12 Boltz-2 constructs (separate)"
-        },
-        {
-          "k": "Experimental Validation",
-          "v": "Peptide CD / ITC compensatory trio"
+          "k": "Scope",
+          "v": "The same six designs contributed to eight comparisons."
         }
       ],
       "checklist": [
-        "Report #188 and #45 benchmarks separately",
-        "Test matched + compensatory > mismatch at fixed composition",
-        "Compare two-chain ipTM and steric clashes against pLDDT",
-        "Audit t = 0 coordinate topology before interpreting short MD"
+        "The same six designs contributed to eight comparisons.",
+        "The first test drew its synthetic examples from one protein family. One model saw only a subset. The second test used synthetic examples and had just two predicted matches among its six two-chain designs. Simulations also began from different shapes, so differences in movement are hard to interpret. Neither test supplied direct measurements of which pairs bind."
       ],
       "technical_notes": [
         {
-          "heading": "Software Schema Notes for Reproducing Boltz-2 and Chai-1 Benchmarks",
-          "body": "Two implementation details affect automated scoring of multi-model folding outputs: first, single-chain monomer predictions in Boltz-2.2.1 write iptm = 0.0 as a schema placeholder rather than an interface estimate, so inter-strand interface confidence must be evaluated exclusively in two-chain co-folding mode; second, chai_lab v0.6.1 omits predicted aligned error (PAE) matrices from scores.npz, requiring evaluation via pTM, ipTM, pLDDT, inter-strand backbone hydrogen bonds, and residue-register distances."
+          "heading": "Data behind the comparison",
+          "body": "The first test used ESM-2, ESMFold, Boltz-2 and Chai-1. Three score files have 57 records each and the fourth has 16. The comparisons use subsets. The second test uses six two-chain examples, with two intended matches. Shared designs make the eight rankings dependent."
         },
         {
-          "heading": "Why Initial-Conformation Audits Are Essential in Short Molecular Dynamics",
-          "body": "Twenty nanoseconds of unbiased explicit-solvent MD cannot sample transitions across large free-energy barriers separating a compact β-sheet fold from an extended α-helical hairpin. When an upstream diffusion or folding model assigns different initial folds to sequence variants — here differing by 4.1–4.6× in solvated system atom count (~9,400 vs. ~38,200–42,500 atoms) and ~8.5 sustained versus 0 inter-arm hydrogen bonds — trajectory RMSD reflects kinetic retention of the initial conformation rather than sequence-specific pairing free energy."
+          "heading": "Interpretation",
+          "body": "The results give a reason to be cautious about using model confidence to infer physical pairing. The models could distinguish patterns very well while disagreeing about the proposed contacts. These data leave both pairing rules unresolved."
+        },
+        {
+          "heading": "Scope of the numerical checks",
+          "body": "The command python3 reproduce.py --audit 188-45 passed 27 checks on archived outputs. The two rankings above can also be counted directly in c45_boltz2_scores.csv. This verifies the reported scores without rerunning the models or establishing physical binding."
         }
       ],
-      "bibtex": "@misc{hussey2026_c188_c45,\n  author       = {Daniel Hussey},\n  title        = {Protein Language and Structure Models Recognize Sequence Periodicity but Fail Compensatory Residue-Pairing Tests (Conjectures \\#188 and \\#45)},\n  year         = {2026},\n  month        = {dec},\n  howpublished = {Conjecture Audit Open Technical Brief},\n  url          = {https://danhussey.github.io/conjecture-audit/#188-45}\n}",
-      "thread": {
-        "optionA": {
-          "chars": "274 / 280",
-          "image": "assets/cards/card1_grammar_vs_pairing.webp",
-          "text": "Do protein models detect the 1:1 residue-pairing codes proposed in Conjectures #188 & #45?\n\nFour models separate periodic repeats from scrambled controls (AUROC 0.93–1.00), but fail composition-matched compensatory double-mutation tests (0.00–0.67).\n\nhttps://danhussey.github.io/conjecture-audit/#188-45"
+      "bibtex": "@misc{hussey2027_188-45,\n  author = {Daniel Hussey},\n  title = {Can protein models tell which parts of a protein fit together?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#188-45}\n}",
+      "chart": {
+        "title": "Intended pairs ranked higher",
+        "rows": [
+          [
+            "Local confidence",
+            7
+          ],
+          [
+            "Interface confidence",
+            0
+          ]
+        ],
+        "max": 8,
+        "unit": " / 8",
+        "note": "The same six designs contributed to eight comparisons."
+      },
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "paragraphs": [
+            "Researchers use predicted structures to choose which ideas to pursue. A model can give a high score because a protein has a familiar pattern. That leaves room for a mistake if the scientific question concerns how two specific parts fit together."
+          ]
         },
-        "optionB": [
-          {
-            "label": "Post 1",
-            "chars": "255 / 280",
-            "image": "assets/cards/card1_grammar_vs_pairing.webp",
-            "text": "Conjectures #188 (Bifidobacterium tandem repeats) and #45 (aquatic phage strands) propose 1:1 amino-acid pairing rules.\n\nEvaluating them together tests a general benchmark flaw: scrambling a repeat destroys sequence periodicity, confounding pairing tests."
-          },
-          {
-            "label": "Post 2",
-            "chars": "270 / 280",
-            "image": null,
-            "text": "To isolate pairwise specificity on #188 (57 constructs), we held length and amino-acid counts fixed across matched pairs, single-mutation mismatches, and compensatory double mutants.\n\nESM-2, ESMFold, Boltz-2, and Chai-1 all fell to chance or inversion (AUROC 0.00–0.67)."
-          },
-          {
-            "label": "Post 3",
-            "chars": "263 / 280",
-            "image": "assets/cards/card3_md_starting_basin.webp",
-            "text": "In 140 ns of OpenMM explicit-solvent MD, the matched construct showed lower RMSD (2.20 Å vs 5.49–6.08 Å).\n\nAuditing t = 0 coordinates exposed an initial-conformation confound: Boltz-2 initialized matched as a compact fold and mutants as extended helical hairpins."
-          },
-          {
-            "label": "Post 4",
-            "chars": "267 / 280",
-            "image": "assets/cards/card2_c45_inversion.webp",
-            "text": "In a separate 12-construct Boltz-2 benchmark of #45, two-chain co-folding metrics diverged:\n\nPer-residue pLDDT favored intended pairs (AUROC 0.88), whereas interface ipTM ranked a parallel-orientation decoy first and the matched pair last with 5 clashes (AUROC 0.00)."
-          },
-          {
-            "label": "Post 5",
-            "chars": "261 / 280",
-            "image": null,
-            "text": "Model failure refutes computational support for 1:1 pairing, not physical binding in solution.\n\nTesting physical pairing requires circular dichroism or calorimetry on an equal-composition matched, mismatch, and compensatory peptide trio.\nhttps://danhussey.github.io/conjecture-audit/#188-45"
-          }
-        ]
-      }
+        {
+          "heading": "The hypothesis",
+          "paragraphs": [
+            "Two proposals describe rules for how individual building blocks on neighbouring protein strands might pair up. One concerns repetitive bacterial proteins (#188), the other proteins from viruses that infect bacteria (#45). The review asks whether model scores can distinguish the pairings each rule predicts."
+          ]
+        },
+        {
+          "heading": "What we did",
+          "paragraphs": [
+            "The first comparison asked whether four models could distinguish repeating sequences from scrambled ones. A harder comparison kept the overall ingredients the same and asked whether scores favoured sequences that followed the proposed rule. A separate analysis of the second proposal compared two kinds of confidence score from the same model."
+          ]
+        },
+        {
+          "heading": "What we found",
+          "paragraphs": [
+            "For the bacterial proteins, the models ranked a repeating sequence above a scrambled one in roughly 93–100% of comparisons. On the harder question, the corresponding figures ranged from 0% to 67% across the reported scores. A random ranking averages 50%. A score of zero means the ranking ran entirely in the opposite direction.",
+            "For the viral proteins, six two-chain designs gave eight comparisons between predicted matches and mismatches. Confidence in the local structure favoured the predicted match in seven of eight comparisons. Confidence in how the chains fit together favoured it in none. Those comparisons reuse the same six designs."
+          ]
+        },
+        {
+          "heading": "What we can conclude",
+          "paragraphs": [
+            "The results give a reason to be cautious about using model confidence to infer physical pairing. The models could distinguish patterns very well while disagreeing about the proposed contacts. These data leave both pairing rules unresolved."
+          ]
+        },
+        {
+          "heading": "What remains uncertain",
+          "paragraphs": [
+            "The first test drew its synthetic examples from one protein family. One model saw only a subset. The second test used synthetic examples and had just two predicted matches among its six two-chain designs. Simulations also began from different shapes, so differences in movement are hard to interpret. Neither test supplied direct measurements of which pairs bind.",
+            "With two intended matches among six designs, there are just 15 possible choices of the two positive labels. The eight rankings share designs."
+          ]
+        },
+        {
+          "heading": "What would settle it",
+          "paragraphs": [
+            "The decisive evidence would be independently measured pairings across several unrelated families. Those measurements would let us judge which model scores, if any, predict actual contacts."
+          ]
+        },
+        {
+          "heading": "Reproduce the findings",
+          "paragraphs": [
+            "The command python3 reproduce.py --audit 188-45 passed 27 checks on archived outputs. The two rankings above can also be counted directly in c45_boltz2_scores.csv. This verifies the reported scores without rerunning the models or establishing physical binding."
+          ]
+        }
+      ]
     },
     {
       "slug": "255",
@@ -1009,10 +947,10 @@
         255
       ],
       "code": "#255",
-      "verdict": "CONFIRMED",
-      "domain": "Viral Epigenomics · Long-Read Metagenomics",
-      "date": "December 2026",
-      "read_time": "6 min read",
+      "verdict": "OBSERVATION",
+      "domain": "Gut virus surveys",
+      "date": "2 January 2027",
+      "read_time": "2 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_255_gubaphage.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 255",
       "repro_files": [
@@ -1025,33 +963,11 @@
           "version_audited": "v1"
         }
       ],
-      "title": "Motif-dependent cytosine modifications cause a 17.7-fold Oxford Nanopore detection dropout in human gut Gubaphages",
-      "short_title": "Gubaphage cytosine modification & Nanopore dropout",
-      "dek": "Paired sequencing of a single human stool specimen across Oxford Nanopore, PacBio HiFi, and Illumina confirms motif-dependent Nanopore basecalling error and severe metagenomic detection dropout across Flandersviridae bacteriophages.",
-      "abstract": "Many bacteriophages enzymatically modify genomic cytosines to evade bacterial restriction systems. Conjecture #255 proposes that several clades of human gut Gubaphages (Flandersviridae) carry dense covalent cytosine modifications sparing 5′-GCA-3′ motifs that disrupt native Oxford Nanopore ionic-current basecalling. To isolate covalent base modification from sequence divergence or library quality, we compared reads generated from a single human stool specimen (21BR240s1) across Oxford Nanopore R10.4.1 (native ionic current), PacBio Revio HiFi (native multi-pass optical consensus), and Illumina NextSeq 2000 (PCR-amplified DNA lacking native modifications) against a 300-genome Unified Human Gastrointestinal Virome (UHGV) panel. PacBio HiFi detected 53 Gubaphage genomes versus 3 on Nanopore R10.4.1 (a 17.7-fold reduction), even though Nanopore detected nearly twice as many GC-matched control phages in the same specimen (23 vs. 12). Across historical R9.4.1 and modern R10.4.1 runs, sequenced-strand Gubaphage cytosine error was elevated outside GCA motifs (24.4% vs. 6.7% on R10.4.1, odds ratio = 4.52; ~51% vs. 16%–21% on R9.4.1), persisted at CC dinucleotides, dropped by 19.6–29.1 percentage points inside AT-rich 1-kb windows, and disappeared on PCR-amplified Illumina reads (1.7% vs. 1.5%, p = 0.59). Determining the exact chemical group requires nucleoside LC-MS/MS.",
-      "analogy": "Oxford Nanopore basecallers decode nucleotide sequence from ionic-current steps as native, unamplified DNA passes through a protein nanopore; dense covalent base modifications absent from basecaller training sets distort current profiles and prevent read alignment. Comparing native Nanopore, native PacBio circular-consensus optical sequencing, and PCR-amplified Illumina sequencing on DNA from a single biological specimen separates covalent modifications (erased during PCR amplification) from genuine nucleotide divergence.",
-      "stat_line": "Single stool specimen: 53 PacBio HiFi vs. 3 Nanopore Gubaphages (controls: 12 vs. 23) · 24.4% vs. 6.7% cytosine error outside GCA (OR 4.52) · Illumina p = 0.59",
-      "why_it_matters": [
-        {
-          "heading": "Biological background: bacteriophage cytosine modification and metagenomic dropout",
-          "paragraphs": [
-            "In the evolutionary conflict between bacteriophages and bacterial hosts, many phages covalently hypermodify cytosines in their double-stranded DNA genomes — attaching hydroxymethyl, glycosyl, or amino-acid-derived chemical groups — to block cleavage by host restriction endonucleases. Gubaphages (classified within the family Flandersviridae) represent one of the most abundant bacteriophage lineages infecting human gut bacteria.",
-            "Conjecture #255 proposes that multiple Gubaphage branches carry a dense cytosine modification covering most genomic cytosines while largely sparing 5′-GCA-3′ trinucleotide motifs (with a secondary suggestion from prior deamination assays that CC dinucleotides might also be spared). Because Oxford Nanopore sequencers measure native unamplified DNA directly, extensive out-of-distribution cytosine modifications can elevate basecalling error sharply enough that standard alignment pipelines fail to detect abundant Gubaphage genomes in Nanopore-based human gut virome surveys."
-          ]
-        },
-        {
-          "heading": "Experimental rationale: three orthogonal sequencing chemistries on a single stool specimen",
-          "paragraphs": [
-            "Comparing phage recovery across different donors or separate studies cannot distinguish covalent DNA modification from donor microbiome variation, DNA extraction bias, flow-cell degradation, or true sequence divergence from catalog reference genomes.",
-            "Analyzing DNA from a single human stool specimen (21BR240s1, European Nucleotide Archive (ENA) PRJEB90666) sequenced on three orthogonal platforms alongside GC-matched control phages (27%–42% GC Crassvirales and other human gut phages from the UHGV catalog) controls for each confound simultaneously. Unmodified control phages within the same Nanopore library verify flow-cell and extraction performance; PacBio Revio HiFi provides native long-read optical polymerase consensus less sensitive to nanopore ionic-current distortion; and Illumina short-read library preparation incorporates PCR amplification, replacing modified cytosines with canonical unmodified cytosines so that true genetic polymorphisms persist while modification-driven basecalling errors vanish."
-          ]
-        }
-      ],
-      "evidence_paragraphs": [
-        "We aligned reads from the paired three-platform human stool dataset (21BR240s1) against 300 UHGV reference gut bacteriophage genomes (141 Gubaphages and 159 GC-matched control phages), counting a reference genome as detected when it accumulated ≥ 2,000 aligned bases at mapping quality MAPQ ≥ 20. Platform recovery reversed sharply between virus families: PacBio Revio HiFi detected 53 Gubaphage genomes and 12 control genomes, whereas Oxford Nanopore R10.4.1 detected only 3 Gubaphage genomes alongside 23 control genomes — a 17.7-fold reduction in Gubaphage detection despite 1.9-fold higher detection of unmodified controls in the same DNA sample. Paired Illumina NextSeq 2000 detected 13 Gubaphages and 12 controls.",
-        "To verify strand-specific cytosine modification rather than double-stranded sequence polymorphism, we quantified basecall error (mismatches, insertions, and deletions) directly on the physically sequenced DNA strand, treating reference guanines on reverse-mapped reads as sequenced cytosines. Across two independent R9.4.1 Nanopore datasets (ERR7625372 and ERR7625319), Gubaphage cytosines outside GCA motifs exhibited 50.6% and 51.2% error compared with 16.3% and 21.1% inside GCA motifs (Fisher odds ratios 5.26 and 3.93). On modern R10.4.1 PromethION chemistry (ERR15468882), overall accuracy improved roughly twofold, yet strong motif selectivity persisted: 24.4% cytosine error outside GCA versus 6.7% inside GCA (odds ratio = 4.52, p = 7.15 × 10⁻⁹; Gubaphage vs. GC-matched control non-GCA cytosine odds ratio = 3.00).",
-        "Evaluating the secondary CC-sparing hypothesis showed instead that cytosines within CC dinucleotides experienced high Nanopore error rates comparable to bulk non-GCA cytosines across all three Nanopore runs (46.1%, 48.8%, and 22.8%), indicating that apparent CC sparing in prior alkaline-deamination assays likely reflected chemical reactivity bias rather than unmodified cytosines. Across individual Gubaphage genomes, non-GCA cytosine error also decreased by 19.6–29.1 percentage points inside each genome's most AT-rich 1-kb window (dropping from 26.2% to 5.8% on R10.4.1). Crucially, on PCR-amplified Illumina reads from the same stool specimen, the non-GCA versus GCA error difference was abolished (1.7% vs. 1.5%, odds ratio = 1.18, Fisher p = 0.59). PacBio HiFi exhibited lower overall non-GCA cytosine error in Gubaphages than in controls (odds ratio = 0.79), retaining only a small strand-symmetric G/C divergence (7.24% vs. 7.12%; motif odds ratio = 1.36) without AT-rich window variation."
-      ],
+      "title": "How much can a sequencing method change our picture of gut viruses?",
+      "short_title": "Gut viruses",
+      "dek": "Two platforms detected 53 versus 3 reference genomes from the same virus group in one stool sample. For a comparison group, the order reversed.",
+      "abstract": "The choice of platform was associated with a large difference in which viruses appeared in this specimen. Nanopore detected the most comparison genomes, making a general shortage of detections an incomplete explanation. A chemical change to DNA is one plausible explanation for the pattern.",
+      "stat_line": "53 versus 3 reference matches",
       "figures": [
         {
           "is_explainer": true,
@@ -1066,162 +982,156 @@
           "webp": "assets/cards/c255_card0_explainer.webp",
           "hires": "assets/cards_hires/c255_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Experimental design: isolating motif-dependent phage cytosine modification across three sequencing platforms",
-          "caption": "Overview of Conjecture #255: unmodified GC-matched control phages versus densely cytosine-modified Gubaphages (top), evaluated by comparing native Oxford Nanopore, native PacBio HiFi, and PCR-amplified Illumina reads generated from the same human stool specimen (bottom)."
+          "title": "Gut viruses · archived figure 1",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c255_card1_same_stool_crossover.webp",
           "hires": "assets/cards_hires/c255_card1_same_stool_crossover.png",
           "label": "Figure 2",
-          "title": "Paired multi-platform comparison on one stool specimen: PacBio HiFi detects 53 Gubaphages versus 3 on Nanopore",
-          "caption": "Reference genomes detected (≥ 2,000 aligned bases, MAPQ ≥ 20) in human stool specimen 21BR240s1 (ENA PRJEB90666). Gubaphage detection drops 17.7-fold from 53 genomes on PacBio Revio HiFi to 3 on Oxford Nanopore R10.4.1, whereas Nanopore exceeds HiFi (23 vs. 12) on GC-matched unmodified control phages in the same sample. Paired Illumina detects 13 Gubaphages and 12 controls."
+          "title": "Gut viruses · archived figure 2",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c255_card2_context_collapse.webp",
           "hires": "assets/cards_hires/c255_card2_context_collapse.png",
           "label": "Figure 3",
-          "title": "Sequenced-strand Gubaphage cytosine error is elevated outside GCA motifs — including CC dinucleotides — and vanishes after PCR",
-          "caption": "Pooled sequenced-strand cytosine error across five public sequencing runs (PRJEB90666, PRJEB49168). Both non-GCA cytosines and CC dinucleotides exhibit strongly elevated error across all three Nanopore datasets (non-GCA vs. GCA odds ratios 3.93–5.26), attenuate on PacBio HiFi (odds ratio 1.36), and disappear on PCR-amplified Illumina reads (1.7% vs. 1.5%, Fisher p = 0.59)."
+          "title": "Gut viruses · archived figure 3",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c255_card3_at_rich_islands.webp",
           "hires": "assets/cards_hires/c255_card3_at_rich_islands.png",
           "label": "Figure 4",
-          "title": "Non-GCA cytosine error decreases markedly within each Gubaphage genome's most AT-rich 1-kb region",
-          "caption": "Difference in non-GCA cytosine error between the remainder of each Gubaphage genome and its highest-AT 1-kb window. Nanopore cytosine error decreases by 29.1, 19.6, and 20.4 percentage points across R9.4.1 and R10.4.1 runs, whereas PacBio HiFi (+1.6 percentage points) and Illumina (+0.8 percentage points) show minimal regional change."
+          "title": "Gut viruses · archived figure 4",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         }
       ],
       "metrics_table": {
-        "caption": "Cross-platform Gubaphage sequenced-strand cytosine basecall error (300-genome UHGV panel, MAPQ ≥ 20)",
+        "caption": "Reference genomes detected",
         "headers": [
-          "Platform & Public Accession",
-          "Inside GCA",
-          "CC Dinucleotides",
-          "Outside GCA (Odds Ratio)",
-          "AT-Rich 1-kb Window Shift"
+          "Platform",
+          "Target references",
+          "Comparison references"
         ],
         "rows": [
           [
-            "Oxford Nanopore R9.4.1 MinION (ERR7625372)",
-            "16.3%",
-            "46.1%",
-            "50.6% (OR 5.26)",
-            "51.3% → 22.2% (−29.1 pts)"
+            "PacBio HiFi",
+            "53",
+            "12"
           ],
           [
-            "Oxford Nanopore R9.4.1 PromethION (ERR7625319)",
-            "21.1%",
-            "48.8%",
-            "51.2% (OR 3.93)",
-            "51.4% → 31.8% (−19.6 pts)"
+            "Nanopore R10.4.1",
+            "3",
+            "23"
           ],
           [
-            "Oxford Nanopore R10.4.1 PromethION (ERR15468882)",
-            "6.7%",
-            "22.8%",
-            "24.4% (OR 4.52)",
-            "26.2% → 5.8% (−20.4 pts)"
-          ],
-          [
-            "PacBio Revio HiFi (ERR15479330)",
-            "5.3%",
-            "8.2%",
-            "7.1% (OR 1.36)",
-            "7.1% → 8.7% (+1.6 pts)"
-          ],
-          [
-            "Illumina NextSeq 2000 (ERR15463326)",
-            "1.5%",
-            "2.6%",
-            "1.7% (OR 1.18, p = 0.59)",
-            "1.7% → 2.5% (+0.8 pts)"
+            "Illumina",
+            "13",
+            "12"
           ]
         ]
       },
-      "methods_bullets": [
-        "Paired three-platform human stool dataset 21BR240s1 (ENA PRJEB90666): Oxford Nanopore R10.4.1 PromethION (ERR15468882), PacBio Revio HiFi (ERR15479330), and Illumina NextSeq 2000 (ERR15463326), supplemented by two independent R9.4.1 Nanopore gut metagenome runs from ENA PRJEB49168 (ERR7625372, ERR7625319).",
-        "Reference alignment panel: 300 UHGV gut bacteriophage genomes (141 Flandersviridae / Gubaphages, 100 Crassvirales, and 59 additional 27%–42% GC gut phage controls) aligned with minimap2 (--secondary=no --eqx, MAPQ ≥ 20). Reference detection required ≥ 2,000 aligned bases; error rates were stratified on the sequenced strand across GCA, CC, and non-GCA cytosine contexts and inside versus outside each genome's highest-AT 1-kb window."
-      ],
-      "limitations": [
-        "Chemical identity unresolved: basecalling error profiles establish a dense, motif-dependent covalent cytosine modification but cannot distinguish 5-hydroxymethylcytosine from glycosylated or amino-modified cytosine adducts without mass spectrometry.",
-        "Single paired three-platform specimen: the direct R10.4.1 versus HiFi versus Illumina comparison derives from one human stool specimen (21BR240s1) using basecalled FASTQ reads rather than raw POD5 ionic-current traces.",
-        "Residual HiFi sequence divergence: PacBio HiFi retains a modest strand-symmetric G/C divergence (G 7.24% ≈ C 7.12%; motif odds ratio 1.36) without AT-rich window relief, consistent with minor strain divergence from UHGV references even though overall Gubaphage non-GCA error remains lower than in control phages (odds ratio 0.79)."
-      ],
-      "next_step": "Analyze raw POD5 ionic-current residuals on R10.4.1 reads from specimen 21BR240s1 and perform enzymatic nucleoside digestion followed by liquid chromatography–tandem mass spectrometry (LC-MS/MS) on HiFi-verified Gubaphage-enriched viral DNA fractions to determine the exact cytosine mass adduct.",
       "aside_summary": [
         {
-          "k": "Verdict",
-          "v": "Confirmed (Nanopore dropout)"
+          "k": "Finding",
+          "v": "53 versus 3 reference matches"
         },
         {
-          "k": "Single-Specimen Recovery",
-          "v": "53 HiFi vs. 3 Nanopore (17.7×)"
-        },
-        {
-          "k": "GC-Matched Controls",
-          "v": "23 Nanopore vs. 12 HiFi"
-        },
-        {
-          "k": "Unresolved Chemistry",
-          "v": "Exact adduct via LC-MS/MS"
+          "k": "Scope",
+          "v": "One stool specimen. A single virus can match several references."
         }
       ],
       "checklist": [
-        "Benchmark dropout against GC-matched control phages",
-        "Quantify cytosine error on the sequenced DNA strand",
-        "Account for elevated error at CC dinucleotides",
-        "Confirm exact nucleoside adduct via LC-MS/MS"
+        "One stool specimen. A single virus can match several references.",
+        "There was only one specimen with this three-way comparison. The numbers count reference genomes meeting a detection rule. Closely related genomes may share matching reads, so subtracting 3 from 53 cannot establish that 50 distinct viruses were missed. Differences in sample preparation, coverage and similarity to reference genomes could also affect the counts."
       ],
       "technical_notes": [
         {
-          "heading": "Definition of Reference Genomes Detected versus De Novo Contigs",
-          "body": "In the 300-genome UHGV reference-mapping analysis, the 53 versus 3 comparison counts distinct reference genomes accumulating at least 2,000 aligned bases at MAPQ ≥ 20 rather than de novo assembled contigs. Reporting this quantity explicitly as reference genomes detected maintains exact methodological precision while demonstrating the 17.7-fold platform reversal relative to GC-matched unmodified control phages (23 Nanopore vs. 12 PacBio HiFi) in the same stool DNA extract."
+          "heading": "Data behind the comparison",
+          "body": "In specimen 21BR240s1, reference identifiers were counted once per platform in the archived filtered table. PacBio and Nanopore shared three target identifiers. Illumina also detected ten of the 50 matches seen with PacBio and absent from Nanopore."
         },
         {
-          "heading": "Refutation of the Secondary CC-Dinucleotide Sparing Hypothesis",
-          "body": "Stratifying sequenced-strand alignments across all Gubaphage cytosines shows that cytosines within CC dinucleotides exhibit 46.1%–48.8% basecalling error on R9.4.1 and 22.8% on R10.4.1 — closely matching bulk non-GCA cytosines (50.6%–51.2% and 24.4%) rather than GCA cytosines (16.3%–21.1% and 6.7%). This rules out unmodified CC dinucleotides and indicates that lower apparent CC signal in alkaline-deamination assays reflects context-dependent chemical deamination efficiency."
+          "heading": "Interpretation",
+          "body": "The choice of platform was associated with a large difference in which viruses appeared in this specimen. Nanopore detected the most comparison genomes, making a general shortage of detections an incomplete explanation. A chemical change to DNA is one plausible explanation for the pattern."
+        },
+        {
+          "heading": "Scope of the numerical checks",
+          "body": "The command python3 reproduce.py --audit 255 passed 36 checks. For specimen 21BR240s1, the script counts distinct reference identifiers already present in the filtered table. It does not recheck the original read filtering or identify a chemical change."
         }
       ],
-      "bibtex": "@misc{hussey2026_c255,\n  author       = {Daniel Hussey},\n  title        = {Motif-Dependent Cytosine Modifications Cause a 17.7-Fold Oxford Nanopore Detection Dropout in Human Gut Gubaphages (Conjecture \\#255)},\n  year         = {2026},\n  month        = {dec},\n  howpublished = {Conjecture Audit Open Technical Brief},\n  url          = {https://danhussey.github.io/conjecture-audit/#255}\n}",
-      "thread": {
-        "optionA": {
-          "chars": "272 / 280",
-          "image": "assets/cards/c255_card1_same_stool_crossover.webp",
-          "text": "Conjecture #255: dense cytosine modifications in human gut Gubaphages disrupt Oxford Nanopore sequencing.\n\nOn one stool sample, PacBio HiFi detected 53 Gubaphages vs 3 on Nanopore R10.4.1 — while Nanopore found more unmodified controls (23 vs 12).\n\nhttps://danhussey.github.io/conjecture-audit/#255"
+      "bibtex": "@misc{hussey2027_255,\n  author = {Daniel Hussey},\n  title = {How much can a sequencing method change our picture of gut viruses?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#255}\n}",
+      "chart": {
+        "title": "Reference genomes detected",
+        "rows": [
+          [
+            "PacBio HiFi",
+            53
+          ],
+          [
+            "Nanopore",
+            3
+          ],
+          [
+            "Illumina",
+            13
+          ]
+        ],
+        "max": 53,
+        "unit": "",
+        "note": "One stool specimen. A single virus can match several references."
+      },
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "paragraphs": [
+            "Surveys of gut viruses often rely on matching genetic material to known genomes. If the measurement method favours some groups, two surveys could appear to disagree about the biology even when they examine the same sample."
+          ]
         },
-        "optionB": [
-          {
-            "label": "Post 1",
-            "chars": "245 / 280",
-            "image": "assets/cards/c255_card1_same_stool_crossover.webp",
-            "text": "Bacteriophages often hypermodify genomic cytosines to evade host restriction enzymes.\n\nConjecture #255 proposes that gut Gubaphages (Flandersviridae) carry dense cytosine modifications sparing GCA motifs that disrupt native Nanopore basecalling."
-          },
-          {
-            "label": "Post 2",
-            "chars": "264 / 280",
-            "image": null,
-            "text": "To isolate covalent base modification from sequence divergence or run failure, we compared 3 chemistries on one human stool sample (21BR240s1):\n\nHiFi detected 53 Gubaphages vs 3 on Nanopore R10.4.1 (17.7× fewer), while Nanopore led 23 vs 12 on GC-matched controls."
-          },
-          {
-            "label": "Post 3",
-            "chars": "270 / 280",
-            "image": "assets/cards/c255_card2_context_collapse.webp",
-            "text": "On the sequenced strand, Nanopore Gubaphage cytosine error reached ~51% (R9.4.1) and 24.4% (R10.4.1) outside GCA vs 16–21% and 6.7% inside GCA (OR 3.9–5.3). CC dinucleotides failed too (22.8%).\n\nOn PCR-amplified Illumina reads, the gap vanished (1.7% vs 1.5%, p = 0.59)."
-          },
-          {
-            "label": "Post 4",
-            "chars": "247 / 280",
-            "image": "assets/cards/c255_card3_at_rich_islands.webp",
-            "text": "Modification density varies regionally: inside each Gubaphage genome's most AT-rich 1-kb window, Nanopore R10.4.1 non-GCA cytosine error dropped from 26.2% to 5.8% (−20.4 pts).\n\nPacBio HiFi read Gubaphages cleaner than controls overall (OR 0.79)."
-          },
-          {
-            "label": "Post 5",
-            "chars": "263 / 280",
-            "image": null,
-            "text": "Basecall error patterns confirm dense, GCA-sparing cytosine modification on native R10.4.1 pores, warning against Nanopore-only gut virome counts.\n\nIdentifying the exact chemical adduct requires nucleoside LC-MS/MS. One-click Colab & data:\nhttps://danhussey.github.io/conjecture-audit/#255"
-          }
-        ]
-      }
+        {
+          "heading": "The hypothesis",
+          "paragraphs": [
+            "A proposal about gut viruses called Gubaphages (#255) suggests that chemical changes to their DNA make parts of it unusually hard for one sequencing technology to read. The detection gap and its chemical explanation are separate questions."
+          ]
+        },
+        {
+          "heading": "What we did",
+          "paragraphs": [
+            "The analysis compared three sets of sequencing results from one specimen against the same panel of reference genomes. It also counted detections for other viruses with similar DNA letter composition and compared how often the instruments misread particular letters."
+          ]
+        },
+        {
+          "heading": "What we found",
+          "paragraphs": [
+            "In the Nanopore data, the error rate for the DNA letter C varied from 6.7% to 24.4% depending on the surrounding letters. The corresponding Illumina rates were 1.5% and 1.7%.",
+            "All three Nanopore target matches appeared among the 53 PacBio matches. The difference of 50 refers to reference identifiers in this sample."
+          ]
+        },
+        {
+          "heading": "What we can conclude",
+          "paragraphs": [
+            "The choice of platform was associated with a large difference in which viruses appeared in this specimen. Nanopore detected the most comparison genomes, making a general shortage of detections an incomplete explanation. A chemical change to DNA is one plausible explanation for the pattern."
+          ]
+        },
+        {
+          "heading": "What remains uncertain",
+          "paragraphs": [
+            "There was only one specimen with this three-way comparison. The numbers count reference genomes meeting a detection rule. Closely related genomes may share matching reads, so subtracting 3 from 53 cannot establish that 50 distinct viruses were missed. Differences in sample preparation, coverage and similarity to reference genomes could also affect the counts."
+          ]
+        },
+        {
+          "heading": "What would settle it",
+          "paragraphs": [
+            "Evidence from more independently collected specimens would show how often the gap recurs. Direct chemical evidence would be needed to identify a modification and tie it to the reading errors."
+          ]
+        },
+        {
+          "heading": "Reproduce the findings",
+          "paragraphs": [
+            "The command python3 reproduce.py --audit 255 passed 36 checks. For specimen 21BR240s1, the script counts distinct reference identifiers already present in the filtered table. It does not recheck the original read filtering or identify a chemical change."
+          ]
+        }
+      ]
     },
     {
       "slug": "98",
@@ -1229,10 +1139,10 @@
         98
       ],
       "code": "#98",
-      "verdict": "CONFIRMED",
-      "domain": "CRISPR Epigenetics · Native Nanopore & Illumina",
-      "date": "December 2026",
-      "read_time": "7 min read",
+      "verdict": "OBSERVATION",
+      "domain": "Bacterial immunity",
+      "date": "2 January 2027",
+      "read_time": "2 min read",
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_98_crispr.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 98",
       "repro_files": [
@@ -1245,34 +1155,11 @@
           "version_audited": "v3 · first public release"
         }
       ],
-      "title": "Two evolutionarily distinct CRISPR systems exhibit PAM-localized, strand-shifted Nanopore basecalling disruptions without DNA sequence change",
-      "short_title": "CRISPR-associated PAM DNA modification",
-      "dek": "Public sequencing of Type I-C Cascade and Type II-C Cas9 bacterial genomes reveals sharp drops in native Nanopore basecalling accuracy at CRISPR target PAMs, zero nucleotide substitutions in paired Illumina reads, and a ~6-nt strand-specific sensing offset.",
-      "abstract": "Canonical CRISPR–Cas immunity directs RNA-guided nucleases to cleave target DNA adjacent to a short conserved recognition sequence termed the protospacer-adjacent motif (PAM). Conjecture #98 proposes that certain bacteriophages or mobile genetic elements instead direct non-lethal, site-specific covalent DNA modification at CRISPR-targeted loci. Public sequencing datasets from two evolutionarily unrelated systems — multi-subunit Type I-C Cascade in Anaerocolumna aminovalerica and single-effector Type II-C Cas9 in Flavobacterium columnare — confirm a reproducible PAM-localized physical DNA perturbation. Using an Illumina-only de novo assembly of A. aminovalerica to eliminate Nanopore reference bias, exact 10-nt Nanopore read accuracy dropped to 6.40% across five guided TTC-PAM targets versus 86.15% across 105 unguided TTC controls (all 6 candidate sites pooled: 21.37%, Fisher odds ratio = 0.044), while paired Illumina MiSeq reads showed zero consensus single-nucleotide polymorphisms (SNPs; maximum minor-allele frequency = 0.020) and exact spacer matches lacking a PAM read normally (91.2%). Forward (+) and reverse (−) Nanopore strand error maxima shifted by ~6 nt across the PAM, consistent with a physical modification traversing the nanopore k-mer sensing window. Independent replication in F. columnare ATCC 49512 (NNNNNTAAA PAM, 508× depth) showed reduced 17-nt accuracy across all five close-match targets (median target-to-flank ratio = 0.167 vs. 1.023 at 180 unguided controls; p = 4.1 × 10⁻⁹), localized inside the PAM rather than at the canonical Cas9 cleavage site. Chemical identification requires whole-genome-amplified Nanopore controls, spacer deletion, and LC-MS/MS.",
-      "analogy": "An Oxford Nanopore constriction senses ionic current across a multi-nucleotide k-mer window simultaneously rather than a single nucleotide point. Whereas a canonical nucleotide substitution alters basecalls at the exact same genomic coordinate on both DNA strands, a bulky covalent modification perturbs ionic current several nucleotides before entering the pore center — producing an opposite-direction coordinate offset between forward and reverse strands while leaving PCR-amplified Illumina reads unchanged.",
-      "stat_line": "6.4% vs. 86.2% exact Nanopore reads (0 Illumina SNPs) · Type II-C Cas9 replication: p = 4.1 × 10⁻⁹ · ~6-nt strand-specific sensing offset",
-      "why_it_matters": [
-        {
-          "heading": "Biological background: canonical CRISPR cleavage versus guide-directed DNA modification",
-          "paragraphs": [
-            "In standard CRISPR–Cas adaptive immunity, an effector complex bound to a CRISPR guide RNA scans double-stranded DNA for a short conserved sequence — the protospacer-adjacent motif (PAM) — unwinds the adjacent target duplex to test guide-RNA complementarity, and cleaves the target DNA. For an integrated prophage or resident mobile genetic element, however, endonucleolytic cleavage of a target within the host chromosome is lethal.",
-            "Conjecture #98 proposes that certain prophages, phages, or mobile elements instead couple CRISPR target recognition to non-lethal covalent DNA modification at PAM-flanked sites. Detecting the same PAM-gated native Nanopore perturbation across both a multi-subunit Class 1 surveillance complex (Type I-C Cascade in Anaerocolumna aminovalerica) and a single-protein Class 2 effector (Type II-C Cas9 in Flavobacterium columnare) — spanning distinct bacterial phyla (Bacillota and Bacteroidota) — points to a reproducible biological mechanism of guide-directed DNA modification or localized lesion formation without strand cleavage."
-          ]
-        },
-        {
-          "heading": "Experimental rationale: separating physical DNA modifications from SNPs and reference bias",
-          "paragraphs": [
-            "Apparent basecalling errors at CRISPR targets in native Nanopore reads could arise from four non-epigenetic artifacts: (1) Nanopore basecalling errors baked into a hybrid-assembled reference genome, (2) genuine nucleotide substitutions (SNPs) or escape mutations at targeted prophage sites, (3) intrinsic k-mer sequence fragility of spacer sequences, or (4) post-cleavage indel repair scars.",
-            "Our validation design addresses each confound explicitly. First, we assembled the A. aminovalerica reference genome de novo exclusively from paired Illumina short reads so Nanopore errors could not corrupt reference coordinates. Second, paired Illumina variant calling across all 114 evaluated loci (alongside an internal subpopulation SNP positive control) directly tests whether the underlying DNA sequence is mutated. Third, evaluating exact zero-mismatch spacer matches lacking a canonical PAM tests whether functional PAM recognition is required rather than spacer sequence composition alone. Fourth, comparing forward (+) versus reverse (−) Nanopore strand error peaks and comparing the canonical Cas9 cleavage position (−3 nt upstream of the PAM) against interior PAM bases (+3 to +4 nt) distinguishes a PAM-bound physical modification from sequence variants or cleavage scars."
-          ]
-        }
-      ],
-      "evidence_paragraphs": [
-        "In Anaerocolumna aminovalerica (Type I-C Cascade, 5′-TTC-3′ PAM; NCBI Sequence Read Archive (SRA) PRJNA1305322), we first assembled a 4.78 Mb reference genome across 206 contigs de novo from paired Illumina MiSeq reads alone (SRR35295652), identifying a 65-spacer Type I-C CRISPR array free of Nanopore polishing bias. Aligning native MinION Nanopore reads (SRR34988030) revealed that five guided TTC-PAM targets (≤ 5 spacer mismatches) dropped to 6.40% exact 10-nt read accuracy (74 / 1,157 reads; per-site range 1%–22%), compared with 86.15% across 105 unguided TTC control sites (20,678 / 24,003 reads). Including a sixth candidate locus carrying 6 spacer mismatches (sp20, which read normally at 87.7% and bounds mismatch tolerance) yielded a pooled 6-site accuracy of 21.37% (303 / 1,418 reads; Fisher odds ratio = 0.044; site-level Mann–Whitney p = 2.1 × 10⁻⁴). Three genomic loci matching CRISPR spacers but lacking a canonical TTC PAM — including an exact zero-mismatch target (sp61, flanked by GGT) at 91.2% exact reads — exhibited normal Nanopore accuracy.",
-        "Paired Illumina MiSeq alignments ruled out nucleotide substitutions across the disrupted targets: all five modified guided loci exhibited zero consensus SNPs and a maximum minor-allele frequency (MAF) of 0.0196, well below the 95th percentile of the 105 unguided control sites (0.030; median 0.000). By contrast, an unguided control locus carrying a genuine subpopulation nucleotide polymorphism was detected concordantly on both platforms (Illumina MAF = 0.307; Nanopore exact 10-nt accuracy = 18.0%), verifying that paired Illumina variant analysis reliably detects real sequence variation in this specimen.",
-        "To test whether this phenomenon generalizes to an evolutionarily unrelated CRISPR class, we analyzed native GridION Nanopore reads from Flavobacterium columnare ATCC 49512 (Type II-C Cas9, 5′-NNNNNTAAA-3′ PAM, complete reference NC_016510.2, 42 CRISPR spacers, 508.3× prophage coverage in SRR23653020). All 5 of 5 close-match guided targets (≤ 1 spacer mismatch) dropped to 10.0%–22.5% exact 17-nt read accuracy, yielding a median target-to-flanking accuracy ratio of 0.167 versus 1.023 across 180 unguided NNNNNTAAA controls (Mann–Whitney p = 4.1 × 10⁻⁹) and approaching native methylated GGCC restriction-modification positive-control sites in the same genome (median ratio = 0.0365). Targets with a shifted non-canonical PAM at zero mismatches (ratio = 0.824) or two spacer mismatches adjacent to a valid PAM (ratio = 1.090) maintained normal basecalling accuracy.",
-        "Strand-resolved and base-resolved error profiles provided direct physical evidence for a non-sequence DNA modification. Separating A. aminovalerica Nanopore reads by strand showed that forward (+) strand reads peaked in per-base error 4 nt upstream of the TTC PAM (position −4, 49.5% error), whereas reverse (−) strand reads across the same DNA duplex peaked 2 nt inside the PAM (position +2, 34.6% error) — a ~6-nt directional offset characteristic of a physical DNA modification entering the nanopore k-mer sensing window from opposite orientations. In F. columnare, per-base error remained at baseline at the canonical Cas9 endonuclease cleavage coordinate 3 nt upstream of the PAM (position −3, 5.7% error) and rose sharply within the linker nucleotides of the NNNNNTAAA PAM (positions +3 to +4, 34.1%–36.2% error), localizing the physical disruption to the PAM recognition region rather than a DNA cleavage site."
-      ],
+      "title": "Why does DNA become harder to read near bacterial immune targets?",
+      "short_title": "DNA reading errors",
+      "dek": "In two bacterial species, sequencing errors clustered near sites recognised by a bacterial defence system. The cause remains unknown.",
+      "abstract": "The association between candidate targets and reduced reading accuracy appeared in two species using different comparisons. The first species also offers evidence against a simple change in the majority DNA sequence. The data cannot establish that the defence system caused a chemical mark.",
+      "stat_line": "21.37% versus 86.15% exact matches",
       "figures": [
         {
           "is_explainer": true,
@@ -1287,149 +1174,156 @@
           "webp": "assets/cards/c98_card0_explainer.webp",
           "hires": "assets/cards_hires/c98_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Experimental design: distinguishing PAM-localized DNA modification from nucleotide mutations across two CRISPR classes",
-          "caption": "Conceptual overview of Conjecture #98: canonical CRISPR DNA cleavage versus non-lethal PAM-localized DNA modification across Type I-C Cascade and Type II-C Cas9 systems (top), validated via paired Illumina variant controls and the ~6-nt strand-specific nanopore k-mer sensing-window offset (bottom)."
+          "title": "DNA reading errors · archived figure 1",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c98_card1_two_systems.webp",
           "hires": "assets/cards_hires/c98_card1_two_systems.png",
           "label": "Figure 2",
-          "title": "Type I-C Cascade and Type II-C Cas9 both exhibit PAM-dependent drops in native Nanopore accuracy",
-          "caption": "Flanking-normalized native Nanopore accuracy (target ÷ flanking DNA; 1.0 = unperturbed). Top: A. aminovalerica Type I-C Cascade (5 guided TTC-PAM sites in red near 0 vs. 105 unguided TTC controls in grey; 6-mismatch site sp20 at 87.7% and zero-mismatch non-PAM site sp61 at 91.2% remain normal). Bottom: F. columnare Type II-C Cas9 (5/5 close-match targets drop to median ratio 0.167 vs. 1.023 across 180 unguided controls, p = 4.1 × 10⁻⁹; shifted-PAM 0.824 and 2-mismatch 1.090 controls remain normal)."
+          "title": "DNA reading errors · archived figure 2",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c98_card2_illumina_kill_test.webp",
           "hires": "assets/cards_hires/c98_card2_illumina_kill_test.png",
           "label": "Figure 3",
-          "title": "Paired Illumina variant analysis confirms intact canonical DNA sequence at disrupted Nanopore targets",
-          "caption": "Comparison across 114 A. aminovalerica loci of paired Illumina maximum minor-allele frequency (x-axis) versus native Nanopore exact 10-nt accuracy (y-axis). All 5 disrupted guided targets lie within the Illumina background sequencing-error band (0 consensus SNPs, max MAF = 0.0196), whereas a genuine unguided subpopulation SNP is detected by both platforms (Illumina MAF = 0.307, Nanopore exact accuracy = 18.0%)."
+          "title": "DNA reading errors · archived figure 3",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         },
         {
           "webp": "assets/cards/c98_card3_strand_offset.webp",
           "hires": "assets/cards_hires/c98_card3_strand_offset.png",
           "label": "Figure 4",
-          "title": "Opposite DNA strands exhibit a ~6-nt sensing-window offset, and Cas9 error localizes inside the PAM rather than the cleavage site",
-          "caption": "Base-resolution Nanopore error profiles: A. aminovalerica forward (+) strand peaks at position −4 upstream of the TTC PAM (49.5%) versus position +2 inside the PAM on the reverse (−) strand (34.6%), a ~6-nt directional offset; F. columnare Cas9 error remains low at the canonical −3 cleavage site (5.7%) and peaks at PAM positions +3 to +4 (34.1%–36.2%), alongside the three-step experimental validation protocol."
+          "title": "DNA reading errors · archived figure 4",
+          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
         }
       ],
       "metrics_table": {
-        "caption": "Two-phylum CRISPR PAM modification replication across public native Nanopore and paired Illumina datasets",
+        "caption": "Exact readings in the first species",
         "headers": [
-          "Organism & CRISPR System",
-          "Guided Target Accuracy",
-          "Negative & Positive Controls",
-          "Physical Localization Signature"
+          "Sites",
+          "Exact readings",
+          "Percentage"
         ],
         "rows": [
           [
-            "A. aminovalerica (Type I-C Cascade)",
-            "5 modified sites: 6.40% exact (all 6: 21.37%)",
-            "105 unguided: 86.15% (OR 0.044) · sp61 non-PAM: 91.2%",
-            "+ strand peak at −4 (49.5%) vs. − strand at +2 (34.6%)"
+            "All six candidates",
+            "303 / 1,418",
+            "21.37%"
           ],
           [
-            "A. aminovalerica paired Illumina MiSeq",
-            "0 SNPs across guided sites (max MAF 0.0196)",
-            "Internal SNP control: MAF 0.307, Nanopore 18.0%",
-            "Canonical DNA sequence intact; perturbation is physical"
+            "Five-site subset",
+            "74 / 1,157",
+            "6.40%"
           ],
           [
-            "F. columnare (Type II-C Cas9, 508×)",
-            "5/5 targets: 10.0%–22.5% raw (median ratio 0.167)",
-            "180 unguided: 1.023 (p = 4.1 × 10⁻⁹) · GGCC: 0.0365",
-            "Cleavage site −3 flat (5.7%); PAM +3..+4 (34.1%–36.2%)"
-          ],
-          [
-            "F. columnare PAM & mismatch controls",
-            "Shifted non-canonical PAM (0 mismatches): 0.824",
-            "2-mismatch canonical PAM control: 1.090",
-            "Both unperturbed — canonical PAM & guide pairing required"
+            "105 comparison sites",
+            "20,678 / 24,003",
+            "86.15%"
           ]
         ]
       },
-      "methods_bullets": [
-        "Anaerocolumna aminovalerica (Type I-C Cascade, SRA PRJNA1305322): de novo Illumina-only MEGAHIT assembly constructed exclusively from paired MiSeq reads (SRR35295652; 206 contigs, 4.78 Mb; 65-spacer CRISPR array) to prevent Nanopore polishing bias, evaluated against native MinION Nanopore alignments (SRR34988030) across 10-nt windows [−6, +3] flanking 5′-TTC-3′ PAMs and paired MiSeq pileup allele frequencies.",
-        "Flavobacterium columnare ATCC 49512 (Type II-C Cas9, complete genome GenBank NC_016510.2; 42 spacers): full native GridION dataset (SRR23653020; 1,572,207 reads; 508.3× prophage coverage at MAPQ ≥ 20), quantified by exact 17-nt PAM-window accuracy and flanking-normalized target-to-flank accuracy ratios across guided 5′-NNNNNTAAA-3′ targets (n = 5), unguided controls (n = 180), and native methylated GGCC positive controls (n = 80)."
-      ],
-      "limitations": [
-        "Chemical structure unresolved: native Nanopore ionic-current distortion on purified genomic DNA cannot distinguish a covalent nucleobase modification (such as hypermethylation or glycosylation) from a persistent bulky DNA adduct or crosslink.",
-        "Mismatch threshold in A. aminovalerica: the sixth candidate site carrying 6 spacer mismatches (sp20) exhibits normal Nanopore accuracy (87.7%), bounding tolerable guide-target divergence; both the 5-site (6.40%) and complete 6-site pooled (21.37%) accuracies are reported.",
-        "Flanking-noise variance at one F. columnare locus: one of the five modified targets has a flanking-normalized ratio of 0.556 due to lower local flanking accuracy, although all 5 of 5 targets exhibit raw exact 17-nt accuracies between 10.0% and 22.5%."
-      ],
-      "next_step": "Perform a three-step experimental validation on genomic DNA from F. columnare ATCC 49512 or A. aminovalerica: (1) sequence paired native and whole-genome-amplified (WGA) DNA multiplexed on a single Nanopore flow cell to verify full accuracy restoration after enzymatic erasure of covalent modifications; (2) delete or replace a targeting CRISPR spacer to test causal loss or retargeting of the PAM signal; and (3) perform targeted nucleoside digestion and LC-MS/MS to identify the chemical adduct.",
       "aside_summary": [
         {
-          "k": "Verdict",
-          "v": "Confirmed (2 CRISPR classes)"
+          "k": "Finding",
+          "v": "21.37% versus 86.15% exact matches"
         },
         {
-          "k": "CRISPR Systems",
-          "v": "Type I-C Cascade · Type II-C Cas9"
-        },
-        {
-          "k": "Paired Illumina Check",
-          "v": "0 SNPs (max MAF 0.0196)"
-        },
-        {
-          "k": "Unresolved Chemistry",
-          "v": "Base adduct vs. bulky DNA lesion"
+          "k": "Scope",
+          "v": "One candidate site read normally. Leaving it out makes the difference look larger."
         }
       ],
       "checklist": [
-        "1. Native vs. whole-genome-amplified (WGA) Nanopore control",
-        "2. CRISPR spacer deletion or retargeting swap",
-        "3. Nucleoside digestion & LC-MS/MS structure determination"
+        "One candidate site read normally. Leaving it out makes the difference look larger.",
+        "Thousands of readings came from very few candidate locations. The sixth candidate shows how much the summary depends on which sites are included. The two species were assessed with different measures, and effects of local DNA sequence on instrument accuracy remain possible."
       ],
       "technical_notes": [
         {
-          "heading": "Rationale for Flanking-Normalized Target-to-Flank Accuracy Ratios",
-          "body": "Normalizing each 17-nt PAM window's exact-read fraction by the exact-read fraction of its immediate flanking regions controls for local sequence-context basecaller variability and prevents ultra-high-coverage loci (~500× depth) from dominating unweighted pooled read counts across genomic sites."
+          "heading": "Data behind the comparison",
+          "body": "The first comparison counts exact readings of a ten-letter region. The overall rate weights sites by the number of readings. At the sixth site, 229 of 261 readings matched. The second comparison uses a ratio relative to neighbouring regions, so the two species do not supply interchangeable estimates."
         },
         {
-          "heading": "Accessible Culture-Collection Validation Using F. columnare ATCC 49512",
-          "body": "Because Flavobacterium columnare ATCC 49512 is a publicly available type strain with a closed reference genome (NC_016510.2), any microbiology laboratory can execute the paired native-versus-WGA Nanopore amplification control on a single MinION or Flongle flow cell (~100× coverage across the five target loci). Restoration of exact 17-nt basecalling accuracy from 10.0%–22.5% in native DNA to >85% in WGA DNA decisively confirms an erasable covalent modification or adduct over any intrinsic k-mer sequence artifact."
+          "heading": "Interpretation",
+          "body": "The association between candidate targets and reduced reading accuracy appeared in two species using different comparisons. The first species also offers evidence against a simple change in the majority DNA sequence. The data cannot establish that the defence system caused a chemical mark."
+        },
+        {
+          "heading": "Scope of the numerical checks",
+          "body": "The command python3 reproduce.py --audit 98 passed 18 checks on archived site summaries. The pooled counts above use all six candidates in the first species. These checks cover summary arithmetic and leave the original site selection and chemistry unverified."
         }
       ],
-      "bibtex": "@misc{hussey2026_c98,\n  author       = {Daniel Hussey},\n  title        = {Two Evolutionarily Distinct CRISPR Systems Exhibit PAM-Localized, Strand-Shifted Nanopore Basecalling Disruptions Without DNA Sequence Change (Conjecture \\#98)},\n  year         = {2026},\n  month        = {dec},\n  howpublished = {Conjecture Audit Open Technical Brief},\n  url          = {https://danhussey.github.io/conjecture-audit/#98}\n}",
-      "thread": {
-        "optionA": {
-          "chars": "273 / 280",
-          "image": "assets/cards/c98_card1_two_systems.webp",
-          "text": "Conjecture #98: can CRISPR systems direct site-specific DNA modification at target PAMs without cleavage?\n\nPublic data across Type I-C Cascade and Type II-C Cas9 confirm sharp PAM Nanopore accuracy drops, 0 Illumina SNPs, and a ~6-nt strand offset.\n\nhttps://danhussey.github.io/conjecture-audit/#98"
+      "bibtex": "@misc{hussey2027_98,\n  author = {Daniel Hussey},\n  title = {Why does DNA become harder to read near bacterial immune targets?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#98}\n}",
+      "chart": {
+        "title": "Exact readings in the first species",
+        "rows": [
+          [
+            "All six candidates",
+            21.37
+          ],
+          [
+            "Five-site subset",
+            6.4
+          ],
+          [
+            "105 comparison sites",
+            86.15
+          ]
+        ],
+        "max": 100,
+        "unit": "%",
+        "note": "One candidate site read normally. Leaving it out makes the difference look larger."
+      },
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "paragraphs": [
+            "An apparent change in a DNA sequence can come from the way an instrument reads it. Distinguishing a genuine sequence change from a reading error matters when interpreting how bacteria defend themselves against viruses."
+          ]
         },
-        "optionB": [
-          {
-            "label": "Post 1",
-            "chars": "258 / 280",
-            "image": "assets/cards/c98_card1_two_systems.webp",
-            "text": "Standard CRISPR immunity recognizes a protospacer-adjacent motif (PAM) and cleaves target DNA.\n\nConjecture #98 proposes that certain phage/host CRISPR systems instead direct non-lethal covalent DNA modification at guided PAMs. We tested two unrelated genera."
-          },
-          {
-            "label": "Post 2",
-            "chars": "267 / 280",
-            "image": "assets/cards/c98_card2_illumina_kill_test.webp",
-            "text": "In A. aminovalerica (Type I-C Cascade, de novo Illumina reference), 5 guided TTC-PAM sites dropped to 6.4% exact 10-nt Nanopore reads vs 86.2% at 105 unguided sites (all 6 pooled: 21.4%).\n\nPaired Illumina showed 0 SNPs (max MAF 0.0196); non-PAM matches read at 91.2%."
-          },
-          {
-            "label": "Post 3",
-            "chars": "274 / 280",
-            "image": null,
-            "text": "Replication in F. columnare ATCC 49512 (Type II-C Cas9, 508× GridION depth):\n\nAll 5 close-match targets dropped to 10.0–22.5% exact 17-nt reads (median ratio 0.167 vs 1.023 at 180 controls, p = 4.1e-9). Error peaked inside the PAM (34–36%), not the −3 cleavage site (5.7%)."
-          },
-          {
-            "label": "Post 4",
-            "chars": "273 / 280",
-            "image": "assets/cards/c98_card3_strand_offset.webp",
-            "text": "Physical sensing signature: in A. aminovalerica, + strand error peaked 4 nt upstream of the PAM (49.5%) while − strand error peaked 2 nt inside the PAM (34.6%).\n\nA ~6-nt directional shift matches a modified base entering the nanopore k-mer window from opposite directions."
-          },
-          {
-            "label": "Post 5",
-            "chars": "256 / 280",
-            "image": null,
-            "text": "Nanopore error profiles cannot yet distinguish a covalent base modification from a bulky DNA lesion.\n\nValidation protocol on ATCC 49512: native vs whole-genome-amplified Nanopore sequencing, spacer deletion, and nucleoside LC-MS/MS.\nhttps://danhussey.github.io/conjecture-audit/#98"
-          }
-        ]
-      }
+        {
+          "heading": "The hypothesis",
+          "paragraphs": [
+            "The proposal (#98) asks whether a bacterial defence system called CRISPR can be associated with chemical marks at particular DNA sites. Those marks might alter how a sequencing instrument reads the DNA even when its underlying letters stay the same."
+          ]
+        },
+        {
+          "heading": "What we did",
+          "paragraphs": [
+            "The study compared how often Nanopore readings exactly matched a short reference sequence at candidate targets and at comparison sites. A second technology provided a cross-check in the first species. In another species, the analysis compared each site's accuracy with that of its immediate surroundings."
+          ]
+        },
+        {
+          "heading": "What we found",
+          "paragraphs": [
+            "In the first species, 303 of 1,418 readings (21.37%) matched exactly across all six candidates. At 105 comparison sites, 20,678 of 24,003 (86.15%) matched. One candidate read normally at 87.7%. Excluding that site gives the much lower figure of 6.40% quoted for the other five. The second technology found no change in the majority DNA sequence at the six candidates.",
+            "In the second species, all five close matches were harder to read than their surroundings. The median ratio of local accuracy to surrounding accuracy was 0.167 at those sites and 1.023 at 180 comparison sites. A ratio of 1 means equal accuracy."
+          ]
+        },
+        {
+          "heading": "What we can conclude",
+          "paragraphs": [
+            "The association between candidate targets and reduced reading accuracy appeared in two species using different comparisons. The first species also offers evidence against a simple change in the majority DNA sequence. The data cannot establish that the defence system caused a chemical mark."
+          ]
+        },
+        {
+          "heading": "What remains uncertain",
+          "paragraphs": [
+            "Thousands of readings came from very few candidate locations. The sixth candidate shows how much the summary depends on which sites are included. The two species were assessed with different measures, and effects of local DNA sequence on instrument accuracy remain possible."
+          ]
+        },
+        {
+          "heading": "What would settle it",
+          "paragraphs": [
+            "Two questions need independent evidence. Is there a physical change to the DNA at these locations? If so, is the defence system responsible? The sequencing error pattern alone cannot answer either question."
+          ]
+        },
+        {
+          "heading": "Reproduce the findings",
+          "paragraphs": [
+            "The command python3 reproduce.py --audit 98 passed 18 checks on archived site summaries. The pooled counts above use all six candidates in the first species. These checks cover summary arithmetic and leave the original site selection and chemistry unverified."
+          ]
+        }
+      ]
     }
   ]
 }

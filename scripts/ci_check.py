@@ -91,6 +91,21 @@ def main() -> int:
                     if not isinstance(rel, str) or not (ROOT / rel).exists():
                         errors.append(f"Audit {slug} missing repro_file on disk: {rel}")
 
+    # Keep publication scope and reader-facing summaries aligned.
+    if allowed_ids != {233, 188, 45, 255, 98}:
+        errors.append("Unexpected publication scope")
+    audits = data.get("audits", [])
+    if [a.get("slug") for a in audits] != ["233", "188-45", "255", "98"]:
+        errors.append("Unexpected brief list")
+    for a in audits:
+        if len(a.get("sections", [])) != 8 or any(not s.get("paragraphs") for s in a["sections"]):
+            errors.append("Incomplete brief " + a["slug"])
+        if a.get("verdict") not in {"OBSERVATION", "MODEL"} or "thread" in a:
+            errors.append("Obsolete verdict or campaign copy in " + a["slug"])
+        if a["title"] not in (ROOT / "README.md").read_text():
+            errors.append("Title differs from README for " + a["slug"])
+    if audits and not any("127" in p for s in audits[0].get("sections", [])[-1:] for p in s["paragraphs"]):
+        errors.append("Missing sleep replay scope")
     # 3. Verify local font files exist
     for font_file in ("newsreader-regular.ttf", "newsreader-italic.ttf", "inter-variable.ttf", "jetbrains-mono-variable.ttf"):
         if not (ROOT / "assets" / "fonts" / font_file).exists():

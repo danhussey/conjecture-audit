@@ -1,15 +1,6 @@
-# Reproducing All Four Conjecture Audits
+# Checking the archived tables
 
-This directory contains the complete empirical data tables (`reproduce/data/`) and standalone raw-accession pipeline scripts (`reproduce/from_raw/`) for all four published technical briefs on [Conjecture Audit](https://danhussey.github.io/conjecture-audit/):
-
-- **Conjecture #233** — 3 T MRI phase in selected sleep recordings and a separate awake comparison (challenged — unresolved)
-- **Conjectures #188 + #45** — Protein language models, structure co-folding, and 140.0 ns OpenMM molecular dynamics
-- **Conjecture #255** — Bacteriophage cytosine modification and Oxford Nanopore metagenomic dropout
-- **Conjecture #98** — Two-genus CRISPR-associated site-specific DNA modification
-
-Reproducibility is organized into three tiers depending on your compute budget.
-
----
+These checks cover the original sleep comparison, protein scores and sequencing observations. The later 127-scan analysis is outside the public package. Earlier labels describe the hypotheses. The revised [briefs](https://danhussey.github.io/conjecture-audit/) distinguish the reported measurements from their proposed causes. The raw-data scripts have separate requirements and were not rerun in this review.
 
 ## Tier 1: Instant Statistical Verification (< 1 Second, Python 3 Standard Library Only)
 
@@ -19,7 +10,7 @@ From the repository root, run:
 python3 reproduce.py
 ```
 
-This script verifies **108 statistical assertions** directly against the 13 CSV tables in `reproduce/data/` using only the Python 3 standard library (`csv`, `math`, `statistics`, `itertools`) — no external packages or internet access required. You can also target an individual audit or emit machine-readable JSON:
+This script verifies **111 statistical assertions** directly against the 13 CSV tables in `reproduce/data/` using only the Python 3 standard library (`csv`, `math`, `statistics`, `itertools`) — no external packages or internet access required. You can also target an individual audit or emit machine-readable JSON:
 
 ```bash
 python3 reproduce.py --audit 233
