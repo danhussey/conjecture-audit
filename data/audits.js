@@ -2,12 +2,12 @@ window.CONJECTURE_AUDIT_DATA = {
   "site": {
     "title": "Conjecture Audit",
     "subtitle": "Independent empirical evaluations of Anthropic's Claude Conjectures",
-    "author": "Daniel Hussey",
+    "author": "Daniel R. Hussey",
     "author_bio": "Medical student and engineer in Sydney, Australia.",
     "base_url": "https://danhussey.github.io/conjecture-audit/",
     "repo_url": "https://github.com/danhussey/conjecture-audit",
     "master_colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/reproduce_all_audits.ipynb",
-    "updated_utc": "2027-01-02T00:00:00Z"
+    "updated_utc": "2027-01-02T11:30:00Z"
   },
   "allowed_conjecture_ids": [
     233,
@@ -42,9 +42,9 @@ window.CONJECTURE_AUDIT_DATA = {
     "alpha-rhythm": "The classic 8–12 cycle-per-second electrical brain rhythm recorded over visual cortex when an awake person rests quietly with eyes closed.",
     "hemodynamic": "The delayed surge of fresh oxygenated blood that rushes into an active brain region several seconds after neurons fire, creating the standard BOLD fMRI signal.",
     "hemodynamic response": "The delayed surge of fresh oxygenated blood that rushes into an active brain region several seconds after neurons fire, creating the standard BOLD fMRI signal.",
-    "cerebrospinal fluid": "Cerebrospinal fluid — the clear, watery cushion filling the brain's inner cavities and surrounding spaces; it contains zero neurons, making it a decisive negative control for neural signals.",
-    "CSF": "Cerebrospinal fluid — the clear, watery cushion filling the brain's inner cavities and surrounding spaces; it contains zero neurons, making it a decisive negative control for neural signals.",
-    "ventricle": "Fluid-filled cavities deep inside the center of the brain that hold clear, neuron-free cerebrospinal fluid; any MRI signal stronger here than in grey matter cannot come from local neurons.",
+    "cerebrospinal fluid": "Cerebrospinal fluid — the clear fluid filling the brain's inner cavities and surrounding spaces; used as a control compartment expected to lack local cortical neuronal currents.",
+    "CSF": "Cerebrospinal fluid — the clear fluid filling the brain's inner cavities and surrounding spaces; used as a control compartment expected to lack local cortical neuronal currents.",
+    "ventricle": "Fluid-filled cavities deep inside the brain holding cerebrospinal fluid; a stronger MRI signal here than in cortex suggests physiological or fluid contributions, though a smaller coexisting neural signal is not ruled out.",
     "ventricular": "Fluid-filled cavities deep inside the center of the brain that hold clear, neuron-free cerebrospinal fluid; any MRI signal stronger here than in grey matter cannot come from local neurons.",
     "fourth-ventricle": "Fluid-filled cavities deep inside the center of the brain that hold clear, neuron-free cerebrospinal fluid; any MRI signal stronger here than in grey matter cannot come from local neurons.",
     "lateral-ventricle": "Fluid-filled cavities deep inside the center of the brain that hold clear, neuron-free cerebrospinal fluid; any MRI signal stronger here than in grey matter cannot come from local neurons.",
@@ -61,7 +61,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "neuronal current": "The real-time microscopic electrical currents flowing across active nerve cells as they pass signals, generating scalp EEG voltage waves and ultra-faint sub-nanotesla magnetic fields.",
     "neuronal-current MRI": "A hypothesized MRI approach aiming to detect the ultra-faint, instantaneous magnetic fields produced directly by electrical currents in firing neurons rather than delayed blood flow.",
     "neuronal-current": "A hypothesized MRI approach aiming to detect the ultra-faint, instantaneous magnetic fields produced directly by electrical currents in firing neurons rather than delayed blood flow.",
-    "neuron-free": "Anatomical compartments (such as ventricular cerebrospinal fluid or outside-head air) that contain zero nerve cells and therefore cannot generate genuine local neuronal currents.",
+    "neuron-free": "Anatomical compartments (such as ventricular cerebrospinal fluid or outside-head air) lacking cortical neuronal cell bodies, used as control regions to check for physiological or scanner drift.",
     "dipole": "A small directional current source with opposite positive and negative ends — the standard physics model for aligned electrical currents flowing along cortical neurons.",
     "Biot–Savart": "The classical physics law of electromagnetism that calculates the exact strength and direction of the magnetic field created by an electrical current at any nearby point.",
     "GE-EPI": "Gradient-echo echo-planar imaging — a rapid MRI snapshot sequence that captures the whole brain in seconds and is highly sensitive to tiny local magnetic-field shifts, whether neural or physiological.",
@@ -170,10 +170,10 @@ window.CONJECTURE_AUDIT_DATA = {
     "residue-pairing": "A hypothesized one-to-one lock-and-key pairing rule between facing amino acids across adjacent protein strands, analogous to A–T and G–C base pairing in DNA.",
     "strand-pairing": "A hypothesized one-to-one lock-and-key pairing rule between facing amino acids across adjacent protein strands, analogous to A–T and G–C base pairing in DNA.",
     "residue-by-residue": "A hypothesized one-to-one lock-and-key pairing rule between facing amino acids across adjacent protein strands, analogous to A–T and G–C base pairing in DNA.",
-    "compensatory double-mutation": "A decisive pairing control: mutating one strand breaks a proposed lock-and-key pair, and making the matching swap on the opposing strand restores pairing while keeping total amino-acid counts identical.",
-    "compensatory double mutant": "A decisive pairing control: mutating one strand breaks a proposed lock-and-key pair, and making the matching swap on the opposing strand restores pairing while keeping total amino-acid counts identical.",
-    "double-mutant": "A decisive pairing control: mutating one strand breaks a proposed lock-and-key pair, and making the matching swap on the opposing strand restores pairing while keeping total amino-acid counts identical.",
-    "double-mutation": "A decisive pairing control: mutating one strand breaks a proposed lock-and-key pair, and making the matching swap on the opposing strand restores pairing while keeping total amino-acid counts identical.",
+    "compensatory double-mutation": "A sequence-matched perturbation control: swapping one strand breaks a proposed pairing rule, and swapping the opposing strand restores the rule at fixed amino-acid composition. Model scores alone cannot replace wet-lab binding assays.",
+    "compensatory double mutant": "A sequence-matched perturbation control: swapping one strand breaks a proposed pairing rule, and swapping the opposing strand restores the rule at fixed amino-acid composition. Model scores alone cannot replace wet-lab binding assays.",
+    "double-mutant": "A sequence-matched perturbation control testing whether swapping both strands restores predicted pairing at fixed amino-acid composition.",
+    "double-mutation": "A sequence-matched perturbation control testing whether swapping both strands restores predicted pairing at fixed amino-acid composition.",
     "single-mutation": "Mutating amino acids on only one protein strand while leaving the facing strand unchanged, deliberately breaking a proposed cross-strand pairing rule at fixed sequence length.",
     "composition-matched": "Control sequences engineered to have the exact same length and exact same count of each amino-acid type, ruling out biases from overall chemical makeup.",
     "amino acid": "One of the 20 standard chemical building blocks strung together like beads on a chain to build a protein, each carrying a distinct size, charge, or water affinity.",
@@ -288,7 +288,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "Bacillota": "A major bacterial phylum (formerly called Firmicutes) encompassing many gut and soil spore-forming bacteria, including the Type I-C CRISPR host Anaerocolumna aminovalerica.",
     "phylum": "One of the highest-level divisions of bacterial classification (above class, family, genus, and species), separating deeply diverged evolutionary lineages such as Bacillota and Bacteroidota.",
     "phyla": "One of the highest-level divisions of bacterial classification (above class, family, genus, and species), separating deeply diverged evolutionary lineages such as Bacillota and Bacteroidota.",
-    "two-phylum": "Replicated across two deeply separated top-level branches (phyla) of the bacterial tree of life — here Bacillota and Bacteroidota — demonstrating broad evolutionary generality.",
+    "two-phylum": "Observed in two bacterial species from distinct phyla (Bacillota and Bacteroidota) using different evaluation metrics; does not establish broad evolutionary generality or mechanism.",
     "clade": "An evolutionary branch of related viruses or organisms on a family tree that all descend from a shared common ancestor.",
     "taxa": "Distinct evolutionary groups or branches on the biological tree of life, such as unrelated bacterial species, families, or phyla.",
     "bacterial taxa": "Distinct evolutionary groups or branches on the biological tree of life, such as unrelated bacterial species, families, or phyla.",
@@ -304,7 +304,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "Oxford Nanopore": "A sequencing platform that threads native, uncopied DNA strands through a microscopic protein pore and decodes letters from electrical current shifts — making it sensitive to chemical base tags.",
     "Nanopore": "A sequencing platform that threads native, uncopied DNA strands through a microscopic protein pore and decodes letters from electrical current shifts — making it sensitive to chemical base tags.",
     "ONT": "A sequencing platform that threads native, uncopied DNA strands through a microscopic protein pore and decodes letters from electrical current shifts — making it sensitive to chemical base tags.",
-    "Nanopore-based": "Relying exclusively on native Oxford Nanopore sequencing reads, which can systematically undercount heavily chemically modified viruses such as human gut Gubaphages.",
+    "Nanopore-based": "Relying exclusively on native Oxford Nanopore sequencing reads, whose detection sensitivity can differ from PacBio HiFi or Illumina for certain reference genomes.",
     "MinION": "Oxford Nanopore's portable, pocket-sized DNA sequencer that runs a single nanopore sensor chip (flow cell) to read native long DNA strands.",
     "PromethION": "Oxford Nanopore's high-output production sequencer, running dense nanopore sensor chips to generate tens of gigabases of native long-read DNA data per sample.",
     "GridION": "Oxford Nanopore's mid-scale benchtop sequencer capable of running up to five nanopore flow cells in parallel with built-in GPU signal decoding.",
@@ -312,7 +312,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "flow cell": "The replaceable microfluidic sensor chip inside a sequencer housing thousands of microscopic nanopores (or optical wells) where individual DNA molecules are read.",
     "flow-cell": "The replaceable microfluidic sensor chip inside a sequencer housing thousands of microscopic nanopores (or optical wells) where individual DNA molecules are read.",
     "R9.4.1": "Oxford Nanopore's earlier single-constriction pore chemistry widely used through 2023, exhibiting especially large error spikes when chemically modified bases pass through.",
-    "R10.4.1": "Oxford Nanopore's modern dual-constriction pore chemistry, cutting baseline error roughly in half while still misreading densely modified Gubaphage cytosines.",
+    "R10.4.1": "Oxford Nanopore's dual-constriction pore chemistry, showing lower baseline error than R9.4.1 while still exhibiting higher error on Gubaphage cytosines outside GCA in the single paired stool sample.",
     "POD5": "Oxford Nanopore's raw binary file format storing the literal picoampere (trillionths of an amp) electrical-current trace recorded as each native DNA strand passes through a pore, before AI basecalling.",
     "FASTQ": "The standard text file format storing decoded A, C, G, T sequencing reads together with a per-letter confidence score after basecalling.",
     "Dorado": "Oxford Nanopore's production neural-network basecaller software that converts raw electrical-current traces from the pore into A, C, G, T DNA sequence reads.",
@@ -359,8 +359,8 @@ window.CONJECTURE_AUDIT_DATA = {
     "alignment": "Computationally lining up DNA reads (or related protein sequences) letter-by-letter against a reference sequence to count exact matches, mismatches, insertions, and deletions.",
     "motif": "A short, recurring DNA or protein letter pattern (such as 5′-GCA-3′ or 5′-TTC-3′) recognized specifically by an enzyme or spared from chemical modification.",
     "motif-dependent": "Varying sharply according to the short 2- to 3-letter DNA sequence surrounding a base — here, Gubaphage cytosines failing outside 5′-GCA-3′ while reading cleanly inside it.",
-    "GCA": "The three-letter DNA motif guanine–cytosine–adenine (5′-GCA-3′); in Gubaphages, cytosines inside GCA read cleanly on Nanopore while cytosines outside GCA suffer high modification error.",
-    "5′-GCA-3′": "The three-letter DNA motif guanine–cytosine–adenine (5′-GCA-3′); in Gubaphages, cytosines inside GCA read cleanly on Nanopore while cytosines outside GCA suffer high modification error.",
+    "GCA": "The three-letter DNA motif guanine–cytosine–adenine (5′-GCA-3′). In the archived Gubaphage runs, Nanopore cytosine error was lower inside GCA than outside GCA, though R9.4.1 GCA error remained 16.3–21.1%.",
+    "5′-GCA-3′": "The three-letter DNA motif guanine–cytosine–adenine (5′-GCA-3′). In the archived Gubaphage runs, Nanopore cytosine error was lower inside GCA than outside GCA, though R9.4.1 GCA error remained 16.3–21.1%.",
     "non-GCA": "Any cytosine base sitting outside a 5′-GCA-3′ three-letter motif; in Gubaphages, these cytosines carry dense chemical modification causing high native Oxford Nanopore basecalling error.",
     "Non-GCA": "Any cytosine base sitting outside a 5′-GCA-3′ three-letter motif; in Gubaphages, these cytosines carry dense chemical modification causing high native Oxford Nanopore basecalling error.",
     "cytosine": "The 'C' base among DNA's four chemical letters (A, C, G, T, where C pairs with G); bacteriophages often attach bulky chemical groups onto C to block bacterial defense enzymes.",
@@ -389,7 +389,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "AT-rich": "Genomic regions enriched in A and T letters (and low in G and C), within which Gubaphage non-GCA cytosine error drops sharply on native Nanopore runs.",
     "AT-Rich": "Genomic regions enriched in A and T letters (and low in G and C), within which Gubaphage non-GCA cytosine error drops sharply on native Nanopore runs.",
     "highest-AT": "The single 1,000-letter window within each Gubaphage genome carrying the highest fraction of A and T bases relative to G and C.",
-    "cytosine-modified": "Carrying protective chemical groups bonded onto genomic cytosine ('C') bases — the viral DNA armor driving Gubaphages' 17.7-fold detection dropout on native Oxford Nanopore.",
+    "cytosine-modified": "Carrying chemical groups bonded onto genomic cytosine ('C') bases — one plausible explanation for elevated Nanopore error on Gubaphage references, though exact chemistry remains unmeasured without LC-MS/MS.",
     "amino-acid-derived": "Carrying an amino-acid chemical group attached directly onto a DNA base — one of the bulky classes of viral base modifications used to block bacterial cutting enzymes.",
     "amino-modified": "Carrying an amino-acid chemical group attached directly onto a DNA base — one of the bulky classes of viral base modifications used to block bacterial cutting enzymes.",
     "1-kb": "One kilobase — a 1,000-letter continuous window of DNA sequence used to measure regional changes in modification error across viral genomes.",
@@ -439,7 +439,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "PAM-gated": "Strictly requiring a valid adjacent PAM recognition sequence next to the target DNA; exact CRISPR guide matches lacking a valid PAM show zero Nanopore disruption.",
     "PAM-flanked": "A target DNA sequence bordered immediately on its recognition side by a valid CRISPR protospacer-adjacent motif (PAM) required for complex binding.",
     "PAM-bound": "Physically positioned right at the PAM recognition sequence where a CRISPR search complex latches onto double-stranded target DNA.",
-    "non-PAM": "A negative-control DNA site matching a CRISPR guide sequence yet lacking the mandatory adjacent PAM motif, causing the CRISPR complex to leave it completely unperturbed.",
+    "non-PAM": "A control DNA site matching a CRISPR guide sequence without the adjacent PAM motif; the three A. aminovalerica non-PAM sites read at 81.8–91.2% exact accuracy.",
     "shifted-PAM": "A negative-control DNA site where a PAM-like sequence sits displaced from the required spacing next to an exact guide match, preventing functional CRISPR action.",
     "5′-TTC-3′": "The specific three-letter PAM recognition motif (thymine–thymine–cytosine) required immediately upstream of target DNA by the Anaerocolumna aminovalerica Type I-C Cascade complex.",
     "TTC-PAM": "The specific three-letter PAM recognition motif (thymine–thymine–cytosine) required immediately upstream of target DNA by the Anaerocolumna aminovalerica Type I-C Cascade complex.",
@@ -464,7 +464,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "nuclease": "A molecular-scissors enzyme that cuts the sugar-phosphate backbone of DNA strands, as standard CRISPR immunity does to destroy foreign viral genomes.",
     "endonucleolytic": "Acting by chemically cutting internal bonds of a DNA strand's backbone — an action that is lethal when targeted against a prophage integrated inside the host's own chromosome.",
     "cleavage": "Physically cutting a DNA strand's backbone; cleaving a target spliced inside the bacterium's own chromosome is lethal unless replaced by non-cutting modification.",
-    "post-cleavage": "Occurring after a DNA strand has been physically cut — such as imperfect cellular repair that leaves small insertion or deletion scars, ruled out here by intact Illumina reads.",
+    "post-cleavage": "Occurring after DNA cleavage (such as repair-associated indels). Short-read Illumina data in A. aminovalerica found no majority-sequence change, though rare subpopulations or large variants are not ruled out.",
     "duplex": "Two complementary DNA strands zipped together into the standard double helix, with A opposite T and C opposite G.",
     "double-stranded": "Two complementary DNA strands zipped together into the standard double helix, with A opposite T and C opposite G.",
     "locus": "A specific genomic coordinate address (singular: locus; plural: loci) along a chromosome where sequencing reads, variants, and accuracy drops are measured.",
@@ -474,10 +474,10 @@ window.CONJECTURE_AUDIT_DATA = {
     "SNP": "Single-nucleotide polymorphism — a genuine permanent mutation swapping one standard DNA letter for another (such as C to T), detected identically by both Nanopore and Illumina.",
     "single-nucleotide polymorphism": "Single-nucleotide polymorphism — a genuine permanent mutation swapping one standard DNA letter for another (such as C to T), detected identically by both Nanopore and Illumina.",
     "polymorphism": "Single-nucleotide polymorphism — a genuine permanent mutation swapping one standard DNA letter for another (such as C to T), detected identically by both Nanopore and Illumina.",
-    "escape mutation": "A permanent DNA letter mutation at a targeted prophage or viral site (often disrupting its PAM) that lets it evade CRISPR recognition; ruled out here by zero Illumina SNPs.",
-    "subpopulation": "A minority fraction of bacterial cells within a sequenced culture sharing a real DNA mutation (such as the 30.7% minor-allele positive-control SNP detected by both Illumina and Nanopore).",
+    "escape mutation": "A DNA sequence mutation at a targeted site (such as in the PAM); Illumina reads in A. aminovalerica showed no majority-sequence SNP (max MAF 0.0196), though low-frequency variants remain possible.",
+    "subpopulation": "A minority fraction of cells in a sequenced culture carrying a sequence variant (e.g., one unguided A. aminovalerica control site showed Illumina MAF 0.3075 and 18.0% Nanopore exact accuracy).",
     "allele": "One of two or more alternative DNA letter versions observed at a specific genome position across sequencing reads from a sample.",
-    "indel": "A short insertion or deletion of DNA letters — a typical scar left after DNA cutting and repair, ruled out here by intact paired Illumina sequencing.",
+    "indel": "A short insertion or deletion of DNA letters; paired Illumina data in A. aminovalerica found no majority-sequence indels at the six candidates, though rare or structural variants remain possible.",
     "minor-allele frequency": "Minor-allele frequency — the fraction of aligned sequencing reads at a genome position showing an alternate letter rather than the primary sequence (0.020 means 2.0% of reads).",
     "MAF": "Minor-allele frequency — the fraction of aligned sequencing reads at a genome position showing an alternate letter rather than the primary sequence (0.020 means 2.0% of reads).",
     "variant calling": "Scanning aligned sequencing reads across target genome coordinates to distinguish real DNA sequence mutations (SNPs or indels) from background sequencer noise.",
@@ -499,10 +499,10 @@ window.CONJECTURE_AUDIT_DATA = {
     "lesion": "A localized physical alteration, missing-base gap, or bulky chemical group on DNA that disrupts nanopore passage at a specific spot while leaving surrounding DNA letters intact.",
     "crosslink": "A covalent chemical bridge tethering a bulky group or opposing strand onto DNA, creating a physical obstacle inside a nanopore without changing the standard A, C, G, T sequence.",
     "knockout": "Genetically deleting a specific gene or targeting CRISPR spacer in the lab to test whether removing it causally abolishes the PAM-localized Nanopore signal.",
-    "Anaerocolumna aminovalerica": "An anaerobic bacterium (phylum Bacillota) encoding a 65-spacer Type I-C Cascade CRISPR system whose PAM-flanked targets exhibit sharp native Nanopore accuracy drops with zero Illumina mutations.",
-    "A. aminovalerica": "An anaerobic bacterium (phylum Bacillota) encoding a 65-spacer Type I-C Cascade CRISPR system whose PAM-flanked targets exhibit sharp native Nanopore accuracy drops with zero Illumina mutations.",
-    "Flavobacterium columnare": "An aquatic bacterium (phylum Bacteroidota, strain ATCC 49512) encoding an unrelated Type II-C Cas9 CRISPR system that independently replicates PAM-localized native Nanopore disruption.",
-    "F. columnare": "An aquatic bacterium (phylum Bacteroidota, strain ATCC 49512) encoding an unrelated Type II-C Cas9 CRISPR system that independently replicates PAM-localized native Nanopore disruption.",
+    "Anaerocolumna aminovalerica": "An anaerobic bacterium (phylum Bacillota) encoding a Type I-C Cascade CRISPR system examined using paired Nanopore and Illumina reads (six candidate sites, 105 comparison sites).",
+    "A. aminovalerica": "An anaerobic bacterium (phylum Bacillota) encoding a Type I-C Cascade CRISPR system examined using paired Nanopore and Illumina reads (six candidate sites, 105 comparison sites).",
+    "Flavobacterium columnare": "An aquatic bacterium (phylum Bacteroidota, strain ATCC 49512) encoding a Type II-C Cas9 CRISPR system examined with Nanopore reads only (no Illumina cross-check in this dataset).",
+    "F. columnare": "An aquatic bacterium (phylum Bacteroidota, strain ATCC 49512) encoding a Type II-C Cas9 CRISPR system examined with Nanopore reads only (no Illumina cross-check in this dataset).",
     "AUROC": "Area under the receiver operating characteristic curve — the probability (0.00 to 1.00) that a metric ranks a true positive above a negative control: 1.00 is complete separation, 0.50 is random chance, and 0.00 is inverted.",
     "area under the receiver operating characteristic curve": "Area under the receiver operating characteristic curve — the probability (0.00 to 1.00) that a metric ranks a true positive above a negative control: 1.00 is complete separation, 0.50 is random chance, and 0.00 is inverted.",
     "|r|": "Absolute correlation magnitude (0.00 = zero linear relationship, 1.00 = exact lockstep tracking), measuring coupling strength between EEG slow waves and MRI phase regardless of positive or negative polarity.",
@@ -517,7 +517,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "odds ratio": "A ratio comparing the odds of an event (such as a basecalling error) in a test group divided by its odds in a control group; 1.0 means identical odds.",
     "OR": "A ratio comparing the odds of an event (such as a basecalling error) in a test group divided by its odds in a control group; 1.0 means identical odds.",
     "p-value": "The probability of observing a difference at least as extreme as the measured result if there were truly zero real effect and only random chance were operating.",
-    "R²": "Coefficient of determination (0 to 1) — the fraction of data variance explained by a straight-line trend; R² = 0.992 means linear echo-time scaling explains 99.2% of the phase shift.",
+    "R²": "Coefficient of determination (0 to 1) summarizing how closely three echo-time points fit a straight line; median R² across the eight awake CSF datasets was 0.9921 (one participant had R² = 0.0045).",
     "Z-score": "Signal strength expressed in standard deviations away from the null-control noise average; values near 0 match random noise, whereas |Z| > 3 indicates a strong departure.",
     "standard error": "Standard error of the mean — the expected statistical uncertainty around a group average, shrinking in proportion to the square root of the number of subjects.",
     "SE": "Standard error of the mean — the expected statistical uncertainty around a group average, shrinking in proportion to the square root of the number of subjects.",
@@ -529,7 +529,7 @@ window.CONJECTURE_AUDIT_DATA = {
     "median": "The middle number of a sorted set of measurements (half above, half below), which resists distortion by a single extreme outlier subject or genomic site.",
     "MAD": "Median absolute deviation — a robust measure of spread equal to the median distance of measurements from their median, insensitive to extreme outliers.",
     "permutation": "An empirical null-check that shuffles labels or swaps recordings across mismatched subjects to measure what correlation scores pure coincidence can generate.",
-    "EEG-swap": "A permutation negative control pairing each sleeper's scalp EEG recording with every other participant's MRI scan (90 mismatched pairs) to measure spurious correlation levels.",
+    "EEG-swap": "A permutation control pairing each participant's EEG recording with another participant's MRI scan to estimate chance correlation levels under preserved temporal structure.",
     "circular time-shift": "A time-series null control sliding one recording forward by a random time offset (wrapping the end around to the start), breaking real alignment while keeping realistic wave smoothness.",
     "circular-shift": "A time-series null control sliding one recording forward by a random time offset (wrapping the end around to the start), breaking real alignment while keeping realistic wave smoothness.",
     "time-shift": "A time-series null control sliding one recording forward by a random time offset (wrapping the end around to the start), breaking real alignment while keeping realistic wave smoothness.",
@@ -583,8 +583,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "hires": "assets/mobile/c233-mobile.png",
             "webp": "assets/mobile/c233-mobile.webp",
             "preview": "assets/mobile/c233-mobile-preview.webp",
-            "height": 6144,
-            "preview_height": 1212
+            "height": 7647,
+            "preview_height": 1194
           },
           "webp": "assets/cards/c233_card0_explainer.webp",
           "hires": "assets/cards_hires/c233_card0_explainer.png",
@@ -597,25 +597,25 @@ window.CONJECTURE_AUDIT_DATA = {
           "hires": "assets/cards_hires/c233_card1_slopegraph.png",
           "label": "Figure 2",
           "title": "Fluid and cortical signals in ten recordings",
-          "caption": "Fluid and cortical signals in ten recordings. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
+          "caption": "Peak |r| in cortical vs. fluid proxies across ten sleep recordings (y-axis starts at 0.02; strongest delay selected separately per region). Outlier sub-00067 (FD 0.143 mm, 112/402 volumes kept) inflates means above medians. Separate 127-scan analysis is not plotted."
         },
         {
           "webp": "assets/cards/c233_card2_lag_wave.webp",
           "hires": "assets/cards_hires/c233_card2_lag_wave.png",
           "label": "Figure 3",
           "title": "Timing differences between people",
-          "caption": "Timing differences between people. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
+          "caption": "Lag-resolved mean |r| (±1 SE, n = 10; truncated y-axis 0.03–0.08) including outside-head air negative control. Air dips at 0 s (0.0411) alongside cortical grey matter (0.0474). No multiple-comparison correction across 9 lags."
         },
         {
           "webp": "assets/cards/c233_card3_multiecho_fan.webp",
           "hires": "assets/cards_hires/c233_card3_multiecho_fan.png",
           "label": "Figure 4",
           "title": "Echo times in the awake comparison",
-          "caption": "Echo times in the awake comparison. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
+          "caption": "Awake three-echo CSF phase (ds008792, n = 8, 200 events/person). Inflow offset predicts 1.00×; TE-linear magnetic-field shifts (including BOLD susceptibility and breathing B₀ drift) predict ~3.88×. Within-subject SE not plotted."
         }
       ],
       "metrics_table": {
-        "caption": "Pooled estimates across 15 people",
+        "caption": "Pooled estimates across 15 people (External summary — de-identified inputs held outside repo)",
         "headers": [
           "Prediction",
           "Slope",
@@ -656,7 +656,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "technical_notes": [
         {
           "heading": "Data behind the comparison",
-          "body": "The regional analysis summarised ten recordings. The directional analysis combines participant estimates across 41.15 hours of sleep. The 95% intervals use estimated between-person variation and 14 degrees of freedom. Participant uncertainty estimates came from the saved analysis. The detailed slope rounds to 1.355 at three decimal places."
+          "body": "The regional analysis summarised ten recordings (OpenNeuro ds005127). The directional analysis combines participant estimates across 41.15 hours of sleep (127 scans, 15 people; external summary — de-identified inputs held outside this public repo). The 95% intervals use estimated between-person variation and 14 degrees of freedom. Detailed slope (1.355, 1.114 to 1.597) exceeds 1.0 and frontal slope (0.568, 0.326 to 0.809) falls below 1.0. In the awake three-echo comparison (ds008792, n = 8), 2 rose linearly, 1 was flat/non-linear (sub-011, R² = 0.0045), and 5 fell (sub-013 TE3/TE1 = 9.44×; sub-010 air = −9.3 mrad, 40% of its CSF shift)."
         },
         {
           "heading": "Interpretation",
@@ -667,7 +667,7 @@ window.CONJECTURE_AUDIT_DATA = {
           "body": "The public notebook checks the ten-recording regional comparison and separate awake measurements. The pooled estimates for 127 scans were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
         }
       ],
-      "bibtex": "@misc{hussey2027_233,\n  author = {Daniel Hussey},\n  title = {Can MRI detect the electrical activity of a sleeping brain?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#233}\n}",
+      "bibtex": "@misc{hussey2027_233,\n  author = {Daniel R. Hussey},\n  title = {Can MRI detect the electrical activity of a sleeping brain?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#233}\n}",
       "chart": {
         "title": "People with a positive estimate",
         "rows": [
@@ -710,7 +710,8 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "heading": "What we found",
           "paragraphs": [
-            "In the regional comparison, the peak association was stronger in fluid spaces than in the cortex in all ten recordings. This comparison could not test the predicted direction. In the directional analysis both phase estimates were positive in all 15 people. The brightness control was positive in eight."
+            "In the regional comparison, the peak association was stronger in fluid spaces than in the cortex in all ten recordings. This comparison could not test the predicted direction. In the directional analysis both phase estimates were positive in all 15 people. The brightness control was positive in eight.",
+            "In the ten-recording lag curve, outside-head air also dipped at 0 s (mean |r| = 0.0411 vs. 0.0505 at +9 s), mirroring the cortical dip (0.0474 vs. 0.0534). One high-motion recording (sub-00067, median FD 0.143 mm, 112 of 402 volumes kept) raised group means above medians (CSF 0.0730 mean vs. 0.0662 median; cortex 0.0589 mean vs. 0.0506 median)."
           ]
         },
         {
@@ -738,7 +739,30 @@ window.CONJECTURE_AUDIT_DATA = {
           ]
         }
       ],
-      "figure_note": "The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
+      "figure_note": "The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis.",
+      "search_keywords": [
+        "233",
+        "sleep",
+        "MRI",
+        "fMRI",
+        "BOLD",
+        "EEG",
+        "phase",
+        "multi-echo",
+        "OpenNeuro",
+        "ds005127",
+        "ds008792",
+        "CSF",
+        "ventricle",
+        "Siemens",
+        "Cima.X",
+        "sub-00067",
+        "Wilcoxon",
+        "p =",
+        "r =",
+        "127",
+        "15"
+      ]
     },
     {
       "slug": "188-45",
@@ -788,7 +812,7 @@ window.CONJECTURE_AUDIT_DATA = {
             "hires": "assets/mobile/c188-mobile.png",
             "webp": "assets/mobile/c188-mobile.webp",
             "preview": "assets/mobile/c188-mobile-preview.webp",
-            "height": 8853,
+            "height": 9093,
             "preview_height": 1107
           },
           "webp": "assets/cards/c188_c45_card0_explainer.webp",
@@ -802,21 +826,21 @@ window.CONJECTURE_AUDIT_DATA = {
           "hires": "assets/cards_hires/card1_grammar_vs_pairing.png",
           "label": "Figure 2",
           "title": "Repeats compared with scrambled sequences",
-          "caption": "Repeats compared with scrambled sequences. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
+          "caption": "Multi-metric comparison across four models on synthetic composition-matched #188 designs (plus separate #45 split ipTM row). Showing multiple metrics per model avoids single-metric selection. Exact unblocked p₂ₛ values ignore cycle grouping; physical binding remains unmeasured."
         },
         {
           "webp": "assets/cards/card3_md_starting_basin.webp",
           "hires": "assets/cards_hires/card3_md_starting_basin.png",
           "label": "Figure 3",
           "title": "Starting shapes in the simulations",
-          "caption": "Starting shapes in the simulations. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
+          "caption": "Seven 20 ns OpenMM MD trajectories (1-ns rolling mean; first saved frame t = 0.2 ns post-equilibration). MM1 (solid red, mean 6.08 Å, runs 4.89 & 7.26 Å) and R1 (dashed amber, mean 5.49 Å, runs 5.03 & 5.95 Å) started in extended helical hairpins; M1 (blue, mean 2.20 Å) started compact."
         },
         {
           "webp": "assets/cards/card2_c45_inversion.webp",
           "hires": "assets/cards_hires/card2_c45_inversion.png",
           "label": "Figure 4",
           "title": "Two confidence scores for six designs",
-          "caption": "Two confidence scores for six designs. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
+          "caption": "Boltz-2.2.1 two-chain (split) rankings for the six separate #45 designs (C(6,2) = 15 labelings). pLDDT AUROC 0.875 (p₂ₛ = 0.2667) vs. ipTM AUROC 0.000 (p₂ₛ = 0.1333); neither reaches p < 0.05. Single-chain mode: pLDDT p₂ₛ = 0.3333, ipTM flat at 0.0 (p₂ₛ = 1.0)."
         }
       ],
       "metrics_table": {
@@ -861,7 +885,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "technical_notes": [
         {
           "heading": "Data behind the comparison",
-          "body": "The first test used ESM-2, ESMFold, Boltz-2 and Chai-1. Three score files have 57 records each and the fourth has 16. The comparisons use subsets. The second test uses six two-chain examples, with two intended matches. Shared designs make the eight rankings dependent."
+          "body": "Multi-metric check across the first test (#188, composition-matched synthetic designs grouped into 6 cycle blocks; unblocked exact two-sided permutation p₂ₛ ignores cycle correlation): ESM-2 anti-diagonal contact map scored 0.00 (p = 0.0001, inverted) while ESM-2 pseudo-log-likelihood (pll_mean) scored 0.653 (p = 0.336); ESMFold mean inter-arm PAE scored 0.667 (p = 0.291); Boltz-2 two-chain pLDDT scored 0.389 (p = 0.494) and ipTM scored 0.528 (p = 0.892); Chai-1 single-chain pTM (12 designs in AUROC, 16 total incl. 4 split) scored 0.667 (p = 0.548). OpenMM MD (7 × 20 ns = 140 ns) started MM1 and R1 from extended helical hairpins (4.1–4.5× larger water boxes) and M1 from a compact β-like fold."
         },
         {
           "heading": "Interpretation",
@@ -872,7 +896,7 @@ window.CONJECTURE_AUDIT_DATA = {
           "body": "The command python3 reproduce.py --audit 188-45 passed 27 checks on archived outputs. The two rankings above can also be counted directly in c45_boltz2_scores.csv. This verifies the reported scores without rerunning the models or establishing physical binding."
         }
       ],
-      "bibtex": "@misc{hussey2027_188-45,\n  author = {Daniel Hussey},\n  title = {Can protein models tell which parts of a protein fit together?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#188-45}\n}",
+      "bibtex": "@misc{hussey2027_188-45,\n  author = {Daniel R. Hussey},\n  title = {Can protein models tell which parts of a protein fit together?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#188-45}\n}",
       "chart": {
         "title": "Intended pairs ranked higher",
         "rows": [
@@ -912,7 +936,7 @@ window.CONJECTURE_AUDIT_DATA = {
           "heading": "What we found",
           "paragraphs": [
             "For the bacterial proteins, the models ranked a repeating sequence above a scrambled one in roughly 93–100% of comparisons. On the harder question, the corresponding figures ranged from 0% to 67% across the reported scores. A random ranking averages 50%. A score of zero means the ranking ran entirely in the opposite direction.",
-            "For the viral proteins, six two-chain designs gave eight comparisons between predicted matches and mismatches. Confidence in the local structure favoured the predicted match in seven of eight comparisons. Confidence in how the chains fit together favoured it in none. Those comparisons reuse the same six designs."
+            "For the viral proteins (#45), six two-chain (split) designs gave eight comparisons between two intended matches and four decoys. Strand confidence (pLDDT) favoured intended matches in 7 of 8 comparisons (AUROC 0.875, exact unblocked two-sided permutation p = 0.2667). Interface confidence (ipTM) favoured them in 0 of 8 (AUROC 0.000, p = 0.1333). With C(6,2) = 15 possible labelings, neither reaches p < 0.05. In single-chain mode, pLDDT gave p = 0.3333 and ipTM was flat at 0.0 (p = 1.0)."
           ]
         },
         {
@@ -941,7 +965,34 @@ window.CONJECTURE_AUDIT_DATA = {
           ]
         }
       ],
-      "figure_note": "The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
+      "figure_note": "The scores describe predictions on synthetic examples. Physical pairing remains unmeasured.",
+      "search_keywords": [
+        "188",
+        "45",
+        "188-45",
+        "protein",
+        "pairing",
+        "Bifidobacterium",
+        "phage",
+        "ESM",
+        "ESM-2",
+        "ESMFold",
+        "Boltz",
+        "Boltz-2",
+        "Chai",
+        "Chai-1",
+        "OpenMM",
+        "MD",
+        "molecular dynamics",
+        "AUROC",
+        "pLDDT",
+        "ipTM",
+        "pTM",
+        "PAE",
+        "AMBER14SB",
+        "TIP3P",
+        "p ="
+      ]
     },
     {
       "slug": "255",
@@ -956,7 +1007,8 @@ window.CONJECTURE_AUDIT_DATA = {
       "colab_url": "https://colab.research.google.com/github/danhussey/conjecture-audit/blob/main/notebooks/audit_255_gubaphage.ipynb",
       "repro_cmd": "python3 reproduce.py --audit 255",
       "repro_files": [
-        "reproduce/data/c255_gubaphage_basecall.csv"
+        "reproduce/data/c255_gubaphage_basecall.csv",
+        "reproduce/data/c255_uhgv_detected_ids.txt"
       ],
       "catalog_urls": [
         {
@@ -978,8 +1030,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "hires": "assets/mobile/c255-mobile.png",
             "webp": "assets/mobile/c255-mobile.webp",
             "preview": "assets/mobile/c255-mobile-preview.webp",
-            "height": 9039,
-            "preview_height": 1141
+            "height": 9015,
+            "preview_height": 1116
           },
           "webp": "assets/cards/c255_card0_explainer.webp",
           "hires": "assets/cards_hires/c255_card0_explainer.png",
@@ -992,45 +1044,45 @@ window.CONJECTURE_AUDIT_DATA = {
           "hires": "assets/cards_hires/c255_card1_same_stool_crossover.png",
           "label": "Figure 2",
           "title": "Reference matches in one stool sample",
-          "caption": "Reference matches in one stool sample. Counts refer to reference matches in one specimen. Several references can match the same virus."
+          "caption": "Reference matches in stool 21BR240s1 against the 300-genome UHGV panel (141 Gubaphage + 159 GC-matched control references). Multiple references can match one virus, and Illumina also missed 40 of 53 HiFi matches."
         },
         {
           "webp": "assets/cards/c255_card2_context_collapse.webp",
           "hires": "assets/cards_hires/c255_card2_context_collapse.png",
           "label": "Figure 3",
           "title": "Reading errors by surrounding DNA letters",
-          "caption": "Reading errors by surrounding DNA letters. Counts refer to reference matches in one specimen. Several references can match the same virus."
+          "caption": "Pooled sequenced-strand cytosine error by motif with 95% Wilson CIs (assuming independent bases; clustering widens uncertainty). R9.4.1 GCA error remained 16.3–21.1%; R10.4.1 GCA has 165 covered bases (11 errors)."
         },
         {
           "webp": "assets/cards/c255_card3_at_rich_islands.webp",
           "hires": "assets/cards_hires/c255_card3_at_rich_islands.png",
           "label": "Figure 4",
           "title": "Reading errors in regions rich in A and T",
-          "caption": "Reading errors in regions rich in A and T. Counts refer to reference matches in one specimen. Several references can match the same virus."
+          "caption": "Non-GCA cytosine error inside each genome's most AT-rich 1-kb window vs. rest of genome. Both R10.4.1 (14/242 bases) and R9.4.1 PromethION include only n = 1 genome."
         }
       ],
       "metrics_table": {
-        "caption": "Reference genomes detected",
+        "caption": "Reference genomes matched in stool 21BR240s1 (300-genome UHGV panel)",
         "headers": [
           "Platform",
-          "Target references",
-          "Comparison references"
+          "Target refs (/141)",
+          "Control refs (/159)"
         ],
         "rows": [
           [
             "PacBio HiFi",
-            "53",
-            "12"
+            "53 (37.6%)",
+            "12 (7.5%)"
           ],
           [
             "Nanopore R10.4.1",
-            "3",
-            "23"
+            "3 (2.1%)",
+            "23 (14.5%)"
           ],
           [
             "Illumina",
-            "13",
-            "12"
+            "13 (9.2%)",
+            "12 (7.5%)"
           ]
         ]
       },
@@ -1051,7 +1103,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "technical_notes": [
         {
           "heading": "Data behind the comparison",
-          "body": "In specimen 21BR240s1, reference identifiers were counted once per platform in the archived filtered table. PacBio and Nanopore shared three target identifiers. Illumina also detected ten of the 50 matches seen with PacBio and absent from Nanopore."
+          "body": "In specimen 21BR240s1 (ENA PRJEB90666), the 300-genome UHGV panel comprised 141 Flandersviridae/Gubaphage references and 159 GC-matched controls. The 92 detected IDs present in c255_gubaphage_basecall.csv are listed in c255_uhgv_detected_ids.txt; the full 300-genome FASTA is external. Error rates are pooled across bases without genome clustering: R10.4.1 GCA had 11/165 errors (6.7%, Wilson 95% CI 3.8–11.5%) vs. non-GCA 676/2,770 (24.4%, 22.8–26.0%); R9.4.1 GCA error remained 16.3–21.1%. AT-rich 1-kb windows cover only n = 1 genome on R10.4.1 (14/242 bases, 5.8% [3.5–9.5%]) and n = 1 genome on R9.4.1 PromethION (1,002/3,149)."
         },
         {
           "heading": "Interpretation",
@@ -1062,7 +1114,7 @@ window.CONJECTURE_AUDIT_DATA = {
           "body": "The command python3 reproduce.py --audit 255 passed 36 checks. For specimen 21BR240s1, the script counts distinct reference identifiers already present in the filtered table. It does not recheck the original read filtering or identify a chemical change."
         }
       ],
-      "bibtex": "@misc{hussey2027_255,\n  author = {Daniel Hussey},\n  title = {How much can a sequencing method change our picture of gut viruses?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#255}\n}",
+      "bibtex": "@misc{hussey2027_255,\n  author = {Daniel R. Hussey},\n  title = {How much can a sequencing method change our picture of gut viruses?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#255}\n}",
       "chart": {
         "title": "Reference genomes detected",
         "rows": [
@@ -1134,7 +1186,39 @@ window.CONJECTURE_AUDIT_DATA = {
           ]
         }
       ],
-      "figure_note": "Counts refer to reference matches in one specimen. Several references can match the same virus."
+      "figure_note": "Counts refer to reference matches in one specimen. Several references can match the same virus.",
+      "search_keywords": [
+        "255",
+        "gut",
+        "virus",
+        "virome",
+        "gubaphage",
+        "Flandersviridae",
+        "phage",
+        "PacBio",
+        "HiFi",
+        "Revio",
+        "Nanopore",
+        "ONT",
+        "R10.4.1",
+        "R9.4.1",
+        "Illumina",
+        "NextSeq",
+        "ENA",
+        "PRJEB90666",
+        "PRJEB49168",
+        "ERR15468882",
+        "ERR15479330",
+        "ERR15463326",
+        "ERR7625372",
+        "ERR7625319",
+        "UHGV",
+        "GCA",
+        "AT-rich",
+        "Fisher",
+        "p =",
+        "OR"
+      ]
     },
     {
       "slug": "98",
@@ -1171,7 +1255,7 @@ window.CONJECTURE_AUDIT_DATA = {
             "hires": "assets/mobile/c98-mobile.png",
             "webp": "assets/mobile/c98-mobile.webp",
             "preview": "assets/mobile/c98-mobile-preview.webp",
-            "height": 9408,
+            "height": 9564,
             "preview_height": 1112
           },
           "webp": "assets/cards/c98_card0_explainer.webp",
@@ -1185,21 +1269,21 @@ window.CONJECTURE_AUDIT_DATA = {
           "hires": "assets/cards_hires/c98_card1_two_systems.png",
           "label": "Figure 2",
           "title": "Target and comparison sites in two species",
-          "caption": "Target and comparison sites in two species. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
+          "caption": "Flank-normalized accuracy ratios in two bacterial species. In A. aminovalerica, OR = 0.044 is for all 6 candidates pooled (21.37%); the 5-site subset (6.40%) has OR = 0.011. In F. columnare, exact MWU p = 4.1 × 10⁻⁹ is one-sided (≈ 8.2 × 10⁻⁹ two-sided); methylated GGCC median is 0.036 (n = 80)."
         },
         {
           "webp": "assets/cards/c98_card2_illumina_kill_test.webp",
           "hires": "assets/cards_hires/c98_card2_illumina_kill_test.png",
           "label": "Figure 3",
           "title": "Cross-checking the majority sequence",
-          "caption": "Cross-checking the majority sequence. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
+          "caption": "Paired Illumina MiSeq vs. native Nanopore MinION across 114 A. aminovalerica sites, with zoomed inset for MAF 0.00–0.05 (111 of 114 sites). Four unguided TTC sites also fell below 60% exact with low Illumina MAF (down to aa_ctrl_30 at 33.0%)."
         },
         {
           "webp": "assets/cards/c98_card3_strand_offset.webp",
           "hires": "assets/cards_hires/c98_card3_strand_offset.png",
           "label": "Figure 4",
           "title": "Reading errors on opposite strands",
-          "caption": "Reading errors on opposite strands. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
+          "caption": "Pooled per-position peak errors on opposite read directions across the 5 disrupted A. aminovalerica sites (n+ = 589, n− = 568 reads). Nanopore reads both strands 5′→3′; reverse reads run 3′←5′ relative to the + reference. Both covalent adducts and asymmetric k-mer basecaller error can shift peaks across strands."
         }
       ],
       "metrics_table": {
@@ -1244,7 +1328,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "technical_notes": [
         {
           "heading": "Data behind the comparison",
-          "body": "The first comparison counts exact readings of a ten-letter region. The overall rate weights sites by the number of readings. At the sixth site, 229 of 261 readings matched. The second comparison uses a ratio relative to neighbouring regions, so the two species do not supply interchangeable estimates."
+          "body": "A. aminovalerica (SRR34988030 MinION + SRR35295652 MiSeq) counts exact 10-mers; pooled counts weight sites by depth. Five-site OR = 0.0110 (74/1,157 vs. 20,678/24,003); six-site pooled OR = 0.0437 (303/1,418 vs. 20,678/24,003). Both aa_sp20_mm6_5 (87.7% exact) and aa_sp3_mm6_4 (21.5% exact) have 6 mismatches. Four unguided TTC sites fell below 60% exact with low Illumina MAF: aa_ctrl_30 (33.0%, MAF 0.00565), aa_ctrl_10 (49.2%, MAF 0.000), aa_ctrl_40 (58.6%, MAF 0.00893), and aa_ctrl_74 (59.9%, MAF 0.00641). F. columnare (SRR23653020 GridION, no Illumina) uses PAM/flank ratios; exact MWU p = 4.093e-9 is one-sided."
         },
         {
           "heading": "Interpretation",
@@ -1255,7 +1339,7 @@ window.CONJECTURE_AUDIT_DATA = {
           "body": "The command python3 reproduce.py --audit 98 passed 18 checks on archived site summaries. The pooled counts above use all six candidates in the first species. These checks cover summary arithmetic and leave the original site selection and chemistry unverified."
         }
       ],
-      "bibtex": "@misc{hussey2027_98,\n  author = {Daniel Hussey},\n  title = {Why does DNA become harder to read near bacterial immune targets?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#98}\n}",
+      "bibtex": "@misc{hussey2027_98,\n  author = {Daniel R. Hussey},\n  title = {Why does DNA become harder to read near bacterial immune targets?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#98}\n}",
       "chart": {
         "title": "Exact readings in the first species",
         "rows": [
@@ -1298,8 +1382,8 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "heading": "What we found",
           "paragraphs": [
-            "In the first species, 303 of 1,418 readings (21.37%) matched exactly across all six candidates. At 105 comparison sites, 20,678 of 24,003 (86.15%) matched. One candidate read normally at 87.7%. At the other five sites, 74 of 1,157 readings (6.40%) matched exactly. The second technology found no change in the majority DNA sequence at the six candidates.",
-            "In the second species, all five close matches were harder to read than their surroundings. The median ratio of local accuracy to surrounding accuracy was 0.167 at those sites and 1.023 at 180 comparison sites. A ratio of 1 means equal accuracy."
+            "In the first species (A. aminovalerica), 303 of 1,418 readings (21.37%, OR = 0.044) matched exactly across all six candidates, compared with 20,678 of 24,003 (86.15%) at 105 comparison sites. One candidate (aa_sp20, 6 mismatches) read normally at 87.7%. At the other five sites — including aa_sp3, which also has 6 mismatches (21.5%) — 74 of 1,157 readings (6.40%, OR = 0.011) matched exactly. Mismatch count alone does not separate those two outcomes. The second technology found no majority-sequence change at the six candidates (max MAF 0.0196), though four unguided TTC sites also fell below 60% exact accuracy with low Illumina MAF (33.0%–59.9%).",
+            "In the second species (F. columnare, no Illumina cross-check in this dataset), all five close matches were harder to read than their surroundings. The median ratio of local accuracy to surrounding accuracy was 0.167 at those sites and 1.023 at 180 comparison sites (exact Mann–Whitney p = 4.1 × 10⁻⁹, one-sided; ≈ 8.2 × 10⁻⁹ two-sided). One target (fcol_sp13) sat in a 40.6%-exact flank (ratio 0.556), and the shifted-PAM control (fcol_sp1) had raw accuracy 48.3% (ratio 0.824 against a 58.6% flank)."
           ]
         },
         {
@@ -1327,7 +1411,40 @@ window.CONJECTURE_AUDIT_DATA = {
           ]
         }
       ],
-      "figure_note": "In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
+      "figure_note": "In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%).",
+      "search_keywords": [
+        "98",
+        "CRISPR",
+        "Cas9",
+        "Cascade",
+        "PAM",
+        "TTC",
+        "NNNNNTAAA",
+        "DNA",
+        "Anaerocolumna",
+        "aminovalerica",
+        "Flavobacterium",
+        "columnare",
+        "ATCC 49512",
+        "Nanopore",
+        "MinION",
+        "GridION",
+        "Illumina",
+        "MiSeq",
+        "MEGAHIT",
+        "SRA",
+        "PRJNA1305322",
+        "SRR35295652",
+        "SRR34988030",
+        "SRR23653020",
+        "NC_016510.2",
+        "GGCC",
+        "MAF",
+        "SNP",
+        "p <",
+        "p =",
+        "OR"
+      ]
     }
   ]
 };

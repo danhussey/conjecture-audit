@@ -28,7 +28,7 @@ def local_asset(route):
 def main():
     OUT.mkdir(exist_ok=True)
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=which('chromium'))
+        browser = playwright.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
         page = browser.new_page(viewport={'width': WIDTH, 'height': 800},
                                 device_scale_factor=SCALE, offline=True)
         page.route('**/*', local_asset)

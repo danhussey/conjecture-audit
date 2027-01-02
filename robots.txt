@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danhussey.github.io/conjecture-audit/sitemap.xml

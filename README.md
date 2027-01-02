@@ -22,7 +22,7 @@ In one species, 21.37% of readings matched exactly across six candidate sites, c
 
 ## What you can reproduce
 
-Run `python3 reproduce.py` with Python 3 to check 111 assertions from the [archived tables](reproduce/data). Use `python3 reproduce.py --help` for individual studies. The [notebooks](notebooks) provide interactive versions. The public sleep checks cover the ten-recording regional analysis and awake comparison. The 127-scan analysis requires additional inputs outside this package. The summary checks do not regenerate raw data or rerun prediction models.
+Run `python3 reproduce.py` with Python 3 to check 111 assertions from the [archived tables](reproduce/data). Use `python3 reproduce.py --help` for individual studies. The [notebooks](notebooks) provide interactive versions. The public sleep checks cover the ten-recording regional analysis and awake comparison. The 127-scan analysis is an external summary whose de-identified inputs remain outside this public package. The summary checks do not regenerate raw data or rerun prediction models.
 
 ## How the site works
 
@@ -30,5 +30,6 @@ The briefs and chart data live in [audits.json](data/audits.json). After editing
 
 ## License & Critique
 
-- Text & figures: **CC-BY-4.0** · Repository code: **MIT**.
+- Author: **Daniel R. Hussey** · Research notes (not peer-reviewed).
+- Text & figures: [**CC-BY-4.0**](LICENSE-CONTENT) · Repository code: [**MIT**](LICENSE).
 - Share questions, alternative explanations and additional public data via [GitHub Issues](https://github.com/danhussey/conjecture-audit/issues).

@@ -316,7 +316,7 @@ def reproduce_188_45(checks: list[dict]) -> list[str]:
     mr = [float(r["anti_diag_contact_mean"]) for r in e2_s if r["cls"] in ("matched", "rescue")]
     mm = [float(r["anti_diag_contact_mean"]) for r in e2_s if r["cls"] == "mismatch"]
     check_close("#188 ESM-2 repeat vs scrambled AUROC", auroc_and_mwu(rep, scr)[0], 1.00, 1e-4, checks)
-    check_close("#188 ESM-2 causal contact AUROC", auroc_and_mwu(mr, mm)[0], 0.00, 1e-4, checks)
+    check_close("#188 ESM-2 pairing-control contact AUROC", auroc_and_mwu(mr, mm)[0], 0.00, 1e-4, checks)
 
     # 2. ESMFold single-chain Panel-24 mean inter-arm PAE (lower is tighter)
     ef_s = panel_split(esmfold, "single")
@@ -325,7 +325,7 @@ def reproduce_188_45(checks: list[dict]) -> list[str]:
     mr_pae = [float(r["mean_inter_arm_pae"]) for r in ef_s if r["cls"] in ("matched", "rescue")]
     mm_pae = [float(r["mean_inter_arm_pae"]) for r in ef_s if r["cls"] == "mismatch"]
     check_close("#188 ESMFold repeat vs scrambled AUROC", auroc_and_mwu(rep_pae, scr_pae, False)[0], 0.9259, 1e-3, checks)
-    check_close("#188 ESMFold causal PAE AUROC", auroc_and_mwu(mr_pae, mm_pae, False)[0], 0.6667, 1e-3, checks)
+    check_close("#188 ESMFold pairing-control PAE AUROC", auroc_and_mwu(mr_pae, mm_pae, False)[0], 0.6667, 1e-3, checks)
 
     # 3. Boltz-2 two-chain (split) Panel-24 pLDDT, ipTM, and backbone beta-sheet H-bonds
     bz_sp = panel_split(boltz, "split")
@@ -337,8 +337,8 @@ def reproduce_188_45(checks: list[dict]) -> list[str]:
     mm_ip = [float(r["iptm"]) for r in bz_sp if r["cls"] == "mismatch"]
     bz_repeat_hbonds = sum(int(r["backbone_hbonds_3p5A"]) for r in bz_sp if r["cls"] != "scrambled")
     check_close("#188 Boltz-2 two-chain repeat vs scrambled AUROC", auroc_and_mwu(rep_pl, scr_pl)[0], 0.9722, 1e-3, checks)
-    check_close("#188 Boltz-2 two-chain causal pLDDT AUROC", auroc_and_mwu(mr_pl, mm_pl)[0], 0.3889, 1e-3, checks)
-    check_close("#188 Boltz-2 two-chain causal ipTM AUROC", auroc_and_mwu(mr_ip, mm_ip)[0], 0.5278, 1e-3, checks)
+    check_close("#188 Boltz-2 two-chain pairing-control pLDDT AUROC", auroc_and_mwu(mr_pl, mm_pl)[0], 0.3889, 1e-3, checks)
+    check_close("#188 Boltz-2 two-chain pairing-control ipTM AUROC", auroc_and_mwu(mr_ip, mm_ip)[0], 0.5278, 1e-3, checks)
     check_close("#188 Boltz-2 two-chain repeat backbone H-bonds (18 designs)", float(bz_repeat_hbonds), 0.0, 0.0, checks)
 
     # 4. Chai-1 single-chain core12 pTM
@@ -348,7 +348,7 @@ def reproduce_188_45(checks: list[dict]) -> list[str]:
     mr_ch = [float(r["ptm"]) for r in ch_s if r["cls"] in ("matched", "rescue")]
     mm_ch = [float(r["ptm"]) for r in ch_s if r["cls"] == "mismatch"]
     check_close("#188 Chai-1 repeat vs scrambled AUROC", auroc_and_mwu(rep_ch, scr_ch)[0], 1.00, 1e-4, checks)
-    check_close("#188 Chai-1 causal pTM AUROC", auroc_and_mwu(mr_ch, mm_ch)[0], 0.6667, 1e-3, checks)
+    check_close("#188 Chai-1 pairing-control pTM AUROC", auroc_and_mwu(mr_ch, mm_ch)[0], 0.6667, 1e-3, checks)
 
     # 5. OpenMM 140.0 ns MD initial-conformation audit
     total_ns = sum(float(r["ns"]) for r in md_sum)
@@ -394,9 +394,9 @@ def reproduce_188_45(checks: list[dict]) -> list[str]:
     check_close("#45 non-Matched clashes (<1.5 Å)", float(other_clashes), 0.0, 0.0, checks)
 
     lines.append(
-        f"#188 + #45 Protein ML/MD: #188 repeat-vs-scrambled AUROC 0.93–1.00 vs causal 0.00–0.67; "
+        f"#188 + #45 Protein ML/MD: #188 repeat-vs-scrambled AUROC 0.93–1.00 vs pairing-control 0.00–0.67; "
         f"140.0 ns MD M1={m_rmsd:.2f} Å ({m_atoms:.0f} atoms) vs MM1={mm_rmsd:.2f} Å / R1={r_rmsd:.2f} Å ({mm_atoms/m_atoms:.1f}× box); "
-        f"separate #45 two-chain pLDDT AUROC=0.875 vs ipTM AUROC=0.000 (5 clashes)"
+        f"separate #45 two-chain split pLDDT AUROC=0.875 (p2s=0.2667) vs ipTM AUROC=0.000 (p2s=0.1333, 5 clashes)"
     )
     return lines
 

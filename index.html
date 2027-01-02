@@ -8,7 +8,8 @@
   <meta property="og:title" content="Conjecture Audit — Testing scientific predictions against data" />
   <meta property="og:description" content="Four studies of sleep, protein models and DNA sequencing. Read the evidence and check calculations from archived tables." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://danhussey.github.io/conjecture-audit/assets/cards_hires/c233_card1_slopegraph.png" />
+  <meta property="og:image" content="https://danhussey.github.io/conjecture-audit/assets/og-hub.png" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111318'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23FAF8F4'%3EC%3C/text%3E%3C/svg%3E" />
   <style>
@@ -169,6 +170,15 @@
       align-items: center;
       gap: 0.12rem;
       overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    @media (max-width: 640px) {
+      .nav-links, .inner-tabs {
+        -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+        mask-image: linear-gradient(to right, black 88%, transparent 100%);
+        padding-inline-end: 1.4rem;
+      }
     }
 
     .nav-link {
@@ -1124,6 +1134,8 @@
     }
 
     .cli-box {
+      min-width: 0;
+      max-width: 100%;
       background: var(--paper-subtle);
       border: 1px solid var(--rule);
       border-radius: 3px;
@@ -1148,8 +1160,7 @@
       font-size: 0.76rem;
       line-height: 1.52;
       color: var(--ink);
-      white-space: pre-wrap;
-      word-break: break-word;
+      white-space: pre;
     }
 
     .copy-wrap {
@@ -1276,7 +1287,7 @@
     <div class="topbar-inner">
       <a href="#index" class="brand">
         <span class="brand-title">Conjecture Audit</span>
-        <span class="brand-tag">Daniel Hussey</span>
+        <span class="brand-tag">Daniel R. Hussey</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
@@ -1284,7 +1295,7 @@
         <a href="#233" class="nav-link" data-nav="233">Sleep MRI</a>
         <a href="#188-45" class="nav-link" data-nav="188-45">Protein pairing</a>
         <a href="#255" class="nav-link" data-nav="255">Gut viruses</a>
-        <a href="#98" class="nav-link" data-nav="98">DNA reading errors</a>
+        <a href="#98" class="nav-link" data-nav="98">DNA errors</a>
         <a href="#methods" class="nav-link" data-nav="methods">Methods</a>
       </nav>
 
@@ -1306,7 +1317,7 @@
           <p class="hero-lead">
             I checked five ideas from <a href="https://conjectures.claude.com/">Claude Conjectures</a> against existing measurements and model predictions. Each study asks what the data show, what else could explain the result and how far it might generalise.</p>
           <aside class="hero-note">
-            <strong>Daniel Hussey</strong> · Medical student and engineer in Sydney.<br />2 January 2027</aside>
+            <strong>Daniel R. Hussey</strong> · Medical student and engineer in Sydney.<br />2 January 2027 · Not peer-reviewed</aside>
         </div>
       </div>
 
@@ -1357,7 +1368,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       </article>
 
       <div class="filter-strip">
-        <input type="search" id="search-input" class="search-input" placeholder="Filter by #ID, domain, organism, accession, or statistical finding…" aria-label="Filter audits" />
+        <input type="search" id="search-input" class="search-input" placeholder="Filter by ID, organism, model, accession…" aria-label="Filter audits" />
         <div role="group" aria-label="Filter by study type" style="display:flex; flex-wrap:wrap; gap:0.4rem;">
           <button type="button" class="pill" data-verdict="ALL" aria-pressed="true">All (4)</button>
           <button type="button" class="pill" data-verdict="OBSERVATION" aria-pressed="false">Measurements (3)</button>
@@ -1372,7 +1383,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
     <section id="view-methods" class="view-pane" hidden>
       <div class="hero">
         <p class="kicker">Methodology &amp; Reproducibility</p>
-        <h1 class="hero-title" id="methods-h1" tabindex="-1">Experimental Design &amp; Checking the results</h1>
+        <h1 class="hero-title" id="methods-h1" tabindex="-1">Experimental Design &amp; Reproducibility</h1>
         <p class="hero-lead">
           Each study compares a prediction with an alternative explanation. We distinguish repeated measurements from independent observations and report which data went into each comparison.</p>
       </div>
@@ -1408,22 +1419,22 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <div class="principle">
           <div class="principle-num">01 / NEGATIVE-CONTROL COMPARTMENTS</div>
           <h3>Measure compartments where the proposed mechanism is absent</h3>
-          <p>Evaluating neuron-free ventricular cerebrospinal fluid (CSF) and outside-head air in 3 T MRI—or exact CRISPR guide-sequence matches lacking a valid protospacer-adjacent motif (PAM)—distinguishes physiological drift, fluid motion, and alignment artifacts from the hypothesized biological signal.</p>
+          <p>Evaluating ventricular cerebrospinal fluid (CSF) and outside-head air in 3 T MRI—or exact CRISPR guide-sequence matches lacking a valid protospacer-adjacent motif (PAM)—tests whether physiological drift, fluid motion, or alignment artifacts can produce signals comparable to the hypothesized effect. A signal in a control compartment flags confounding without ruling out a smaller coexisting effect.</p>
         </div>
         <div class="principle">
           <div class="principle-num">02 / COMPENSATORY DOUBLE-MUTATION CONTROLS</div>
           <h3>Hold sequence length and amino-acid composition constant</h3>
-          <p>Comparing a tandem-repeat protein against a scrambled sequence tests only whether a model detects sequence periodicity. A composition-matched compensatory double-mutation test—comparing a matched pair, a single-mutation mismatch, and a compensatory double mutant with identical amino-acid composition—isolates pairwise residue specificity.</p>
+          <p>Comparing a tandem-repeat protein against a scrambled sequence tests only whether a model detects sequence periodicity. A composition-matched double-mutation test—comparing a matched pair, a single-swap mismatch, and a double-swap rescue with identical amino-acid composition—tests whether model scores respond to pairwise swaps. Model scores alone cannot replace wet-lab binding assays.</p>
         </div>
         <div class="principle">
           <div class="principle-num">03 / ORTHOGONAL MEASUREMENT MODALITIES</div>
           <h3>Cross-check physically independent measurement instruments</h3>
-          <p>Oxford Nanopore reads native DNA via ionic-current modulation, PacBio HiFi builds optical multi-pass polymerase consensus reads, and Illumina sequences PCR-amplified copies lacking native base modifications. Comparing all three on DNA from the same sample separates covalent base modification from nucleotide substitutions and sequencing-run failure.</p>
+          <p>Oxford Nanopore reads native DNA via ionic-current modulation, PacBio HiFi builds optical multi-pass polymerase consensus reads, and Illumina sequences PCR-amplified copies lacking native base modifications. Comparing platforms on the same sample tests whether error patterns recur across instruments; identifying a specific chemical modification still requires native-vs-amplified testing and mass spectrometry.</p>
         </div>
         <div class="principle">
           <div class="principle-num">04 / EXPLICIT SCOPE &amp; VALIDATION EXPERIMENTS</div>
           <h3>Define evidentiary boundaries and decisive follow-up assays</h3>
-          <p>The briefs describe what further evidence would be needed to distinguish competing explanations.</p>
+          <p>Each brief lists the key sample-size and confounding limits beside its main estimate and defines what independent follow-up data would separate competing explanations: multi-echo and physiological monitoring for sleep MRI, wet-lab binding measurements across unrelated protein families, additional specimens and LC-MS/MS for gut viruses, and native-vs-amplified sequencing plus genetic knockouts for CRISPR candidate loci.</p>
         </div>
       </div>
 
@@ -1440,7 +1451,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
   </main>
 
   <footer class="site-footer">
-    <div><strong>Conjecture Audit</strong> · Daniel Hussey · Open verification briefs (CC-BY-4.0)</div>
+    <div><strong>Conjecture Audit</strong> · Daniel R. Hussey · Research notes (<a href="LICENSE-CONTENT">CC-BY-4.0</a> · code <a href="LICENSE">MIT</a>)</div>
     <div style="font-family:var(--font-mono); font-size:0.74rem;">Static site · Zero trackers · Public datasets only</div>
   </footer>
 
@@ -1462,7 +1473,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <span id="lb-cap" style="flex:1 1 360px;"></span>
         <div style="display:flex; gap:0.45rem; align-items:center;">
           <button type="button" class="btn-mono" id="lb-prev">← Prev</button>
-          <span id="lb-count" style="font-family:var(--font-mono); font-size:0.75rem;">1 / 3</span>
+          <span id="lb-count" style="font-family:var(--font-mono); font-size:0.75rem;">1 / 4</span>
           <button type="button" class="btn-mono" id="lb-next">Next →</button>
         </div>
       </div>
@@ -1500,7 +1511,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         "reproduce/data/c188_openmm_md_trajectories.csv",
         "reproduce/data/c45_boltz2_scores.csv"
       ],
-      "255": ["reproduce/data/c255_gubaphage_basecall.csv"],
+      "255": ["reproduce/data/c255_gubaphage_basecall.csv", "reproduce/data/c255_uhgv_detected_ids.txt"],
       "98": ["reproduce/data/c98_crispr_sites.csv"]
     };
 
@@ -2141,7 +2152,11 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       const items = DATA.audits.filter((a) => {
         if (verdictFilter !== "ALL" && a.verdict !== verdictFilter) return false;
         if (q) {
-          const hay = `${a.code} ${a.title} ${a.domain} ${a.dek} ${a.abstract} ${a.stat_line}`.toLowerCase();
+          const secTxt = (a.sections || []).map((s) => `${s.heading} ${(s.paragraphs || []).join(" ")}`).join(" ");
+          const noteTxt = (a.technical_notes || []).map((n) => `${n.heading} ${n.body}`).join(" ");
+          const tblTxt = a.metrics_table ? [a.metrics_table.caption, ...(a.metrics_table.headers || []), ...(a.metrics_table.rows || []).flat()].join(" ") : "";
+          const catTxt = (a.catalog_urls || []).map((c) => `${c.label} ${c.url}`).join(" ");
+          const hay = `${a.slug} ${a.code} ${a.title} ${a.short_title} ${a.domain} ${a.dek} ${a.abstract} ${a.stat_line} ${(a.search_keywords || []).join(" ")} ${(a.repro_files || []).join(" ")} ${(a.checklist || []).join(" ")} ${secTxt} ${noteTxt} ${tblTxt} ${catTxt}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -2202,8 +2217,6 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       // Scoped per-zone deduplication so every visual block stays self-contained without intra-block clutter
       const seenDek = new Set();
       const seenTable = new Set();
-      const seenSec3 = new Set();
-      const seenLim = new Set();
       const seenGlance = new Set();
       const seenCheck = new Set();
 
@@ -2260,7 +2273,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <ul class="repro-file-list" aria-label="Archived CSV data tables for ${esc(a.code)}">
           ${reproFiles.map((path) => {
             const base = path.split("/").pop();
-            return `<li><a href="${esc(path)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(path)}"><span class="repro-file-name">${esc(base)}</span><span class="repro-file-tag">CSV ↗</span></a></li>`;
+            const extTag = base.endsWith(".txt") ? "TXT ↗" : "CSV ↗"; return `<li><a href="${esc(path)}" target="_blank" rel="noopener noreferrer" title="Open ${esc(path)}"><span class="repro-file-name">${esc(base)}</span><span class="repro-file-tag">${extTag}</span></a></li>`;
           }).join("")}
         </ul>
       ` : "";
@@ -2271,7 +2284,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
           ${a.figures.map((f, fi) => `
             <div style="border:1px solid var(--rule); border-radius:3px; overflow:hidden; background:var(--paper-elev);">
               ${figurePicture(f, { preview: true, slug: a.slug, index: fi })}
-              <div class="figure-actions" style="padding:0.7rem 0.85rem; border-top:1px solid var(--rule);">
+              <div class="figure-actions" style="padding:0.7rem 0.85rem; border-top:1px solid var(--rule); min-height:5.1rem; align-content:flex-start;">
                 <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">${esc(f.label)} · ${esc(f.title)}</span>
                 <button type="button" class="btn-mono" data-lb-slug="${esc(a.slug)}" data-lb-idx="${fi}">Expand ⤢</button>
                 ${figureLinks(f)}
@@ -2304,6 +2317,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
           </div>
           <h1 class="paper-title" id="paper-h1" tabindex="-1">${esc(a.title)}</h1>
           <p class="paper-dek">${glossify(a.dek, seenDek)}</p>
+          <p class="glossary-hint" style="margin:0.5rem 0 0;">Research note · Not peer-reviewed · AI tools assisted with analysis, writing, and review.</p>
           <div class="byline-strip">
             <span><strong>${esc(DATA.site.author)}</strong></span>
             <span>·</span>
@@ -2326,7 +2340,8 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
           <div class="panel-pad biorxiv-grid">
             <article class="manuscript">
               <p class="glossary-hint">Hover or tap dotted technical terms for plain-language definitions.</p>
-              ${a.sections.map((section,i)=>`<section class="paper-sec"><h2 class="sec-label">${i+1}. ${esc(section.heading)}</h2>${section.paragraphs.map(p=>`<p>${glossify(p,new Set())}</p>`).join("")}${i===3?tableHtml:""}</section>`).join("")}
+              ${explainerHtml}
+              ${a.sections.map((section,i)=>`<section class="paper-sec"><h2 class="sec-label">${i+1}. ${esc(section.heading)}</h2>${section.paragraphs.map(p=>`<p>${glossify(p,new Set())}</p>`).join("")}${i===3?tableHtml+figsHtml:""}</section>`).join("")}
             </article>
 
             <aside class="rail" aria-label="Audit summary and reproduction">
@@ -2465,7 +2480,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         methodsPane.hidden = false;
         paperPane.hidden = true;
         navKey = "methods";
-        document.title = "Experimental Design & Checking the results — Conjecture Audit";
+        document.title = "Experimental Design & Reproducibility — Conjecture Audit";
       } else if (DATA.audits.some((a) => a.slug === slug)) {
         const tab = (subtab === "share" || subtab === "notes") ? subtab : "paper";
         renderPaper(slug, tab);

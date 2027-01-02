@@ -142,16 +142,16 @@
 <rect x="9" y="-15" width="38" height="30" rx="4" fill="#FFFDF9" stroke="#586070" stroke-width="1.8" />
 <path d="M22 -6l12 12m-12 0l12 -12" fill="none" stroke="#B83A1D" stroke-width="2.3" />
 </svg><b>No valid PAM</b></div>The control read normally <b>91.2%</b> of the time.</div></section>
-<section><div class="k">Part 1 / Illumina kill-test</div>
+<section><div class="k">Part 1 / Illumina cross-check</div>
 <h2>Did the letters change?</h2>
 <p>Illumina read PCR copies of <i>A. aminovalerica</i> DNA.</p>
 <span class="metric">0 SNPs at guided sites</span>
-<p>Max MAF 0.0196. The letters were unchanged.</p>
+<p>Max MAF 0.0196. No majority-sequence change detected.</p>
 <div class="panel neg"><h3>Native Nanopore accuracy dropped at the PAM</h3>
-<p><i>A. aminovalerica</i></p><span class="metric">6.4% exact</span>
+<p><i>A. aminovalerica</i></p><span class="metric">21.37% all 6 (6.4% in 5)</span>
 <p>vs. 86% at 105 unguided TTC sites.</p>
 <p><i>F. columnare</i></p><span class="metric">10–22.5% exact</span>
-<p>5/5 targets fell into this range. Median ratio 0.167 vs. 1.023 unguided.<br><b>p = 4.1 × 10⁻⁹</b></p></div>
+<p>5/5 targets fell into this range. Median ratio 0.167 vs. 1.023 unguided.<br><b>p = 4.1 × 10⁻⁹ (one-sided)</b></p></div>
 <div class="hyp"><div class="k">Next test / WGA copies</div><b class="red">predicted: ~10–22% → &gt;85% exact</b></div></section>
 <section><div class="k">Part 2 / Tape-head offset</div>
 <h2>The peaks move when the strand reverses</h2>
@@ -187,7 +187,7 @@
 </svg></figure>
 <p><b>PAM = position 0</b></p>
 <figure><svg viewBox="0 0 290 258" role="img" aria-label="Error peaks at −4 on the plus strand and +2 on the minus strand."><path d="M175 36L175 88" stroke="#D9A74A" stroke-width="1.7" /><path d="M175 181L175 234" stroke="#D9A74A" stroke-width="1.7" /><text x="205" y="23" fill="#385977" font-size="16" font-weight="620" text-anchor="middle">+ strand  5′→3′</text><text x="91" y="27" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">−4 (49.5%)</text><path transform="translate(91 82)" d="M-36 0 C-12 0 -12 -44 0 -44 S12 0 36 0" fill="#F7E3DC" stroke="#B83A1D" stroke-width="2"/><circle cx="91" cy="38" fill="#B83A1D" r="3"/><path d="M7 82L281 82" stroke="#586070" stroke-width="1.7" /><path d="M281 82l-8 -4v8Z" fill="#586070"/><path d="M28 78L28 86" stroke="#586070" stroke-width="1.7" /><path d="M49 78L49 86" stroke="#586070" stroke-width="1.7" /><path d="M70 78L70 86" stroke="#586070" stroke-width="1.7" /><path d="M91 78L91 86" stroke="#586070" stroke-width="1.7" /><path d="M112 78L112 86" stroke="#586070" stroke-width="1.7" /><path d="M133 78L133 86" stroke="#586070" stroke-width="1.7" /><path d="M154 78L154 86" stroke="#586070" stroke-width="1.7" /><path d="M175 78L175 86" stroke="#586070" stroke-width="1.7" /><path d="M196 78L196 86" stroke="#586070" stroke-width="1.7" /><path d="M217 78L217 86" stroke="#586070" stroke-width="1.7" /><path d="M238 78L238 86" stroke="#586070" stroke-width="1.7" /><path d="M259 78L259 86" stroke="#586070" stroke-width="1.7" /><text x="175" y="104" fill="#805711" font-size="16" font-weight="620" text-anchor="middle">0</text><text x="91" y="104" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">−4</text><text x="77" y="170" fill="#385977" font-size="16" font-weight="620" text-anchor="middle">− strand  3′←5′</text><text x="229" y="187" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">+2 (34.6%)</text><path transform="translate(217 229)" d="M-36 0 C-12 0 -12 -31 0 -31 S12 0 36 0" fill="#F7E3DC" stroke="#B83A1D" stroke-width="2"/><circle cx="217" cy="198" fill="#B83A1D" r="3"/><path d="M7 229L281 229" stroke="#586070" stroke-width="1.7" /><path d="M7 229l8 -4v8Z" fill="#586070"/><path d="M28 225L28 233" stroke="#586070" stroke-width="1.7" /><path d="M49 225L49 233" stroke="#586070" stroke-width="1.7" /><path d="M70 225L70 233" stroke="#586070" stroke-width="1.7" /><path d="M91 225L91 233" stroke="#586070" stroke-width="1.7" /><path d="M112 225L112 233" stroke="#586070" stroke-width="1.7" /><path d="M133 225L133 233" stroke="#586070" stroke-width="1.7" /><path d="M154 225L154 233" stroke="#586070" stroke-width="1.7" /><path d="M175 225L175 233" stroke="#586070" stroke-width="1.7" /><path d="M196 225L196 233" stroke="#586070" stroke-width="1.7" /><path d="M217 225L217 233" stroke="#586070" stroke-width="1.7" /><path d="M238 225L238 233" stroke="#586070" stroke-width="1.7" /><path d="M259 225L259 233" stroke="#586070" stroke-width="1.7" /><text x="175" y="251" fill="#805711" font-size="16" font-weight="620" text-anchor="middle">0</text><text x="217" y="251" fill="#B83A1D" font-size="16" font-weight="620" text-anchor="middle">+2</text><path d="M91 112v6h126v-6" fill="none" stroke="#1D1F24" stroke-width="1.5"/><text x="154" y="138" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">≈ 6 letters</text></svg></figure></section>
-<footer><h2>About six letters apart</h2>The offset suggests a physical bump attached to the DNA.</footer>
+<footer><h2>About six letters apart</h2>Compatible with a physical adduct or asymmetric k-mer basecaller error.</footer>
 </main>
 </body>
 </html>

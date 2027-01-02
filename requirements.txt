@@ -1,0 +1,26 @@
+# Tier 1 statistical checks (`python3 reproduce.py`) require ONLY Python 3.10+ stdlib.
+# Optional dependencies below are for figure regeneration and Tier 3 raw pipelines.
+
+# Figure rendering & mobile HTML exports
+pillow>=10.4
+playwright>=1.48
+
+# Tier 3: OpenNeuro #233 historical prototype (see reproduce/README.md caveat)
+# numpy>=1.26
+# scipy>=1.13
+# nibabel>=5.2
+# mne>=1.7
+# awscli>=1.33
+
+# Tier 3: Long-read genomics (#255, #98) — also install minimap2, samtools, megahit, sra-tools
+# pysam>=0.22
+
+# Tier 3: Protein models & OpenMM MD (#188, #45) — GPU runtime recommended
+# torch>=2.3
+# transformers>=4.42
+# accelerate>=0.32
+# biopython>=1.83
+# boltz>=2.2.1
+# chai_lab>=0.6.1
+# openmm>=8.6.1
+# mdtraj>=1.10
