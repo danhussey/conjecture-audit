@@ -589,29 +589,29 @@ window.CONJECTURE_AUDIT_DATA = {
           "webp": "assets/cards/c233_card0_explainer.webp",
           "hires": "assets/cards_hires/c233_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Sleep MRI · archived figure 1",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Sleep waves and magnetic resonance signals",
+          "caption": "Sleep waves and magnetic resonance signals. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
         },
         {
           "webp": "assets/cards/c233_card1_slopegraph.webp",
           "hires": "assets/cards_hires/c233_card1_slopegraph.png",
           "label": "Figure 2",
-          "title": "Sleep MRI · archived figure 2",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Fluid and cortical signals in ten recordings",
+          "caption": "Fluid and cortical signals in ten recordings. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
         },
         {
           "webp": "assets/cards/c233_card2_lag_wave.webp",
           "hires": "assets/cards_hires/c233_card2_lag_wave.png",
           "label": "Figure 3",
-          "title": "Sleep MRI · archived figure 3",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Timing differences between people",
+          "caption": "Timing differences between people. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
         },
         {
           "webp": "assets/cards/c233_card3_multiecho_fan.webp",
           "hires": "assets/cards_hires/c233_card3_multiecho_fan.png",
           "label": "Figure 4",
-          "title": "Sleep MRI · archived figure 4",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Echo times in the awake comparison",
+          "caption": "Echo times in the awake comparison. The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
         }
       ],
       "metrics_table": {
@@ -656,7 +656,7 @@ window.CONJECTURE_AUDIT_DATA = {
       "technical_notes": [
         {
           "heading": "Data behind the comparison",
-          "body": "The original regional analysis summarised ten recordings. The later result combines participant estimates across 41.15 hours of sleep. The 95% intervals use estimated between-person variation and 14 degrees of freedom. Participant uncertainty estimates came from the saved analysis. The detailed slope rounds to 1.355 at three decimal places."
+          "body": "The regional analysis summarised ten recordings. The directional analysis combines participant estimates across 41.15 hours of sleep. The 95% intervals use estimated between-person variation and 14 degrees of freedom. Participant uncertainty estimates came from the saved analysis. The detailed slope rounds to 1.355 at three decimal places."
         },
         {
           "heading": "Interpretation",
@@ -664,7 +664,7 @@ window.CONJECTURE_AUDIT_DATA = {
         },
         {
           "heading": "Scope of the numerical checks",
-          "body": "The public notebook checks the earlier regional comparison and separate awake measurements. The later pooled estimates were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
+          "body": "The public notebook checks the ten-recording regional comparison and separate awake measurements. The pooled estimates for 127 scans were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
         }
       ],
       "bibtex": "@misc{hussey2027_233,\n  author = {Daniel Hussey},\n  title = {Can MRI detect the electrical activity of a sleeping brain?},\n  year = {2027},\n  url = {https://danhussey.github.io/conjecture-audit/#233}\n}",
@@ -704,13 +704,13 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "heading": "What we did",
           "paragraphs": [
-            "The original analysis compared broad regions in ten recordings. A later analysis tested the predicted direction across 127 scans from 15 people. Repeated scans of one person contribute to a single participant estimate."
+            "One analysis compared broad regions in ten recordings. A separate analysis tested the predicted direction across 127 scans from 15 people. Repeated scans of one person contribute to a single participant estimate."
           ]
         },
         {
           "heading": "What we found",
           "paragraphs": [
-            "In the earlier comparison, the peak association was stronger in fluid spaces than in the cortex in all ten recordings. This comparison could not test the predicted direction. In the later analysis both phase estimates were positive in all 15 people. The brightness control was positive in eight."
+            "In the regional comparison, the peak association was stronger in fluid spaces than in the cortex in all ten recordings. This comparison could not test the predicted direction. In the directional analysis both phase estimates were positive in all 15 people. The brightness control was positive in eight."
           ]
         },
         {
@@ -734,10 +734,11 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "heading": "Reproduce the findings",
           "paragraphs": [
-            "The public notebook checks the earlier regional comparison and separate awake measurements. The later pooled estimates were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
+            "The public notebook checks the ten-recording regional comparison and separate awake measurements. The pooled estimates for 127 scans were checked from saved summaries using archived participant uncertainties. The inputs for the 127-scan analysis are absent from this public package."
           ]
         }
-      ]
+      ],
+      "figure_note": "The regional comparison covers ten sleep recordings. The separate awake comparison examines echo time. Neither figure set represents the 127-scan analysis."
     },
     {
       "slug": "188-45",
@@ -793,29 +794,29 @@ window.CONJECTURE_AUDIT_DATA = {
           "webp": "assets/cards/c188_c45_card0_explainer.webp",
           "hires": "assets/cards_hires/c188_c45_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Protein pairing · archived figure 1",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Pattern recognition and physical pairing",
+          "caption": "Pattern recognition and physical pairing. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
         },
         {
           "webp": "assets/cards/card1_grammar_vs_pairing.webp",
           "hires": "assets/cards_hires/card1_grammar_vs_pairing.png",
           "label": "Figure 2",
-          "title": "Protein pairing · archived figure 2",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Repeats compared with scrambled sequences",
+          "caption": "Repeats compared with scrambled sequences. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
         },
         {
           "webp": "assets/cards/card3_md_starting_basin.webp",
           "hires": "assets/cards_hires/card3_md_starting_basin.png",
           "label": "Figure 3",
-          "title": "Protein pairing · archived figure 3",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Starting shapes in the simulations",
+          "caption": "Starting shapes in the simulations. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
         },
         {
           "webp": "assets/cards/card2_c45_inversion.webp",
           "hires": "assets/cards_hires/card2_c45_inversion.png",
           "label": "Figure 4",
-          "title": "Protein pairing · archived figure 4",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Two confidence scores for six designs",
+          "caption": "Two confidence scores for six designs. The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
         }
       ],
       "metrics_table": {
@@ -939,7 +940,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "The command python3 reproduce.py --audit 188-45 passed 27 checks on archived outputs. The two rankings above can also be counted directly in c45_boltz2_scores.csv. This verifies the reported scores without rerunning the models or establishing physical binding."
           ]
         }
-      ]
+      ],
+      "figure_note": "The scores describe predictions on synthetic examples. Physical pairing remains unmeasured."
     },
     {
       "slug": "255",
@@ -982,29 +984,29 @@ window.CONJECTURE_AUDIT_DATA = {
           "webp": "assets/cards/c255_card0_explainer.webp",
           "hires": "assets/cards_hires/c255_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "Gut viruses · archived figure 1",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Detecting gut viruses",
+          "caption": "Detecting gut viruses. Counts refer to reference matches in one specimen. Several references can match the same virus."
         },
         {
           "webp": "assets/cards/c255_card1_same_stool_crossover.webp",
           "hires": "assets/cards_hires/c255_card1_same_stool_crossover.png",
           "label": "Figure 2",
-          "title": "Gut viruses · archived figure 2",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Reference matches in one stool sample",
+          "caption": "Reference matches in one stool sample. Counts refer to reference matches in one specimen. Several references can match the same virus."
         },
         {
           "webp": "assets/cards/c255_card2_context_collapse.webp",
           "hires": "assets/cards_hires/c255_card2_context_collapse.png",
           "label": "Figure 3",
-          "title": "Gut viruses · archived figure 3",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Reading errors by surrounding DNA letters",
+          "caption": "Reading errors by surrounding DNA letters. Counts refer to reference matches in one specimen. Several references can match the same virus."
         },
         {
           "webp": "assets/cards/c255_card3_at_rich_islands.webp",
           "hires": "assets/cards_hires/c255_card3_at_rich_islands.png",
           "label": "Figure 4",
-          "title": "Gut viruses · archived figure 4",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Reading errors in regions rich in A and T",
+          "caption": "Reading errors in regions rich in A and T. Counts refer to reference matches in one specimen. Several references can match the same virus."
         }
       ],
       "metrics_table": {
@@ -1131,7 +1133,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "The command python3 reproduce.py --audit 255 passed 36 checks. For specimen 21BR240s1, the script counts distinct reference identifiers already present in the filtered table. It does not recheck the original read filtering or identify a chemical change."
           ]
         }
-      ]
+      ],
+      "figure_note": "Counts refer to reference matches in one specimen. Several references can match the same virus."
     },
     {
       "slug": "98",
@@ -1174,29 +1177,29 @@ window.CONJECTURE_AUDIT_DATA = {
           "webp": "assets/cards/c98_card0_explainer.webp",
           "hires": "assets/cards_hires/c98_card0_explainer.png",
           "label": "Figure 1 · Overview",
-          "title": "DNA reading errors · archived figure 1",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Reading accuracy at bacterial immune targets",
+          "caption": "Reading accuracy at bacterial immune targets. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
         },
         {
           "webp": "assets/cards/c98_card1_two_systems.webp",
           "hires": "assets/cards_hires/c98_card1_two_systems.png",
           "label": "Figure 2",
-          "title": "DNA reading errors · archived figure 2",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Target and comparison sites in two species",
+          "caption": "Target and comparison sites in two species. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
         },
         {
           "webp": "assets/cards/c98_card2_illumina_kill_test.webp",
           "hires": "assets/cards_hires/c98_card2_illumina_kill_test.png",
           "label": "Figure 3",
-          "title": "DNA reading errors · archived figure 3",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Cross-checking the majority sequence",
+          "caption": "Cross-checking the majority sequence. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
         },
         {
           "webp": "assets/cards/c98_card3_strand_offset.webp",
           "hires": "assets/cards_hires/c98_card3_strand_offset.png",
           "label": "Figure 4",
-          "title": "DNA reading errors · archived figure 4",
-          "caption": "Earlier illustration. Consult the revised brief for current interpretation and denominators."
+          "title": "Reading errors on opposite strands",
+          "caption": "Reading errors on opposite strands. In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
         }
       ],
       "metrics_table": {
@@ -1295,7 +1298,7 @@ window.CONJECTURE_AUDIT_DATA = {
         {
           "heading": "What we found",
           "paragraphs": [
-            "In the first species, 303 of 1,418 readings (21.37%) matched exactly across all six candidates. At 105 comparison sites, 20,678 of 24,003 (86.15%) matched. One candidate read normally at 87.7%. Excluding that site gives the much lower figure of 6.40% quoted for the other five. The second technology found no change in the majority DNA sequence at the six candidates.",
+            "In the first species, 303 of 1,418 readings (21.37%) matched exactly across all six candidates. At 105 comparison sites, 20,678 of 24,003 (86.15%) matched. One candidate read normally at 87.7%. At the other five sites, 74 of 1,157 readings (6.40%) matched exactly. The second technology found no change in the majority DNA sequence at the six candidates.",
             "In the second species, all five close matches were harder to read than their surroundings. The median ratio of local accuracy to surrounding accuracy was 0.167 at those sites and 1.023 at 180 comparison sites. A ratio of 1 means equal accuracy."
           ]
         },
@@ -1323,7 +1326,8 @@ window.CONJECTURE_AUDIT_DATA = {
             "The command python3 reproduce.py --audit 98 passed 18 checks on archived site summaries. The pooled counts above use all six candidates in the first species. These checks cover summary arithmetic and leave the original site selection and chemistry unverified."
           ]
         }
-      ]
+      ],
+      "figure_note": "In the first species, the five-site subset had 74 exact readings out of 1,157 (6.40%). Including the sixth site gives 303 out of 1,418 (21.37%)."
     }
   ]
 };

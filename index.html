@@ -1306,7 +1306,7 @@
           <p class="hero-lead">
             I checked five ideas from <a href="https://conjectures.claude.com/">Claude Conjectures</a> against existing measurements and model predictions. Each study asks what the data show, what else could explain the result and how far it might generalise.</p>
           <aside class="hero-note">
-            <strong>Daniel Hussey</strong> · Medical student and engineer in Sydney.<br />Updated 2 January 2027. The revised briefs separate measured differences from proposed causes.</aside>
+            <strong>Daniel Hussey</strong> · Medical student and engineer in Sydney.<br />2 January 2027</aside>
         </div>
       </div>
 
@@ -1317,7 +1317,7 @@
         </div>
         <div>
           <span class="ledger-val" id="ledger-figs">16 figures</span>
-          <span class="ledger-lbl">Archived illustrations</span>
+          <span class="ledger-lbl">Study figures</span>
         </div>
         <div>
           <span class="ledger-val">Public sources</span>
@@ -1430,7 +1430,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       <div class="abstract-box" style="margin-top:2rem;">
         <div class="sec-label">Workflow &amp; Catalog Monitoring</div>
         <p>
-          AI tools assisted with code, writing and review. The statistical checks use archived tables. They cannot establish a mechanism or replace independent replication. Technical corrections or overlooked controls can be submitted via <a href="https://github.com/danhussey/conjecture-audit/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+          AI tools assisted with code, writing and review. The statistical checks use archived tables. They cannot establish a mechanism or replace independent replication. Share questions or alternative explanations via <a href="https://github.com/danhussey/conjecture-audit/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
         </p>
       </div>
     </section>
@@ -2175,7 +2175,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
               <div class="btn-row">
                 <a href="#${esc(a.slug)}" class="btn-primary">Read brief →</a>
                 <a href="${esc(colabUrl)}" target="_blank" rel="noopener noreferrer" class="btn-colab">Open in Colab ↗</a>
-                <a href="#${esc(a.slug)}/share" class="btn-outline">Earlier figures</a>
+                <a href="#${esc(a.slug)}/share" class="btn-outline">Figures</a>
               </div>
             </div>
             <div class="result-card">
@@ -2266,13 +2266,13 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
       ` : "";
 
       const shareHtml = `
-        <h2 class="sec-label">Earlier figures · December 2026</h2><p>These images preserve the original analysis. Some show selected subsets or earlier interpretations. Use the revised brief for current conclusions and denominators.</p><h2 class="sec-label">Archive</h2>
+        <h2 class="sec-label">Study figures</h2><p>${esc(a.figure_note)}</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.1rem; margin-bottom:2.2rem;">
           ${a.figures.map((f, fi) => `
             <div style="border:1px solid var(--rule); border-radius:3px; overflow:hidden; background:var(--paper-elev);">
               ${figurePicture(f, { preview: true, slug: a.slug, index: fi })}
               <div class="figure-actions" style="padding:0.7rem 0.85rem; border-top:1px solid var(--rule);">
-                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">${esc(f.label)}</span>
+                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">${esc(f.label)} · ${esc(f.title)}</span>
                 <button type="button" class="btn-mono" data-lb-slug="${esc(a.slug)}" data-lb-idx="${fi}">Expand ⤢</button>
                 ${figureLinks(f)}
               </div>
@@ -2319,7 +2319,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
         <div class="inner-tabs" role="tablist" aria-label="Brief sections">
           <button type="button" class="inner-tab" role="tab" data-it="paper" aria-selected="${defaultTab === 'paper'}">Audit Brief</button>
           <button type="button" class="inner-tab" role="tab" data-it="notes" aria-selected="${defaultTab === 'notes'}">Technical Notes &amp; Citation</button>
-          <button type="button" class="inner-tab" role="tab" data-it="share" aria-selected="${defaultTab === 'share'}">Earlier figures</button>
+          <button type="button" class="inner-tab" role="tab" data-it="share" aria-selected="${defaultTab === 'share'}">Figures</button>
         </div>
 
         <div class="inner-panel" data-ip="paper" ${defaultTab !== "paper" ? "hidden" : ""}>
@@ -2359,7 +2359,7 @@ cd conjecture-audit &amp;&amp; python3 reproduce.py</code></pre>
                 <h2 class="rail-title">Cite or Share</h2>
                 <div style="display:flex; flex-direction:column; gap:0.5rem;">
                   <button type="button" class="btn-outline copy-btn" style="justify-content:center;" data-copy="${esc(a.bibtex)}">Copy BibTeX citation</button>
-                  <button type="button" class="btn-primary" style="justify-content:center;" data-switch-tab="share">Earlier figures</button>
+                  <button type="button" class="btn-primary" style="justify-content:center;" data-switch-tab="share">Figures</button>
                 </div>
               </div>
             </aside>

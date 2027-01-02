@@ -1,6 +1,6 @@
 # Checking the archived tables
 
-These checks cover the original sleep comparison, protein scores and sequencing observations. The later 127-scan analysis is outside the public package. Earlier labels describe the hypotheses. The revised [briefs](https://danhussey.github.io/conjecture-audit/) distinguish the reported measurements from their proposed causes. The raw-data scripts have separate requirements and were not rerun in this review.
+These checks cover the ten-recording sleep comparison, protein scores and sequencing observations. The 127-scan analysis is outside the public package. The [briefs](https://danhussey.github.io/conjecture-audit/) distinguish the reported measurements from their proposed causes. The raw-data scripts have separate requirements and were not rerun in this review.
 
 ## Tier 1: Instant Statistical Verification (< 1 Second, Python 3 Standard Library Only)
 
