@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Conjecture Audit: Empirical evaluations of public Claude Conjectures"
+message: "If you cite these research-note briefs or archived summary tables, please use this metadata."
+type: software
+authors:
+  - family-names: Hussey
+    given-names: Daniel R.
+repository-code: "https://github.com/danhussey/conjecture-audit"
+url: "https://danhussey.github.io/conjecture-audit/"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2027-01-02"
+keywords:
+  - reproducibility
+  - computational biology
+  - neuroimaging
+  - protein structure prediction
+  - nanopore sequencing
+  - crispr
+  - open science

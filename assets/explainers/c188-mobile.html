@@ -66,7 +66,7 @@
 <p>All 4 models separated them easily. ESM-2, ESMFold, Boltz-2 and Chai-1 scored in this range.</p>
 <span class="metric">AUROC 0.93–1.00</span><svg viewBox="0 0 260 49" aria-hidden="true"><path d="M8 13L252 13" stroke="#586070" stroke-width="1.7" /><rect x="234.92000000000002" y="7" width="17.079999999999988" height="12" fill="#13685A"/><path d="M8 5L8 21" stroke="#586070" stroke-width="1.7" /><text x="8" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0</text><path d="M130 5L130 21" stroke="#586070" stroke-width="1.7" /><text x="130" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0.5 = coin flip</text><path d="M252 5L252 21" stroke="#586070" stroke-width="1.7" /><text x="252" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">1</text></svg>
 <p class="note">A radio can tune in to a carrier wave without decoding the message.</p></section>
-<section><div class="k">Causal test / Double swap</div>
+<section><div class="k">Control test / Double swap</div>
 <h2>Does pairing return when both arms swap?</h2>
 <p>All three designs contain the same amino acids. Only module order changes.</p>
 <div class="swap"><h3>Matched</h3><small>Original order</small><svg viewBox="-125 -41 275 113" aria-hidden="true"><path d="M-115 -35H103 C163 -35 163 64 103 64 H-115" fill="none" stroke="#A59F93" stroke-width="3.5" />
@@ -139,10 +139,10 @@
 </section>
 <section><div class="k">Observed results</div>
 <div class="panel"><div class="k">#188 · 57 designs</div>
-<h3>Matched + Rescue vs. Mismatch</h3><p>Separation fell across the models. Chai-1 was tested on 16 designs.</p>
+<h3>Matched + Rescue vs. Mismatch</h3><p>Separation fell across the models. Chai-1 AUROC used 12 single-chain designs (16 total incl. 4 split).</p>
 <span class="metric">AUROC 0.00–0.67</span><svg viewBox="0 0 260 49" aria-hidden="true"><path d="M8 13L252 13" stroke="#586070" stroke-width="1.7" /><rect x="8" y="7" width="163.48000000000002" height="12" fill="#13685A"/><path d="M8 5L8 21" stroke="#586070" stroke-width="1.7" /><text x="8" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0</text><path d="M130 5L130 21" stroke="#586070" stroke-width="1.7" /><text x="130" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">0.5 = coin flip</text><path d="M252 5L252 21" stroke="#586070" stroke-width="1.7" /><text x="252" y="42" fill="#1D1F24" font-size="16" font-weight="620" text-anchor="middle">1</text></svg></div>
 <div class="panel neg"><div class="k">#45 · 12 Boltz-2 designs</div>
-<h3>Matched ranked last</h3><p>The interface score reversed the expected ranking.</p><span class="metric">ipTM AUROC 0.00</span></div>
+<h3>Matched ranked last</h3><p>The interface score reversed the expected ranking.</p><span class="metric">ipTM AUROC 0.00 (two-sided p = 0.133)</span></div>
 </section>
 <section><div class="k">MOLECULAR DYNAMICS · 140 ns</div><h2>The starting-shape trap</h2>
 <div class="row"><svg viewBox="-49 -48 98 96" aria-hidden="true"><path d="M-18 -26L-18 -18" fill="none" stroke="#B83A1D" stroke-width="1.9" stroke-dasharray="1 3" />

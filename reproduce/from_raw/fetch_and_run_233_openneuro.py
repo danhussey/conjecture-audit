@@ -4,10 +4,9 @@
 It expects separate phase files and averages EEG within a volume. The audit used
 complex images and per-slice sampling. Use reproduce.py --audit 233 for table checks.
 
-Fetches public 3 T MRI phase/magnitude NIfTI volumes and simultaneous EEG
-recordings directly from anonymous OpenNeuro S3 buckets (no AWS account
-required) and computes the four-compartment sleep slow-wave coupling metrics
-and three-echo Larmor scaling tables published in ``reproduce/data/``:
+Reference prototype notes describing the original OpenNeuro S3 downloads.
+Because the sleep analysis used complex images and per-slice EEG sampling,
+this script does NOT regenerate the archived CSVs in ``reproduce/data/``:
 
 1. OpenNeuro ``ds005127`` (CC0, N = 10 deep-sleep subjects):
    - Simultaneous 61-channel EEG + single-echo 3 T GE-EPI (TE = 36 ms, TR = 3.0 s)

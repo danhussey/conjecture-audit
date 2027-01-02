@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """End-to-end raw SRA + MEGAHIT + minimap2 pipeline for Conjecture #98.
 
-Recomputes the two-genus CRISPR-directed DNA modification metrics directly from
+Recomputes the two-species CRISPR-associated Nanopore reading-error metrics directly from
 public NCBI SRA / ENA sequencing runs and GenBank reference sequences:
 
 1. Anaerocolumna aminovalerica (Type I-C Cascade, TTC PAM; BioProject PRJNA1305322):
@@ -11,8 +11,8 @@ public NCBI SRA / ENA sequencing runs and GenBank reference sequences:
      basecalling errors from corrupting the reference sequence), aligns native
      MinION and paired MiSeq reads with ``minimap2``, scores exact 10-mer window
      accuracy across guided TTC targets, 105 unguided TTC controls, and 3
-     non-PAM spacer hits, verifies zero Illumina consensus SNPs (minor-allele
-     frequency <= 0.020), and computes strand-resolved (+ vs. -) per-position
+     non-PAM spacer hits, checks for majority-sequence Illumina SNPs (max minor-allele
+     frequency 0.0196), and computes strand-resolved (+ vs. -) per-position
      error profiles showing the ~6-nucleotide directional shift.
 
 2. Flavobacterium columnare ATCC 49512 (Type II-C Cas9, NNNNNTAAA PAM):
